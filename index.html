@@ -437,13 +437,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 .zlbells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end}
 .zlbell{appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0}
 .zlstring{display:block;width:2px;height:12px;background:#31465b;margin-bottom:-1px}
-.zlbellbody{display:block;width:min(100%,62px);height:auto;filter:drop-shadow(0 2px 3px rgba(27,42,58,.12));transition:transform .12s,filter .12s}
+.zlbellbody{display:block;width:min(100%,64px);height:auto;filter:drop-shadow(0 2px 3px rgba(27,42,58,.12));transition:transform .12s,filter .12s}
+.zlrack-row:first-child .zlbellbody{width:min(100%,55px)}
+.zlsol{font-size:10.5px;color:#8a6a4a;line-height:1.2;margin-top:1px}
 .zlbell:hover .zlbellbody{transform:translateY(-2px)}
 .zlbell.playing .zlbellbody{transform:translateY(-3px) rotate(-1.5deg);filter:drop-shadow(0 5px 8px rgba(42,95,143,.35))}
 .zlnote{font-size:11.5px;color:#3f4d5a;margin-top:3px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
 .zlrack-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .zlrack-status{font-size:12px;color:#5a6470;line-height:1.5}
-@media(max-width:520px){.zlrack{padding:10px 8px 8px}.zlrack-frame{padding:8px 18px 10px}.zlpost{width:6px}.zlpost.l{left:5px}.zlpost.r{right:5px}.zlbellbody{width:min(100%,49px)}.zlnote{font-size:10.5px}.zlstring{height:10px}}
+@media(max-width:520px){.zlrack{padding:10px 8px 8px}.zlrack-frame{padding:8px 18px 10px}.zlpost{width:6px}.zlpost.l{left:5px}.zlpost.r{right:5px}.zlbellbody{width:min(100%,51px)}.zlrack-row:first-child .zlbellbody{width:min(100%,44px)}.zlnote{font-size:10.5px}.zlsol{font-size:10px}.zlstring{height:10px}}
 </style>
 </head>
 <body>
@@ -600,7 +602,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <div class="zlhead">
       <div>
         <h3>株铃Ⅰ号 · 双层十音瓷编钟</h3>
-        <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；上下两层各五口，下层 C5–A5、上层 C6–A6（竖向同名音差一八度）。第一窑先做 <b>9 口同形试样</b>：只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口，先听清壁厚带来的差别。</p>
+        <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；按老师意见改成两排编钟架，每排五口：下排从<b>中央 C（C4，261.63 Hz）</b>起，上排同五音高八度。第一窑仍先做 <b>9 口同形试样</b>，只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口——那是手册的 C5–A6 试烧口径，不是 C4 下排的壁厚。</p>
       </div>
       <span class="zltag">老师手册版 · 2026-12-23 录入</span>
     </div>
@@ -608,35 +610,35 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <div class="zlrack" id="zlRack">
       <div class="zlrack-head">
         <span>两排演奏架 · 试架示意</span>
-        <span class="zlhint">点任一口试音；下排从中央音 C5 起，上排高八度</span>
+        <span class="zlhint">点任一口试音；下排中央 C（C4）起，上排高八度（C5）</span>
       </div>
       <div class="zlrack-frame">
         <i class="zlpost l"></i><i class="zlpost r"></i>
         <div class="zlrack-row">
-          <div class="zlrowtag">上排 · 高八度 C6–A6</div>
+          <div class="zlrowtag">上排 · 高八度 C5–A5</div>
           <div class="zlbeam"></div>
           <div class="zlbells">
-            <button type="button" class="zlbell" data-m="84" data-note="上1 C6" data-hz="1046.50"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上1 · C6</span></button>
-            <button type="button" class="zlbell" data-m="86" data-note="上2 D6" data-hz="1174.66"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上2 · D6</span></button>
-            <button type="button" class="zlbell" data-m="88" data-note="上3 E6" data-hz="1318.51"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上3 · E6</span></button>
-            <button type="button" class="zlbell" data-m="91" data-note="上4 G6" data-hz="1567.98"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上4 · G6</span></button>
-            <button type="button" class="zlbell" data-m="93" data-note="上5 A6" data-hz="1760.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上5 · A6</span></button>
+            <button type="button" class="zlbell" data-m="72" data-note="上1 C5" data-hz="523.25"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上1 · C5</span><span class="zlsol">哆</span></button>
+            <button type="button" class="zlbell" data-m="74" data-note="上2 D5" data-hz="587.33"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上2 · D5</span><span class="zlsol">来</span></button>
+            <button type="button" class="zlbell" data-m="76" data-note="上3 E5" data-hz="659.26"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上3 · E5</span><span class="zlsol">咪</span></button>
+            <button type="button" class="zlbell" data-m="79" data-note="上4 G5" data-hz="783.99"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上4 · G5</span><span class="zlsol">嗦</span></button>
+            <button type="button" class="zlbell" data-m="81" data-note="上5 A5" data-hz="880.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">上5 · A5</span><span class="zlsol">啦</span></button>
           </div>
         </div>
         <div class="zlrack-row">
-          <div class="zlrowtag">下排 · 中央音 C5–A5</div>
+          <div class="zlrowtag">下排 · 中央 C 起 C4–A4</div>
           <div class="zlbeam"></div>
           <div class="zlbells">
-            <button type="button" class="zlbell" data-m="72" data-note="下1 C5" data-hz="523.25"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下1 · C5</span></button>
-            <button type="button" class="zlbell" data-m="74" data-note="下2 D5" data-hz="587.33"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下2 · D5</span></button>
-            <button type="button" class="zlbell" data-m="76" data-note="下3 E5" data-hz="659.26"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下3 · E5</span></button>
-            <button type="button" class="zlbell" data-m="79" data-note="下4 G5" data-hz="783.99"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下4 · G5</span></button>
-            <button type="button" class="zlbell" data-m="81" data-note="下5 A5" data-hz="880.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下5 · A5</span></button>
+            <button type="button" class="zlbell" data-m="60" data-note="下1 C4（中央C）" data-hz="261.63"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下1 · C4</span><span class="zlsol">哆</span></button>
+            <button type="button" class="zlbell" data-m="62" data-note="下2 D4" data-hz="293.66"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下2 · D4</span><span class="zlsol">来</span></button>
+            <button type="button" class="zlbell" data-m="64" data-note="下3 E4" data-hz="329.63"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下3 · E4</span><span class="zlsol">咪</span></button>
+            <button type="button" class="zlbell" data-m="67" data-note="下4 G4" data-hz="392.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下4 · G4</span><span class="zlsol">嗦</span></button>
+            <button type="button" class="zlbell" data-m="69" data-note="下5 A4" data-hz="440.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下5 · A4</span><span class="zlsol">啦</span></button>
           </div>
         </div>
       </div>
       <div class="zlrack-foot">
-        <span class="zlrack-status" id="zlRackStatus">严格意义的中央 C 是 C4（261.63 Hz）；手册首窑与 2.4/3.0/3.6 mm 试烧按 C5–A5 这排做，所以下排默认从 C5 起。若要整套降八度到 C4，壁厚和口径都要重新试烧。</span>
+        <span class="zlrack-status" id="zlRackStatus">下排 C4–A4（中央 C 起）· 上排 C5–A5（高八度）。注意：手册 2.4–3.6 mm 试烧是 C5–A5 口径，C4 下排需另行试烧。</span>
         <button type="button" class="btn sm" id="zlScalePlay">▶ 试听两排音阶</button>
       </div>
       <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
@@ -655,7 +657,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 
     <div class="zlgrid">
       <div class="zlbox">
-        <h4>十音列</h4>
+        <h4>手册十音列 <span class="zlhint">C5–A6 口径</span></h4>
         <div class="zltablewrap">
           <table>
             <thead><tr><th>音位</th><th>下1</th><th>下2</th><th>下3</th><th>下4</th><th>下5</th></tr></thead>
@@ -697,8 +699,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       </div>
 
       <div class="zlbox">
-        <h4>试听《初鸣》8 小节 <span class="zlhint">60 拍/分</span></h4>
-        <p class="hint" style="margin:-2px 0 10px">只用目标十音，近似醴陵瓷音色。</p>
+        <h4>试听《初鸣》8 小节 <span class="zlhint">手册原谱 · 60 拍/分</span></h4>
+        <p class="hint" style="margin:-2px 0 10px">手册原谱口径 C5–A6；与上方新试架（C4–C5）相差一八度，这里保留手册原样。</p>
         <button type="button" class="btn sm" id="zlTrial">▶ 试听《初鸣》</button>
         <p class="hint" style="margin-top:10px">谱：| C5 D5 E5 G5 | A5 G5 E5 – | D5 E5 G5 A5 | G5 E5 D5 C5 | C5 C6 D5 D6 | E5 E6 G5 G6 | A5 A6 G6 E6 | D6 C6 – 0 |</p>
       </div>
@@ -720,7 +722,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <div class="zlbox">
         <h4>① 音分偏差 <span class="zlhint">第 18 页</span></h4>
         <div class="zlfields">
-          <div class="field"><label>目标音位</label>
+          <div class="field"><label>目标音位（手册口径 C5–A6）</label>
             <select id="zlNoteSel">
               <option value="523.25">下1 C5</option><option value="587.33">下2 D5</option>
               <option value="659.26" selected>下3 E5</option><option value="783.99">下4 G5</option>
@@ -3397,14 +3399,14 @@ function bindEvents(){
       var scaleBtn=document.getElementById('zlScalePlay');
       if(scaleBtn) scaleBtn.addEventListener('click', function(){
         var c=ensureCtx();
-        var seq=[72,74,76,79,81,84,86,88,91,93];
+        var seq=[60,62,64,67,69,72,74,76,79,81];
         var t0=c.currentTime+0.08;
         seq.forEach(function(m,i){
           synthTone(midiToF(m), 'liling', 'plate', t0+i*0.62, 0.55);
           var b=rack.querySelector('.zlbell[data-m="'+m+'"]');
           if(b) setTimeout(function(){ flashBell(b, 280); }, i*620);
         });
-        if(rackStatus) rackStatus.textContent='两排音阶：下排 C5–A5 → 上排 C6–A6（点单口可单独试音）';
+        if(rackStatus) rackStatus.textContent='两排音阶：下排 C4–A4（中央C起） → 上排 C5–A5（高八度，点单口可单独试音）';
       });
     }
 
