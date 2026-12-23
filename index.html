@@ -474,6 +474,102 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <p class="hint" style="margin:6px 0 0"><b>别混：</b>这页调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；株铃Ⅰ号的尺寸、壁厚、音高以手册第 9–10 页和打样实测为准。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
   </div>
 
+  <div class="card" id="zhulingLab" style="border-left:3px solid #2a5f8f">
+    <h3>株铃Ⅰ号 · 手册加挂工具（音分 / 试厚 / 收样记录）</h3>
+    <p class="lead">按老师手册第 12–19 页做的几个算器：只帮算，不替实测。默认值是手册示例或首窑数据，改数即算。<b>首窑 9 口只做工艺比较，不按音高退样。</b></p>
+
+    <div class="two-col" style="gap:14px">
+      <div>
+        <h4 style="margin-top:4px">① 音分偏差（手册第 18 页）</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
+          <div class="field" style="margin:0"><label>目标音位</label>
+            <select id="zlNoteSel" style="width:120px">
+              <option value="523.25">下1 C5</option><option value="587.33">下2 D5</option>
+              <option value="659.26" selected>下3 E5</option><option value="783.99">下4 G5</option>
+              <option value="880.00">下5 A5</option><option value="1046.50">上1 C6</option>
+              <option value="1174.66">上2 D6</option><option value="1318.51">上3 E6</option>
+              <option value="1567.98">上4 G6</option><option value="1760.00">上5 A6</option>
+            </select></div>
+          <div class="field" style="margin:0"><label>目标 Hz</label><input type="number" id="zlFreqT" value="659.26" step="0.01" style="width:96px"></div>
+          <div class="field" style="margin:0"><label>实测 Hz</label><input type="number" id="zlFreqM" value="657" step="0.01" style="width:96px"></div>
+        </div>
+        <div class="hint" id="zlCentsOut" style="margin-top:8px;line-height:1.75"></div>
+      </div>
+      <div>
+        <h4 style="margin-top:4px">② 试厚线性插值（手册第 19 页示例）</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
+          <div class="field" style="margin:0"><label>薄组壁厚 mm</label><input type="number" id="zlH1" value="2.4" step="0.1" style="width:88px"></div>
+          <div class="field" style="margin:0"><label>薄组实测 Hz</label><input type="number" id="zlF1" value="530" step="0.01" style="width:96px"></div>
+          <div class="field" style="margin:0"><label>厚组壁厚 mm</label><input type="number" id="zlH2" value="3.0" step="0.1" style="width:88px"></div>
+          <div class="field" style="margin:0"><label>厚组实测 Hz</label><input type="number" id="zlF2" value="650" step="0.01" style="width:96px"></div>
+          <div class="field" style="margin:0"><label>目标 Hz</label><input type="number" id="zlFt" value="587.33" step="0.01" style="width:96px"></div>
+        </div>
+        <div class="hint" id="zlInterpOut" style="margin-top:8px;line-height:1.75"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:10px 12px;background:#f4f8fb;border-radius:8px">
+      <h4 style="margin:0 0 6px">③ 收样小计（手册第 13–15 页示例）</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:end">
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">距口沿 10 mm 同一圈的四点壁厚 mm</label>
+          <div style="display:flex;gap:6px">
+            <input type="number" id="zlT1" value="2.8" step="0.01" style="width:70px" aria-label="壁厚点1">
+            <input type="number" id="zlT2" value="3.0" step="0.01" style="width:70px" aria-label="壁厚点2">
+            <input type="number" id="zlT3" value="3.1" step="0.01" style="width:70px" aria-label="壁厚点3">
+            <input type="number" id="zlT4" value="2.9" step="0.01" style="width:70px" aria-label="壁厚点4">
+          </div>
+          <div class="hint" id="zlThickOut" style="margin-top:5px"></div>
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">同一口同一位置的 3 次频谱读数 Hz</label>
+          <div style="display:flex;gap:6px">
+            <input type="number" id="zlR1" value="655" step="0.01" style="width:80px" aria-label="读数1">
+            <input type="number" id="zlR2" value="657" step="0.01" style="width:80px" aria-label="读数2">
+            <input type="number" id="zlR3" value="658" step="0.01" style="width:80px" aria-label="读数3">
+          </div>
+          <div class="hint" id="zlReadOut" style="margin-top:5px"></div>
+        </div>
+      </div>
+    </div>
+
+    <details style="margin-top:10px">
+      <summary><b>录音与频谱口径（第 13–15 页）</b> · 展开看采数步骤</summary>
+      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
+        <li><b>收样：</b>距口沿 10 mm 同一圈测 4 点壁厚，记平均值与极差；示例 2.8/3.0/3.1/2.9 → 平均 2.95、极差 0.30 mm。</li>
+        <li><b>录音：</b>48 kHz / 24-bit WAV；麦与钟同高，正面约 50 cm、离钟口外壁约 20 mm；轻质软橡胶槌；每口同一处轻敲 3 次，转 90° 再录；文件名例 R1_B2_000.wav、R1_B2_090.wav。</li>
+        <li><b>频谱：</b>Audacity 或同类软件，Hann 窗，先看 300–3000 Hz；48 kHz 下 32768 点间隔约 1.46 Hz，需要至少约 0.68 s 信号；短音可用 16384 点但分辨率下降；同一口先请两名乐手哼出听到的主音，再看频谱，最响的峰未必是主音。</li>
+        <li><b>读数：</b>三次读数 655/657/658 → 中位数 657、极差 3 Hz。手册示例 B1/B2/B3 中位数 631/657/702 → 组内差 71 Hz，说明同规格离散大时先查量具、悬挂、敲击位置和制造偏差，别急着调音。</li>
+      </ul>
+    </details>
+
+    <details style="margin-top:8px">
+      <summary><b>24 周主线（2026-12-28 → 2027-06-13）</b> · 外加 6/14–7/11 四周机动</summary>
+      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
+        <li><b>第 1–3 周：</b>约厂、带样单开会、锁首轮工艺/金额/交样日；你亲自签第一次确认。</li>
+        <li><b>第 4–8 周：</b>首窑试制、干燥、烧成、出窑检视、分装；第 6 周留春节缓冲，用现有杯盏练编号和录音。</li>
+        <li><b>第 9–11 周：</b>收样称重、测四点壁厚、固定悬挂逐口录三次、盲听对照频谱、选优；第 11 周先听声音再签下一窑问题。</li>
+        <li><b>第 12–14 周：</b>重复选中规格，先做“同款复现”与相邻两档，再复测趋势；第 12 周若同规格三口差很大，先查制造与测量。</li>
+        <li><b>第 15–17 周：</b>按实测补缺音，优先下层五音；乐团试奏下层五音后再决定继续十音还是先做五音；上层另做探索件。</li>
+        <li><b>第 18–19 周：</b>按实物重量与摆幅做可调试架，先空架/替代配重，再逐口低位上架复测。</li>
+        <li><b>第 20–22 周：</b>彩绘或瓷耳对照件；慢速试奏、录同段八小节、查余音与摆动；小组合排确认可听度与音准。</li>
+        <li><b>第 23–24 周：</b>修复明确问题、复查运输/安全/复装后音准；内部展示或阶段评审，交实物、档案与后续费用计划。</li>
+      </ul>
+      <p class="hint" style="margin:6px 0 0">版本里程碑：单口声音样品 → 五音样机 → 双层十音样机 → 乐团试用版 → 后续定型版。</p>
+    </details>
+
+    <details style="margin-top:8px">
+      <summary><b>盲听后三种决定 + 安全红线（第 16–17、27 页）</b></summary>
+      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
+        <li><b>继续：</b>有至少一口安全可用、主音明确、音色获认可 → 留作参照，下一窑复制。</li>
+        <li><b>复查：</b>声音喜欢但同组差异明显 → 先查量具、悬挂和制造偏差。</li>
+        <li><b>改型：</b>多组主音都不清晰，排除录音和挂法之后 → 只改一个几何参数。</li>
+        <li><b>安全：</b>出现裂声、崩口、绳结滑移或异常摆动立即停止；先卸载检查，不用重槌去“验证”还有没有声音。局部磨削会有粉尘、裂损和新音色差异，确需改造要厂方评估并复查安全后重测。</li>
+        <li><b>试厚边界：</b>只在两组实测频率之间做局部估算；同组差异已经很大、音高不随厚度稳定变化、换泥料或出现不同主峰时，停止套用。</li>
+      </ul>
+    </details>
+  </div>
+
   <div class="card mixcard2" id="mixCard">
     <div class="mixhead"><b>材质混编方向</b><span class="hint" id="mixNow">—</span></div>
     <div class="pillrow tight" id="mixDirs" style="margin:7px 0 3px"></div>
@@ -3157,6 +3253,69 @@ function bindEvents(){
     }
     ['zlD','zlS','zlG'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlSpan); });
     zlSpan();
+
+    // 音分偏差
+    function zlCents(){
+      var m=parseFloat(document.getElementById('zlFreqM').value);
+      var t=parseFloat(document.getElementById('zlFreqT').value);
+      var el=document.getElementById('zlCentsOut'); if(!el) return;
+      if(!(m>0&&t>0)){ el.innerHTML='请输入大于 0 的频率。'; return; }
+      var cents=1200*Math.log(m/t)/Math.LN2, abs=Math.abs(cents);
+      var dir=abs<0.05?'正好':(cents>0?'偏高':'偏低');
+      var verdict;
+      if(abs<=10) verdict='在 ±10 音分内（正式合奏争取线）。';
+      else if(abs<=20) verdict='在 ±20 音分内（排练候选线），离 ±10 还差 '+Math.max(0,abs-10).toFixed(1)+' 音分。';
+      else verdict='超出 ±20 音分：先复查量具、挂法和敲击位置；首窑 9 口按规格做实验，不按音分退样。';
+      var lo=t*Math.pow(2,-10/1200), hi=t*Math.pow(2,10/1200);
+      el.innerHTML='实测相对目标 <b>'+dir+' '+abs.toFixed(1)+' 音分</b>（带符号 '+cents.toFixed(1)+'）<br>目标 ±10 音分频率带约 '+lo.toFixed(1)+'–'+hi.toFixed(1)+' Hz<br><b>'+verdict+'</b>';
+    }
+    document.getElementById('zlNoteSel').addEventListener('change', function(){
+      document.getElementById('zlFreqT').value=this.value; zlCents();
+    });
+    ['zlFreqM','zlFreqT'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlCents); });
+    zlCents();
+
+    // 试厚线性插值
+    function zlInterp(){
+      var h1=parseFloat(document.getElementById('zlH1').value), f1=parseFloat(document.getElementById('zlF1').value);
+      var h2=parseFloat(document.getElementById('zlH2').value), f2=parseFloat(document.getElementById('zlF2').value);
+      var ft=parseFloat(document.getElementById('zlFt').value);
+      var el=document.getElementById('zlInterpOut'); if(!el) return;
+      if(!(h1>0&&h2>0&&f1>0&&f2>0&&ft>0)){ el.innerHTML='请把五格都填成正数。'; return; }
+      if(h1>=h2){ el.innerHTML='<b>请把较薄的一组放左边：</b>薄组壁厚要小于厚组壁厚，不然插值方向会反。'; return; }
+      if(f2<=f1){ el.innerHTML='<b>这组实测没有“越厚越高”的趋势：</b>先核对组别、读数与主峰；手册要求趋势稳定才插值，别接着套。'; return; }
+      if(ft<f1||ft>f2){ el.innerHTML='目标 '+ft.toFixed(1)+' Hz 不在两组实测 '+f1.toFixed(1)+'–'+f2.toFixed(1)+' Hz 之间：<b>只允许局部内插，不外推。</b>先补一组实测，或先做探路组。'; return; }
+      var h=h1+(ft-f1)/(f2-f1)*(h2-h1);
+      if(h>h2||h<h1){ el.innerHTML='算出的厚度超出两组范围，停止套用。'; return; }
+      el.innerHTML='试厚起点 ≈ <b>'+h.toFixed(2)+' mm</b>；可先问厂方能否做到约 <b>'+h.toFixed(1)+' mm</b>，再约定重复件。<br><span class="hint">只在两组实测之间算；先复现最好的一口，同组离散大/音高不稳/换泥/主峰变了就停用。</span>';
+    }
+    ['zlH1','zlF1','zlH2','zlF2','zlFt'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlInterp); });
+    zlInterp();
+
+    // 收样：四点壁厚
+    function zlThick(){
+      var el=document.getElementById('zlThickOut'); if(!el) return;
+      var a=['zlT1','zlT2','zlT3','zlT4'].map(function(id){ return parseFloat(document.getElementById(id).value); }).filter(function(v){ return isFinite(v); });
+      if(a.length<2){ el.innerHTML='至少填 2 个壁厚值。'; return; }
+      var mean=a.reduce(function(s,v){ return s+v; },0)/a.length;
+      var range=Math.max.apply(null,a)-Math.min.apply(null,a);
+      el.innerHTML='平均 <b>'+mean.toFixed(2)+' mm</b>，极差 <b>'+range.toFixed(2)+' mm</b>';
+    }
+    ['zlT1','zlT2','zlT3','zlT4'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlThick); });
+    zlThick();
+
+    // 收样：三次频谱读数
+    function zlRead(){
+      var el=document.getElementById('zlReadOut'); if(!el) return;
+      var a=['zlR1','zlR2','zlR3'].map(function(id){ return parseFloat(document.getElementById(id).value); }).filter(function(v){ return isFinite(v); });
+      if(a.length<2){ el.innerHTML='至少填 2 个读数。'; return; }
+      var s=a.slice().sort(function(x,y){ return x-y; });
+      var med=s[Math.floor(s.length/2)], range=s[s.length-1]-s[0];
+      var cents=1200*Math.log(s[s.length-1]/s[0])/Math.LN2;
+      el.innerHTML='中位数 <b>'+med.toFixed(2)+' Hz</b>，极差 <b>'+range.toFixed(2)+' Hz</b>（约 '+cents.toFixed(1)+' 音分）<br><span class="hint">极差大先查敲击位置、悬挂、量具与制造偏差。</span>';
+    }
+    ['zlR1','zlR2','zlR3'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlRead); });
+    zlRead();
   })();
 
   // 调音台控件
