@@ -1,9 +1,9 @@
 name: build-clean-page
-# 注意（2026-12-23）：已关闭 push 自动触发。本工作流每次运行都会从妙搭 raw 链接重新抓取并覆盖 index.html，
-# 会把直接改在 index.html 上的修复盖掉；需要时手动在 Actions 里运行。
-# 妙搭里重新发布后，要再手动跑一次本工作流（或把 raw 的改动同步进 index.html）。
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - README.md
 permissions:
   contents: write
 jobs:
