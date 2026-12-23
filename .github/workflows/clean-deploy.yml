@@ -4,6 +4,9 @@ name: build-clean-page
 # 妙搭里重新发布后，要再手动跑一次本工作流（或把 raw 的改动同步进 index.html）。
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'README.md'
 permissions:
   contents: write
 jobs:
