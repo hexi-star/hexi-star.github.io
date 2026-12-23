@@ -115,7 +115,7 @@ select,input[type=number],input[type=text]{width:100%;min-height:38px;padding:6p
 .stagecard{grid-area:stage;padding:10px 12px 12px}
 .sidecard{grid-area:side;position:sticky;top:70px;max-height:calc(100vh - 84px);overflow:auto}
 .listcard{grid-area:list}
-#stage{width:100%;height:380px;display:block;cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage{width:100%;height:500px;display:block;cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #stage.unlock{touch-action:none;cursor:grab}
 #stage.unlock.grabbing{cursor:grabbing}
 .tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
@@ -266,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 
   .wsgrid{display:block}
   .listcard{margin-top:12px}
-  #stage{height:252px}
+  #stage{height:450px}
   #wave{height:60px}
   .gencard > summary .hint{display:none}
   .big-fixed{position:sticky;top:50px;z-index:24;background:var(--bg);margin:0 -12px 8px;padding:8px 12px 9px;border-bottom:1px solid var(--line)}
@@ -1743,13 +1743,19 @@ function ensureCtx(){
     var AC = window.AudioContext||window.webkitAudioContext;
     AUDIO.ctx = new AC();
     AUDIO.master = AUDIO.ctx.createGain();
-    AUDIO.master.gain.value = 0.36;
+    AUDIO.master.gain.value = 0.27;
+    var chainOut = AUDIO.master;
+    if(AUDIO.ctx.createBiquadFilter){
+      var hp = AUDIO.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=70; hp.Q.value=0.5;
+      var lp = AUDIO.ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=9500; lp.Q.value=0.5;
+      chainOut.connect(hp); hp.connect(lp); chainOut = lp;
+    }
     if(AUDIO.ctx.createDynamicsCompressor){
       var comp = AUDIO.ctx.createDynamicsCompressor();
-      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.25;
-      AUDIO.master.connect(comp); comp.connect(AUDIO.ctx.destination);
+      comp.threshold.value = -22; comp.knee.value = 22; comp.ratio.value = 8; comp.attack.value = 0.002; comp.release.value = 0.22;
+      chainOut.connect(comp); comp.connect(AUDIO.ctx.destination);
     } else {
-      AUDIO.master.connect(AUDIO.ctx.destination);
+      chainOut.connect(AUDIO.ctx.destination);
     }
   }
   if(AUDIO.ctx.state === 'suspended'){ try{ AUDIO.ctx.resume(); }catch(e){} }
@@ -1770,7 +1776,7 @@ function synthTone(f, matId, kind, when, vel, form){
   var damp = qing ? 0.62 : 1.0;   // 编磬：磬片架在木托上，接触点会吃振（保守估计，待实测）
   var parts = PARTIALS[kind]||PARTIALS.plate;
   var out = c.createGain();
-  out.gain.value = 0.40*vel;
+  out.gain.value = 0.34*vel;
   out.connect(AUDIO.master);
   // 1) 敲击瞬态：十几毫秒的带通噪声，补上"打一下"的实体敲击感（硬脆材料更亮更脆，软材料更闷）
   var hard = m.tim ? m.tim.b : 0.6; if(qing) hard = clamp(hard + 0.18, 0.2, 1);  // 石/木槌比风铃的碰片更硬
@@ -1782,7 +1788,7 @@ function synthTone(f, matId, kind, when, vel, form){
     var src = c.createBufferSource(); src.buffer = buf;
     var bp = c.createBiquadFilter(); bp.type='bandpass';
     bp.frequency.value = clamp(f*(2.0+3.0*hard), 600, 6500); bp.Q.value = 1.0;
-    var ng = c.createGain(); ng.gain.value = 0.50*(0.20+0.80*hard)*(qing?1.25:0.92);
+    var ng = c.createGain(); ng.gain.value = 0.38*(0.20+0.80*hard)*(qing?1.25:0.92);
     src.connect(bp); bp.connect(ng); ng.connect(out); src.start(t0);
   }catch(err){}
   // 2) 各阶分音：每阶按自己的频率算余音（T60∝1/f），所以高音先走、低音拖着尾巴
@@ -1792,16 +1798,16 @@ function synthTone(f, matId, kind, when, vel, form){
     var fi = f*r;
     // 板的双峰（doublet）轻微失谐 → 缓慢拍频，听感"空、闪、活"；管/条的拍频弱一些
     var beat = (kind==='plate') ? (m.cat==='玻璃'?0.0016:(m.cat==='陶瓷'?0.0011:0.0008)) : (kind==='tube'?0.0006:0.0003);
-    var oscs = (i<=1) ? [[0,a],[beat, a*0.42]] : [[0,a]];
+    var oscs = (i<=1) ? [[0,a],[beat, a*0.30]] : [[0,a]];
     oscs.forEach(function(pair){
       var fr = fi*(1+pair[0]);
       var o = c.createOscillator(); o.type='sine'; o.frequency.value = fr;
       var g = c.createGain();
       var Ti = 1.3333 * t60Of(m, fr) * damp;   // 从峰值衰减到 1e-4（−80 dB）所需时间 → 实际 t60 就是 t60Of
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(Math.max(pair[1],0.0002), t0+0.0025);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.0025+Ti);
-      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+0.0025+Ti+0.05);
+      g.gain.exponentialRampToValueAtTime(Math.max(pair[1],0.0002), t0+0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.004+Ti);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+0.004+Ti+0.05);
     });
   });
 }
@@ -2088,7 +2094,7 @@ function saveNow(){
              h:+document.getElementById('gH').value, mul:+document.getElementById('gMul').value};
     var sh = {scale:SHEET_SCALE, base:SHEET.base, oct:SHEET.oct, mode:SHEET.mode, baseHz:SHEET.baseHz, maxHz:SHEET.maxHz};
     var bpmEl = document.getElementById('bpm');
-    var payload = {v:3, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
+    var payload = {v:3, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, rows:2, units:DESIGN.units.map(cleanUnit)},
                    S:{mat:S.mat, E:S.E, rho:S.rho, nu:S.nu, a:S.a, h:S.h, eps:S.eps, kappa:S.kappa, dh:S.dh, karc:S.karc, shrink:S.shrink},
                    gen:g, sheet:sh};
     localStorage.setItem(LS_KEY, JSON.stringify(payload));
@@ -2149,6 +2155,7 @@ function restoreState(){
     DESIGN.style = STYLES[d.design.style] ? d.design.style : 'war';
     DESIGN.form = (d.design.form==='qing') ? 'qing' : 'chime';
     DESIGN.trans = d.design.trans||0;
+    if(d.design.rows!==2){ units.forEach(function(u){ delete u.px; delete u.py; }); }
     DESIGN.units = units;
     DESIGN.sel = -1;
     if(d.design.bpm) setBpm(d.design.bpm);
@@ -2165,10 +2172,35 @@ function roundRectPath(g,x,y,w,h,r){
   g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h); g.lineTo(x+r,y+h);
   g.quadraticCurveTo(x,y+h,x,y+h-r); g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y); g.closePath();
 }
+var STAGE_ROWS=null;
 function stageMaxPy(){
   var cv=document.getElementById('stage');
-  var H=(cv && cv.clientHeight)||380;
-  return Math.max(36, H-270);
+  var H=(cv && cv.clientHeight)||560;
+  return Math.max(24, Math.round(H*0.12));
+}
+function computeStageRows(W,H){
+  var n=DESIGN.units.length;
+  var order=DESIGN.units.map(function(u,i){ return i; }).sort(function(a,b){ return unitFreq(DESIGN.units[a])-unitFreq(DESIGN.units[b]); });
+  var nLow=Math.ceil(n/2);
+  var rowOf=[], colOf=[], rowCount=[0,0];
+  order.forEach(function(idx,pos){ var r=(pos<nLow)?0:1; rowOf[idx]=r; colOf[idx]=rowCount[r]++; });
+  var rowSlot=[(W-28)/Math.max(1,rowCount[0]), (W-28)/Math.max(1,rowCount[1])];
+  var rowBarY=[Math.round(H*0.47), 22];   // 0 = 下排低音区；1 = 上排高音区
+  var rowMaxMM=[1,1], rowMaxW=[1,1];
+  DESIGN.units.forEach(function(u,i){
+    var r=rowOf[i];
+    var mm = u.kind==='plate' ? 2*u.a*u.mul : u.L*u.mul;
+    var wm = u.kind==='plate' ? 2*u.a*u.mul : (u.kind==='tube' ? u.D*1.9 : u.h*1.6);
+    if(mm>rowMaxMM[r]) rowMaxMM[r]=mm;
+    if(wm>rowMaxW[r]) rowMaxW[r]=wm;
+  });
+  var rowAvail=[H*0.42, H*0.36];
+  var rowS=[0,1].map(function(r){
+    var dense=rowCount[r]>8?0.80:1;
+    return Math.min(0.30, rowAvail[r]/rowMaxMM[r], rowSlot[r]*1.05/rowMaxW[r]) * dense;
+  });
+  STAGE_ROWS={n:n,W:W,H:H,rowOf:rowOf,colOf:colOf,rowCount:rowCount,rowSlot:rowSlot,rowBarY:rowBarY,rowS:rowS};
+  return STAGE_ROWS;
 }
 var STAGE_LAST_T=0;
 function drawStage(t){
@@ -2181,33 +2213,32 @@ function drawStage(t){
   var isQing = ((DESIGN.form||'chime')==='qing');
   var dtStage = STAGE_LAST_T ? Math.min(0.05, Math.max(0.001, t-STAGE_LAST_T)) : 0.016;
   STAGE_LAST_T = t;
-  if(isQing){
-    // 编磬：木架（上梁 + 两根立柱 + 底座），磬片挂在梁下的小钩上
-    var wg=g.createLinearGradient(0,10,0,24); wg.addColorStop(0,'#b98a5e'); wg.addColorStop(1,'#8a5a36');
-    g.fillStyle=wg; roundRectPath(g,8,12,W-16,11,3); g.fill();
-    g.fillStyle='#7a4e2e'; g.fillRect(12,21,8,H-34); g.fillRect(W-20,21,8,H-34);
-    g.fillStyle=wg; roundRectPath(g,6,H-15,W-12,9,3); g.fill();
-    g.fillStyle='rgba(255,255,255,.16)'; g.fillRect(12,14,W-24,1.5);
-  } else {
-    // 风铃：一根横杆，下面只靠一根线吊着
-    g.fillStyle='#c8d3de'; g.fillRect(10,22,W-20,6);
-    g.fillStyle='#9fb3c4'; g.beginPath(); g.arc(14,25,5,0,6.283); g.fill(); g.beginPath(); g.arc(W-14,25,5,0,6.283); g.fill();
-  }
-
   var n=DESIGN.units.length; HITS=[];
   if(!n) return;
-  var maxMM=1;
-  DESIGN.units.forEach(function(u){ var mm = u.kind==='plate' ? 2*u.a*u.mul : u.L*u.mul; if(mm>maxMM) maxMM=mm; });
-  var dense = n>12 ? 0.7 : (n>8 ? 0.84 : 1);
-  var slot=(W-28)/n;
-  var maxWMM=1;
-  DESIGN.units.forEach(function(u){ var mm = u.kind==='plate' ? 2*u.a*u.mul : (u.kind==='tube' ? u.D*1.9 : u.h*1.6); if(mm>maxWMM) maxWMM=mm; });
-  var s=Math.min(0.36, (H-158)/maxMM, slot*1.05/maxWMM) * dense;
+  var sr=computeStageRows(W,H);
+  var rowOf=sr.rowOf, colOf=sr.colOf, rowBarY=sr.rowBarY, rowSlot=sr.rowSlot, rowS=sr.rowS;
+  if(isQing){
+    // 编磬：两排木架（两根横梁 + 两根立柱 + 底座），磬片挂在各自横梁下的小钩上
+    g.fillStyle='#7a4e2e'; g.fillRect(12,rowBarY[1]-4,8,H-rowBarY[1]-6); g.fillRect(W-20,rowBarY[1]-4,8,H-rowBarY[1]-6);
+    [rowBarY[1],rowBarY[0]].forEach(function(by){
+      var wg=g.createLinearGradient(0,by-7,0,by+7); wg.addColorStop(0,'#b98a5e'); wg.addColorStop(1,'#8a5a36');
+      g.fillStyle=wg; roundRectPath(g,8,by-7,W-16,11,3); g.fill();
+      g.fillStyle='rgba(255,255,255,.16)'; g.fillRect(12,by-4,W-24,1.5);
+    });
+    g.fillStyle='#8a5a36'; roundRectPath(g,6,H-14,W-12,9,3); g.fill();
+  } else {
+    // 风铃：上下两根横杆，每排各吊各自音区
+    [rowBarY[1],rowBarY[0]].forEach(function(by){
+      g.fillStyle='#c8d3de'; g.fillRect(10,by-3,W-20,6);
+      g.fillStyle='#9fb3c4'; g.beginPath(); g.arc(14,by,5,0,6.283); g.fill(); g.beginPath(); g.arc(W-14,by,5,0,6.283); g.fill();
+    });
+  }
 
   DESIGN.units.forEach(function(u,i){
+    var rr=rowOf[i], barY=rowBarY[rr], slot=rowSlot[rr], s=rowS[rr];
     var m=MAT_BY[u.mat];
-    var cx = (u.px!==undefined) ? 26 + u.px*(W-52) : 28+slot*(i+0.5);
-    var py = u.py||0; var dy = 10 + py;
+    var cx = (u.px!==undefined) ? 26 + u.px*(W-52) : 28+slot*(colOf[i]+0.5);
+    var py = u.py||0; var dy = 8 + py;
     // 悬挂件按重力摆 + 阻尼积分：θ'' = -ω0² sinθ - c θ'（半隐式欧拉）
     if(u.swang===undefined){ u.swang=0; u.swvel=0; u.swang2=0; u.swvel2=0; }
     var Lm = (u.kind==='plate') ? 0.36 : Math.max(0.18, (u.L||0.4)*((u.mul===undefined?1:u.mul))/1000);
@@ -2222,7 +2253,7 @@ function drawStage(t){
     if(u.swang2<-0.10){ u.swang2=-0.10; if(u.swvel2<0) u.swvel2*=-0.2; }
     var angle=(u.swang||0)*(isQing?0.42:1);
     var wpx=14, hpx=60;
-    g.save(); g.translate(cx, 28); g.rotate(angle);
+    g.save(); g.translate(cx, barY); g.rotate(angle);
     if(isQing){
       g.strokeStyle='#8f6b45'; g.lineWidth=2.6; g.beginPath(); g.moveTo(0,0); g.lineTo(0,dy+3); g.stroke();
       g.fillStyle='#8f6b45'; g.beginPath(); g.arc(0,dy+3,2.6,0,6.283); g.fill();
@@ -2357,19 +2388,19 @@ function drawStage(t){
     g.restore();
 
     if(i===DESIGN.sel){
-      var srx=cx-wpx/2-8, sry=23, srw=wpx+16, srh=dy+hpx+24;
+      var srx=cx-wpx/2-8, sry=barY-4, srw=wpx+16, srh=dy+hpx+26;
       g.fillStyle='rgba(42,95,143,.10)'; roundRectPath(g, srx, sry, srw, srh, 9); g.fill();
       g.strokeStyle='rgba(42,95,143,.9)'; g.lineWidth=1.8; g.setLineDash([6,4]); roundRectPath(g, srx, sry, srw, srh, 9); g.stroke(); g.setLineDash([]);
     }
 
     var nn=noteOf(unitFreq(u));
     g.textAlign='center';
-    g.fillStyle='#7b8a99'; g.font='10px "Noto Sans SC",sans-serif'; g.fillText(String(i+1), cx, 14);
-    var ly = 28+dy+hpx+15; if(ly>H-28) ly=H-28;
+    g.fillStyle='#7b8a99'; g.font='10px "Noto Sans SC",sans-serif'; g.fillText(String(i+1), cx, barY-10);
+    var ly = barY+dy+hpx+15; if(ly>H-24) ly=H-24;
     var narrow = slot<46;
     g.fillStyle='#1b2a3a'; g.font='600 '+(narrow?10.5:12.5)+'px "Noto Sans SC",sans-serif'; g.fillText(nn.name, cx, ly);
     g.fillStyle='#7b8a99'; g.font=(narrow?9:10.5)+'px "Noto Sans SC",sans-serif'; g.fillText(m.short, cx, ly+13);
-    HITS.push({cx:cx, x:cx-wpx/2-12, y:26, w:wpx+24, h:dy+hpx+30, i:i});
+    HITS.push({cx:cx, x:cx-wpx/2-12, y:barY-6, w:wpx+24, h:dy+hpx+34, i:i});
   });
 }
 function strike(u, when, vel){
@@ -2383,9 +2414,12 @@ function strike(u, when, vel){
   WAVE.push(f, vel||0.9, now, t60Of(MAT_BY[u.mat], f) * (form==='qing'?0.62:1));
 }
 function normAll(W){
-  var n=DESIGN.units.length, slot=(W-28)/Math.max(1,n);
+  var cv=document.getElementById('stage'); var H=(cv&&cv.clientHeight)||560;
+  if(!STAGE_ROWS || STAGE_ROWS.n!==DESIGN.units.length || STAGE_ROWS.W!==W) computeStageRows(W,H);
+  var sr=STAGE_ROWS;
   DESIGN.units.forEach(function(u,i){
-    if(u.px===undefined) u.px = clamp(((28+slot*(i+0.5))-26)/(W-52), 0, 1);
+    var r=sr.rowOf[i], slot=sr.rowSlot[r];
+    if(u.px===undefined) u.px = clamp(((28+slot*(sr.colOf[i]+0.5))-26)/(W-52), 0, 1);
     if(u.py===undefined) u.py = 0;
   });
 }
@@ -3322,7 +3356,9 @@ function bindEvents(){
       PICK={i:h.i,sx:p.x,sy:p.y,moved:false};
       if(!MOVE_UNLOCKED){ DRAG=null; return; }   // 锁着：只认「点」，绝不进入拖动
       var u=DESIGN.units[h.i];
-      DRAG={i:h.i, dx:p.x-(26+u.px*(p.W-52)), dy:p.y-(38+u.py)};
+      var rr=(STAGE_ROWS&&STAGE_ROWS.rowOf[h.i]!==undefined)?STAGE_ROWS.rowOf[h.i]:0;
+      var by=(STAGE_ROWS&&STAGE_ROWS.rowBarY)?STAGE_ROWS.rowBarY[rr]:28;
+      DRAG={i:h.i, barY:by, dx:p.x-(26+u.px*(p.W-52)), dy:p.y-(by+8+u.py)};
       try{ cv.setPointerCapture(e.pointerId); }catch(err){}
     });
     cv.addEventListener('pointermove', function(e){
@@ -3331,7 +3367,7 @@ function bindEvents(){
       if(!PICK.moved && Math.abs(p.x-PICK.sx)+Math.abs(p.y-PICK.sy)>8){ PICK.moved=true; u.dragging=true; cv.classList.add('grabbing'); }
       if(PICK.moved){
         u.px=clamp((p.x-DRAG.dx-26)/(p.W-52),0.01,0.99);
-        u.py=clamp(p.y-DRAG.dy-38,0,stageMaxPy());
+        u.py=clamp(p.y-DRAG.dy-8-DRAG.barY,0,stageMaxPy());
       }
     });
     function end(){
