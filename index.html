@@ -925,7 +925,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <div class="field"><label>半径 a（mm）</label><input type="number" id="invA" value="80" step="1"></div>
         <div class="field"><label>厚度 h（mm）</label><input type="number" id="invH" value="2.2" step="0.1"></div>
         <div class="field"><label>密度 ρ（kg/m³）</label><input type="number" id="invRho" value="2400" step="10"></div>
-        <div class="field"><label>泊松比 ν</label><input type="number" id="invNu" value="0.20" step="0.01"></div>
+        <div class="field"><label>泊松比 ν</label><input type="number" id="invNu" value="0.22" step="0.01"></div>
       </div>
       <button class="btn" id="doInv" style="margin-top:4px">反推 E</button>
       <div class="big" style="grid-template-columns:1fr 1fr;margin-top:12px">
@@ -1010,7 +1010,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <div class="card">
       <h3>其它材质为什么"一听就不一样"</h3>
       <ul class="tight">
-        <li><b>金属管（铜 / 铝）</b>：自由-自由梁，<span class="mono">f₁ = 22.3733/(4πL²)·√(E/2ρ)·√(D²+W²)</span>（D 取平均管径＝外径−壁厚，W 为壁厚）；泛音是 2.76、5.40、8.93 倍，非谐；内耗极小 → 余音长、金属亮。吊点放在 22.4% 处，泛音被压、基音最响。<span class="tag b">Wikipedia / leehite / Hibberts</span></li>
+        <li><b>金属管（铜 / 铝）</b>：自由-自由梁，<span class="mono">f₁ = 22.3733/(4πL²)·√(E/2ρ)·√(D²+W²)</span>（D 取平均管径＝外径−壁厚，W 为壁厚；反推外径 = D + W）；泛音是 2.76、5.40、8.93 倍，非谐；内耗极小 → 余音长、金属亮。吊点放在 22.4% 处，泛音被压、基音最响。<span class="tag b">Wikipedia / leehite / Hibberts</span></li>
         <li><b>木条（木琴音板）</b>：<span class="mono">f₁ = 1.028·(h/L²)·√(E/ρ)</span>；木琴用热带硬木是因为"内耗极低"，但几何上它短而厚 → 声一出来就收，干脆。</li>
         <li><b>竹筒</b>：打竹钟（阿美族 Kakeng）的实测是"管内深度越深频率越低"；材质上顺纹 E 约 10–20 GPa、ρ≈0.8，介于木和瓷之间，带一点空腔感。</li>
         <li><b>玻璃</b>：E≈67 GPa、ρ≈2421、ν=0.23（屏东科大量测）；泛音少 → 最"干净"的一声"叮——"。</li>
@@ -1030,11 +1030,46 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </section>
 
   <section class="subtab" id="sub-lit">
-    <p class="lead">检索记录（截至 2026-12-23，共四轮）都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing；第四轮（2026-12-23）专门复查壁厚口径，见下方《壁厚复查》卡与《厚度口径一览》。下表里的数字都是当晚页面上的原文，不沿用旧记录。</p>
-<div class="card" style="border-left:3px solid #2a5f8f">
+    <p class="lead">检索记录（截至 2026-12-23，共六轮）都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing；第四轮（2026-12-23）专门复查壁厚口径，见下方《壁厚复查》卡与《厚度口径一览》；第五、六轮（2026-12-23）把八站又跑了一遍并交叉比对出「最优五篇」，同时把调音台默认参数、设计表 CSV 缺管径两处修掉，见下方《第五、六轮》卡。下表里的数字都是页面原文，不沿用旧记录。</p>
+  <div class="card" style="border-left:3px solid #a2552f">
+    <h3>第五、六轮（2026-12-23）八站交叉：最优五篇 + 工作台复查</h3>
+    <p class="lead-sm" style="margin:0 0 8px">第五轮在云电脑浏览器里逐站重跑八站，第六轮把工作台拆开复查并复核八站数字；下面全是本轮页面原文。</p>
+    <h4>八站实检（2026-12-23 中午）</h4>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>站点</th><th>本轮命中</th><th>状态 / 说明</th></tr></thead>
+      <tbody>
+        <tr><td>知网 CNKI</td><td>瓷编钟 9 · 陶瓷 乐器 声学 17 · 脉冲激励 陶瓷 弹性模量 24 · 陶瓷 敲击 检测 62 · 古陶瓷 声学 3 · 醴陵 陶瓷 乐器 2（不相关）</td><td><span class="tag g">可用</span>未登录直接走结果 URL。新命中：张彦杰（声学技术 2025 网络首发）、梁亚星（陕科大 2022 硕士）、GB/T 45598-2025、包亦望（现代技术陶瓷 2026）</td></tr>
+        <tr><td>万方</td><td>陶瓷乐器 211 · 陶瓷 乐器 声学 21 · 陶瓷 弹性模量 脉冲激励 34</td><td><span class="tag g">可用</span>登录态正常，本轮没再弹滑块。新命中：聂光临（陶瓷学报 2016(6):626–631）、程巧伶 2023、王建涛 2025</td></tr>
+        <tr><td>维普</td><td>陶瓷乐器 中文 271 / 全部 1669</td><td><span class="tag g">可用</span>与前轮一致</td></tr>
+        <tr><td>Web of Science</td><td>—</td><td><span class="tag w">受限</span>账号是 Free View；Smart Search 切 Core Collection 重提两次都报 Invalid query（timespan 不在库范围内），是权限问题不是检索词问题</td></tr>
+        <tr><td>PubScholar</td><td>陶瓷乐器 39 · 陶瓷打击乐器 1</td><td><span class="tag g">可用</span>整词才准。新命中：蔡珊等（陶瓷研究 2026(1):9–12）</td></tr>
+        <tr><td>OpenSign（清华）</td><td>陶瓷乐器 28585</td><td><span class="tag g">可用</span>分词太松，引号无效，只能看头部人工挑</td></tr>
+        <tr><td>Nature 官网</td><td>ceramic bell acoustics 12</td><td><span class="tag g">可用</span>头条：npj Heritage Science 2026-06-13《Newly tested bell pitches prove presence of chromatic scale in eleventh-century BCE China》</td></tr>
+        <tr><td>ScienceDirect（SCI）</td><td>—</td><td><span class="tag w">受限</span>弹 Are you a robot? 验证，接管一次后又是新的一枚，没拿到结果</td></tr>
+      </tbody>
+    </table></div>
+    <h4>最优五篇（+ 两标准）——写申报书/论文就引这些</h4>
+    <ol class="tight">
+      <li><b>聂光临, 包亦望, 万德田, 李月明. 脉冲激励技术评价陶瓷釉层的弹性模量[J]. 陶瓷学报, 2016(6): 626–631.</b>（万方）——把醴陵泥料 E 从估算*抬到实测的方法，直接能抄。</li>
+      <li><b>张彦杰, 刘利平. 陶瓷敲击检测方法的有限元分析[J]. 声学技术, 2025-11-04 网络首发.</b>（知网）——敲哪、传感器摆哪、频域峰值误差 ≤11.8%。</li>
+      <li><b>梁亚星. 基于电学声学光学性能测量的古陶瓷无损鉴识方法研究[D]. 陕西科技大学, 2022.</b>（知网）——古瓷片真实固有频率与厚度/孔隙率的关系。</li>
+      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025, 46(2): 403–410.</b>（SciOpen 全文）——唯一给全 E/ρ/ν + 12 片瓷板实测的中文核心。</li>
+      <li><b>GB/T 45598-2025</b>（精细陶瓷 高温弹性模量、剪切模量、泊松比 试验方法 脉冲激励法，2025-04-25）+ <b>JC/T 2172-2013</b>（常温版）——方法一节必须挂的规范。</li>
+    </ol>
+    <p class="lead-sm" style="margin:6px 0 0"><b>备选（写背景/综述再用）：</b>刘辉文等 2010（51 音瓷瓯实测）、于芳 2015（瓷拍筒壁厚 4–6 mm）、贾鸥等 2025（「陶瓷打击乐器」唯一整词命中）、npj Heritage Science 2026。</p>
+    <p class="lead-sm" style="margin:6px 0 0"><b>空白确认：</b>「醴陵瓷 + 声学/弹性模量」在知网 0、万方 0、维普 0、Nature 0 → 醴陵瓷没有公开声学实测，创新点站得住；工作台的 E=65 也还只能带 *。</p>
+    <h4>本轮工作台改掉的地方（2026-12-23）</h4>
+    <ul class="tight">
+      <li><b>调音台默认参数：</b>旧 S 初值 E=70/ν=0.20 与材料库 E=65/ν=0.22 打架（主音 492.3 vs 471.6 Hz，差 74 音分）→ 初值改 65/0.22，旧存档 v3→v4 自动迁移，旧值不再带回来。</li>
+      <li><b>设计表 CSV：</b>管件原来缺管径 → 新增「平均管径mm、外径mm」两列；清单里的管件尺寸也改成「平均Ø22（外径24）×壁2.0」，不再把平均管径当外径看。</li>
+      <li><b>反推器默认 ν：</b>0.20 → 0.22，和醴陵瓷一致；<b>四周实验清单</b>第 2 周「h=5 mm」→「h=2.2 mm + 3.0 mm 对照」。</li>
+      <li><b>部署流程：</b>原 GitHub Action 每次 push 都从妙搭 raw 链接重抓覆盖 index.html，改完会被盖回 → 已把自动触发改成手动（workflow_dispatch），以后在妙搭里重新发布要记得同步。</li>
+    </ul>
+  </div>
+  <div class="card" style="border-left:3px solid #2a5f8f">
       <h3>先分清：哪些是风铃的直接依据，哪些是编磬/编钟的参照</h3>
       <p class="lead" style="margin:0">这个工作台的主形态是<b>风铃</b>。下面文献里，圆管/管钟风铃的损耗因子、泛音列、管长公式是风铃的直接依据；编钟、编磬（石/瓷磬片）的实测是“同源参照”——同属被敲的悬/架置弹性体，衰减规律相通，但编磬片架在托上、接触点吃振更多，余音比同材质的风铃短（工作台按 0.62× 估算，待实测修正）。编磬是工作台里的第二个形态，不是主角。</p>
-      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 第四轮（壁厚复查）→ 损耗因子 → 投稿格式。</p>
+      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 第四轮（壁厚复查）→ 第五、六轮（八站交叉与工作台复查）→ 损耗因子 → 投稿格式。</p>
     </div>
   <div class="card">
     <h3>八平台检索记录</h3>
@@ -1216,7 +1251,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
    f = λ²/(2πa²) · h · √(E / 12ρ(1−ν²))，λ²(2,0)≈5.36（ν=0.30）… 按 ν 插值；中心音 (0,1) λ²≈9.00；同一片 (0,1)/(2,0)≈1.49–1.68（纯五度–小六度）
    双音：f_side = f_main·(1+κ·ε)·(1+δh)，κ 默认 0.33（待自测标定），ε=1−短轴/长轴
 2) 自由-自由圆管（金属管/竹管/玻璃管）：
-   f₁ = 22.3733/(4πL²) · √(E/(2ρ)) · √(D²+W²)；D=平均管径=(外径+内径)/2=外径−壁厚，W=壁厚；泛音 2.756 / 5.404 / 8.933 倍；吊点在 22.4% 处
+   f₁ = 22.3733/(4πL²) · √(E/(2ρ)) · √(D²+W²)；D=平均管径=(外径+内径)/2=外径−壁厚，W=壁厚（外径=D+W）；泛音 2.756 / 5.404 / 8.933 倍；吊点在 22.4% 处
 3) 自由-自由实心条（木条/木琴音板）：
    f₁ = 1.028 · (h/L²) · √(E/ρ)；泛音 2.756 / 5.404 / 8.933 倍
 反推：E = 12ρ(1−ν²)·(2π f a²/(λ² h))²（圆板）
@@ -1237,8 +1272,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <h3>四周实验清单（第一版样品用）</h3>
       <p class="hint" style="margin:0 0 8px">对应 PPT 第一轮"只要材料样品和草图"、第二轮"同等条件录两次给乐团试听"。</p>
       <div class="checkline"><i></i><span><b>第 1 周 · 泥料与烧成标定</b>：醴陵、景德镇同规格泥各 6 条 20×2.5×0.6 cm 瓷条（素烧/釉烧），敲击录谱 + 称重，反推 E、ρ、T60，填进工作台"材料库"。</span></div>
-      <div class="checkline"><i></i><span><b>第 2 周 · 圆片尺寸扫描</b>：固定 h=5 mm，做 a=50/60/70/80 mm 四片（正圆）；再各加一组弧高 5/10 mm 的弧片，测 k<sub>弧</sub>。</span></div>
-      <div class="checkline"><i></i><span><b>第 3 周 · 双音与混合试样</b>：做 ε=0.1/0.2/0.3/0.4 的椭圆片各 2 片，测正鼓/侧鼓两个峰标定 κ；另做黄铜管 D=22/W=2 与竹筒 D=28/W=5 各 2 根，量 L 验证管公式。</span></div>
+      <div class="checkline"><i></i><span><b>第 2 周 · 圆片尺寸扫描</b>：固定 h=2.2 mm（另做一组 3.0 mm 做厚度对照），做 a=50/60/70/80 mm 四片（正圆）；再各加一组弧高 5/10 mm 的弧片，测 k<sub>弧</sub>。</span></div>
+      <div class="checkline"><i></i><span><b>第 3 周 · 双音与混合试样</b>：做 ε=0.1/0.2/0.3/0.4 的椭圆片各 2 片，测正鼓/侧鼓两个峰标定 κ；另做黄铜管 D=22/W=2（D 是平均管径，即外径 24）与竹筒 D=28/W=5 各 2 根，量 L 验证管公式。</span></div>
       <div class="checkline"><i></i><span><b>第 4 周 · 定型与录音</b>：按"制样表"出一组五声/七声音列，同条件各录两次（硬槌、软槌各一版）交乐团试听；整理 1 页数据表 + 频谱截图。</span></div>
       <div class="tip">每一步都把数据回填到工作台（E、k<sub>弧</sub>、κ、管长修正），页面算出来的数就会越来越可信；没回填前，频率只能当"量级参考"。</div>
     </div>
@@ -1281,7 +1316,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 </section>
 
 <footer class="wrap" style="max-width:1200px;margin:0 auto;padding-left:18px;padding-right:18px">
-  醴陵瓷 · 风铃声学工作台（多材质 DIY 版）｜ 解析式计算 + 文献调研整理 ｜ 2026-12-22
+  醴陵瓷 · 风铃声学工作台（多材质 DIY 版）｜ 解析式计算 + 文献调研整理 ｜ 2026-12-23
 </footer>
 </main>
 
@@ -1549,7 +1584,7 @@ function plateFreqFor(lam,E,rho,nu,a,h){ var am=a/1000, hm=h/1000; return lam/(2
 /* =====================================================================
    2. 全局状态
    ===================================================================== */
-var S = {mat:'liling', E:70, rho:2400, nu:0.20, a:80, h:2.2, eps:0.25, kappa:0.33, dh:0, karc:1.0, shrink:0};
+var S = {mat:'liling', E:65, rho:2400, nu:0.22, a:80, h:2.2, eps:0.25, kappa:0.33, dh:0, karc:1.0, shrink:0};
 var DESIGN = {style:'war', form:'chime', units:[], trans:0, sel:-1};
 var PLAY = {on:false, beat:0.5, sched:null, events:[], loopEnd:0, a0:0, beatOn:-1};
 var HITS = [];
@@ -1593,7 +1628,7 @@ function unitFreq(u){
 }
 function unitDim(u){
   if(u.kind==='plate') return 'Ø'+(2*u.a*u.mul).toFixed(0)+'×h'+u.h.toFixed(1)+' mm';
-  if(u.kind==='tube') return 'L'+(u.L*u.mul).toFixed(0)+'×Ø'+u.D.toFixed(0)+'×壁'+u.W.toFixed(1)+' mm';
+  if(u.kind==='tube') return 'L'+(u.L*u.mul).toFixed(0)+'×平均Ø'+u.D.toFixed(0)+'（外径'+(u.D+u.W).toFixed(0)+'）×壁'+u.W.toFixed(1)+' mm';
   return 'L'+(u.L*u.mul).toFixed(0)+'×h'+u.h.toFixed(1)+' mm';
 }
 /* 换材质 / 换形状：保持频率完全不变，按新参数重算尺寸 */
@@ -2001,7 +2036,7 @@ function saveNow(){
              h:+document.getElementById('gH').value, mul:+document.getElementById('gMul').value};
     var sh = {scale:SHEET_SCALE, base:SHEET.base, oct:SHEET.oct, mode:SHEET.mode, baseHz:SHEET.baseHz, maxHz:SHEET.maxHz};
     var bpmEl = document.getElementById('bpm');
-    var payload = {v:3, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
+    var payload = {v:4, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
                    S:{mat:S.mat, E:S.E, rho:S.rho, nu:S.nu, a:S.a, h:S.h, eps:S.eps, kappa:S.kappa, dh:S.dh, karc:S.karc, shrink:S.shrink},
                    gen:g, sheet:sh};
     localStorage.setItem(LS_KEY, JSON.stringify(payload));
@@ -2018,7 +2053,7 @@ function restoreState(){
   try{
     var raw = localStorage.getItem(LS_KEY); if(!raw) return false;
     var d = JSON.parse(raw);
-    if(!d || (d.v!==2 && d.v!==3) || !d.design || !Array.isArray(d.design.units)) return false;
+    if(!d || (d.v!==2 && d.v!==3 && d.v!==4) || !d.design || !Array.isArray(d.design.units)) return false;
     if(d.v===2){
       // v2 → v3：旧版醴陵瓷片是按 4.5 mm 体系存的，统一换算到 2.2 mm 体系，避免旧缓存把 4.5 又带回来
       var hMap={4.5:2.2,5.5:2.8,4:2,3.5:1.8,3:1.6,6:3,5:2.5};
@@ -2026,6 +2061,11 @@ function restoreState(){
       if(d.gen && Math.abs(+d.gen.h-4.5)<0.01) d.gen.h=2.2;
       if(d.S && d.S.mat==='liling' && Math.abs(+d.S.h-5)<0.01) d.S.h=2.2;
       d.v=3;
+    }
+    if(d.v===3){
+      // v3 → v4（2026-12-23）：醴陵瓷材料参数已从旧估 E=70/ν=0.20 改为手册暂用 E=65/ν=0.22，旧存档里没动过的跟着材料库刷新
+      if(d.S && d.S.mat==='liling' && Math.abs(+d.S.E-70)<0.01 && Math.abs(+d.S.nu-0.20)<0.001){ d.S.E=65; d.S.nu=0.22; }
+      d.v=4;
     }
     var units = d.design.units.filter(validUnit);
     if(!units.length) return false;
@@ -3106,12 +3146,12 @@ function bindEvents(){
   });
   document.getElementById('dlDesign').addEventListener('click', function(){
     var st=STYLES[DESIGN.style];
-    var csv='序号,音名,频率Hz,材质,形状,主尺寸mm,厚度或壁厚mm,当前尺寸倍率\n';
+    var csv='序号,音名,频率Hz,材质,形状,主尺寸mm,厚度或壁厚mm,平均管径mm,外径mm,当前尺寸倍率\n';
     DESIGN.units.forEach(function(u,i){
       var f=unitFreq(u), nn=noteOf(f);
       var main=u.kind==='plate' ? (2*u.a*u.mul) : (u.L*u.mul);
       var th=u.kind==='plate' ? u.h : (u.kind==='tube' ? u.W : u.h);
-      csv += [i+1, nn.name, f.toFixed(1), MAT_BY[u.mat].name, KIND_CN[u.kind], main.toFixed(1), th.toFixed(1), u.mul.toFixed(2)].join(',')+'\n';
+      csv += [i+1, nn.name, f.toFixed(1), MAT_BY[u.mat].name, KIND_CN[u.kind], main.toFixed(1), th.toFixed(1), (u.kind==='tube'?u.D.toFixed(1):''), (u.kind==='tube'?(u.D+u.W).toFixed(1):''), u.mul.toFixed(2)].join(',')+'\n';
     });
     csv += '\n风格,'+st.name+',速度bpm,'+document.getElementById('bpm').value+',调式,'+st.mode+'\n';
     if(downloadCSV('醴陵瓷风铃_设计表.csv', csv)) toast('已导出设计表 CSV');
