@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch and clean
         run: |
-          curl -fsSL "https://kcn1q57vzo31.doubao.link/app/app_17mg2c8j30c/" -o raw.html
+          curl -fsSL -H "Cache-Control: no-cache" "https://kcn1q57vzo31.doubao.link/app/app_17mg2c8j30c/?v=$(date +%s)" -o raw.html
           python3 - <<'PY'
           import re
           s = open('raw.html', encoding='utf-8', errors='ignore').read()
