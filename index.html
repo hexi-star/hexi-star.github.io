@@ -1001,6 +1001,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <li><b>素烧 vs 釉烧陶瓷（Bridges 2023）</b>：同一条瓷板，素烧 E≈11.3 GPa → cone-6（约 1220 ℃）E≈22.2 GPa，频率几乎翻倍；密度仅 2005→2180 kg/m³。也就是说<b>烧成温度比配料更能决定音高</b>。</li>
         <li><b>陶瓷花盆 / 陶瓷钟</b>：最低分音 <span class="mono">f ≈ 20575·d<sup>−2.296</sup>·t<sup>0.8654</sup></span>（d、t 以米计），磨薄边沿只降不升。</li>
         <li><b>双音编钟</b>：正鼓音节线过侧鼓、侧鼓音节线过正鼓，所以敲哪边只激起哪一组；正、侧鼓音差小三度或大三度；调音靠磨内壁，只能磨低不能磨高。</li>
+        <li><b>编磬（瓷磬）一器双音</b>：工作台的编磬形态里，每片磬可设小三度 / 大三度侧音——敲中间出正音、敲两侧出侧音。做法与编钟同源：磬片弧面化（合瓦化）并让两侧壁厚略有差，使一对重合模态劈开（见调音台「椭圆化 ε / 侧鼓音」）；双音比是设计目标值，须按试样实测标定。</li>
       </ul>
     </div>
   </div>
@@ -1561,7 +1562,7 @@ var HIST = {stack:[], idx:-1};
 function makeUnit(matId, kind, midi, optH){
   var m = MAT_BY[matId]||MATS[0], f = midiToF(midi), def = m.def||{};
   var u = {mat:m.id, kind:kind, midi:midi, mul:1};
-  if(kind==='plate'){ u.h = optH || def.plateH || 5; u.a = solvePlateA(f, m.E, m.rho, m.nu, u.h); }
+  if(kind==='plate'){ u.h = optH || def.plateH || 5; u.a = solvePlateA(f, m.E, m.rho, m.nu, u.h); if((DESIGN.form||'chime')==='qing') u.dual='M3'; }
   else if(kind==='tube'){ u.D = def.tubeD || 22; u.W = def.tubeW || 2.5; u.L = solveTubeL(f, m.E, m.rho, u.D, u.W); }
   else { u.h = optH || def.barH || 10; u.L = solveBarL(f, m.E, m.rho, u.h); }
   return u;
@@ -1581,6 +1582,8 @@ function unitFreq(u){
   if(u.kind==='tube') return tubeFreq(c.E, c.rho, u.D, u.W, u.L*u.mul);
   return barFreq(c.E, c.rho, u.h, u.L*u.mul);
 }
+function dualRatio(u){ return u && u.dual==='m3' ? 1.189207 : (u && u.dual==='M3' ? 1.259921 : 1); }
+function dualName(u){ return u && u.dual==='m3' ? '小三度' : (u && u.dual==='M3' ? '大三度' : ''); }
 function unitDim(u){
   if(u.kind==='plate') return 'Ø'+(2*u.a*u.mul).toFixed(0)+'×h'+u.h.toFixed(1)+' mm';
   if(u.kind==='tube') return 'L'+(u.L*u.mul).toFixed(0)+'×平均Ø'+u.D.toFixed(0)+'（外径'+(u.D+u.W).toFixed(0)+'）×壁'+u.W.toFixed(1)+' mm';
@@ -1597,6 +1600,8 @@ function convertUnit(u, matId, kind){
   if(u.px!==undefined) nc.px = u.px;
   if(u.py!==undefined) nc.py = u.py;
   if(u.deg) nc.deg = u.deg;
+  if(u.dual) nc.dual = u.dual;
+  if(kind==='plate' && !nc.dual && (DESIGN.form||'chime')==='qing') nc.dual='M3';
   if(kind==='plate'){
     var h = (u.kind==='plate' && same) ? u.h : (def.plateH||5);
     nc.h = h; nc.a = solvePlateA(f, E, rho, nu, h);
@@ -1641,18 +1646,21 @@ function validUnit(u){
    ===================================================================== */
 var DPR = Math.min(2, window.devicePixelRatio||1);
 var AUDIO = {ctx:null, master:null};
+var VOICES = [], MAX_VOICES = 16;
 function ensureCtx(){
   if(!AUDIO.ctx){
     var AC = window.AudioContext||window.webkitAudioContext;
     AUDIO.ctx = new AC();
     AUDIO.master = AUDIO.ctx.createGain();
-    AUDIO.master.gain.value = 0.36;
+    AUDIO.master.gain.value = 0.30;
+    var hp = AUDIO.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=65; hp.Q.value=0.6;
+    AUDIO.master.connect(hp);
     if(AUDIO.ctx.createDynamicsCompressor){
       var comp = AUDIO.ctx.createDynamicsCompressor();
-      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.25;
-      AUDIO.master.connect(comp); comp.connect(AUDIO.ctx.destination);
+      comp.threshold.value = -10; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.003; comp.release.value = 0.12;
+      hp.connect(comp); comp.connect(AUDIO.ctx.destination);
     } else {
-      AUDIO.master.connect(AUDIO.ctx.destination);
+      hp.connect(AUDIO.ctx.destination);
     }
   }
   if(AUDIO.ctx.state === 'suspended'){ try{ AUDIO.ctx.resume(); }catch(e){} }
@@ -1665,48 +1673,100 @@ function t60Of(m, f){
   if(!base || !isFinite(base)) base = 1.5;
   return clamp(base * (440 / Math.max(60, f)), 0.06, 40);
 }
-function synthTone(f, matId, kind, when, vel, form){
+function pruneVoices(){
+  var now = AUDIO.ctx ? AUDIO.ctx.currentTime : 0;
+  VOICES = VOICES.filter(function(v){ return !v.endAt || v.endAt > now - 0.05; });
+}
+function fadeVoice(v, dur){
+  if(!AUDIO.ctx || !v || v.dead) return;
+  var c = AUDIO.ctx, now = c.currentTime, d = Math.max(0.02, dur || 0.08);
+  try{
+    var g = v.out.gain;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(Math.max(0.0002, g.value), now);
+    g.exponentialRampToValueAtTime(0.0001, now + d);
+  }catch(e){}
+  v.dead = true; v.endAt = now + d + 0.05;
+}
+function dampAllVoices(dur){
+  if(!AUDIO.ctx) return;
+  var now = AUDIO.ctx.currentTime;
+  VOICES.forEach(function(v){ if(!v.dead && v.startAt <= now + 0.06 && v.endAt > now) fadeVoice(v, dur || 0.06); });
+}
+function synthTone(f, matId, kind, when, vel, form, opts){
+  opts = opts || {};
   var c = ensureCtx();
   var t0 = (when!==undefined && when!==null) ? Math.max(when, c.currentTime+0.005) : c.currentTime+0.01;
   var m = MAT_BY[matId];
   var qing = ((form || DESIGN.form)==='qing');
   var damp = qing ? 0.62 : 1.0;   // 编磬：磬片架在木托上，接触点会吃振（保守估计，待实测）
-  var parts = PARTIALS[kind]||PARTIALS.plate;
+  if(typeof opts.t60Mul === 'number') damp *= opts.t60Mul;
+  var parts = opts.parts || PARTIALS[kind]||PARTIALS.plate;
+
+  pruneVoices();
+  // 复音上限：只统计已经/即将发音的声部；超出就把最老的淡出，避免叠加成一片糊
+  var live = VOICES.filter(function(v){ return !v.dead && v.startAt <= c.currentTime + 0.25 && v.endAt > c.currentTime; });
+  var maxV = opts.maxVoices || MAX_VOICES;
+  while(live.length >= maxV){ var old = live.shift(); fadeVoice(old, 0.09); }
+
   var out = c.createGain();
-  out.gain.value = 0.40*vel;
+  var g0 = 0.34 * Math.max(0.05, vel||1) * (opts.gainMul || 1);
+  out.gain.value = g0;
   out.connect(AUDIO.master);
-  // 1) 敲击瞬态：十几毫秒的带通噪声，补上"打一下"的实体敲击感（硬脆材料更亮更脆，软材料更闷）
-  var hard = m.tim ? m.tim.b : 0.6; if(qing) hard = clamp(hard + 0.18, 0.2, 1);  // 石/木槌比风铃的碰片更硬
+
+  // 1) 敲击瞬态：更短更紧的带通噪声，补"打一下"的实体敲击感（硬脆材料更亮更脆，软材料更闷）
+  var hard = m.tim ? m.tim.b : 0.6; if(qing) hard = clamp(hard + 0.16, 0.2, 1);
+  if(typeof opts.bright==='number') hard = clamp(hard + opts.bright, 0.2, 1);
   try{
-    var dur = 0.012 + 0.014*(1-hard);
+    var dur = 0.006 + 0.010*(1-hard);
     var n = Math.max(1, Math.floor(c.sampleRate * dur));
     var buf = c.createBuffer(1, n, c.sampleRate); var d = buf.getChannelData(0);
-    for(var i=0;i<n;i++){ d[i] = (Math.random()*2-1) * Math.exp(-i/(n*0.30)); }
+    for(var i=0;i<n;i++){ var x=i/n; d[i] = (Math.random()*2-1) * Math.exp(-x*4.2) * (1-x); }
     var src = c.createBufferSource(); src.buffer = buf;
     var bp = c.createBiquadFilter(); bp.type='bandpass';
-    bp.frequency.value = clamp(f*(2.0+3.0*hard), 600, 6500); bp.Q.value = 1.0;
-    var ng = c.createGain(); ng.gain.value = 0.50*(0.20+0.80*hard)*(qing?1.25:0.92);
+    bp.frequency.value = clamp(f*(3.0+3.5*hard), 900, 7000); bp.Q.value = 1.6;
+    var ng = c.createGain(); ng.gain.value = (0.20+0.30*hard)*(qing?1.10:0.90);
     src.connect(bp); bp.connect(ng); ng.connect(out); src.start(t0);
   }catch(err){}
-  // 2) 各阶分音：每阶按自己的频率算余音（T60∝1/f），所以高音先走、低音拖着尾巴
+
+  // 2) 各阶分音：每阶按自己的频率算余音（T60∝1/f，高次分音再快一档），高音先走、低音拖着尾巴
+  var durMax = 0;
   parts.forEach(function(r,i){
     var a = m.amps[Math.min(i, m.amps.length-1)];
     if(a<=0.001) return;
     var fi = f*r;
-    // 板的双峰（doublet）轻微失谐 → 缓慢拍频，听感"空、闪、活"；管/条的拍频弱一些
-    var beat = (kind==='plate') ? (m.cat==='玻璃'?0.0016:(m.cat==='陶瓷'?0.0011:0.0008)) : (kind==='tube'?0.0006:0.0003);
-    var oscs = (i<=1) ? [[0,a],[beat, a*0.42]] : [[0,a]];
+    var t60i = t60Of(m, fi) * damp / (1 + 0.85*(r-1));
+    // 板的双峰（doublet）轻微失谐 → 缓慢拍频；幅度压低，只留一点"活"，不糊
+    var beat = 0;
+    if(i<=1 && !opts.noBeat){
+      beat = (kind==='plate') ? (m.cat==='玻璃'?0.0008:(m.cat==='陶瓷'?0.0006:0.0005)) : (kind==='tube'?0.0004:0.0002);
+      if(qing) beat *= 0.45;
+      if(typeof opts.beatMul==='number') beat *= opts.beatMul;
+    }
+    var oscs = (i<=1 && beat) ? [[0,a],[beat, a*(qing?0.22:0.30)]] : [[0,a]];
     oscs.forEach(function(pair){
       var fr = fi*(1+pair[0]);
       var o = c.createOscillator(); o.type='sine'; o.frequency.value = fr;
       var g = c.createGain();
-      var Ti = 1.3333 * t60Of(m, fr) * damp;   // 从峰值衰减到 1e-4（−80 dB）所需时间 → 实际 t60 就是 t60Of
+      var Ti = 1.3333 * t60i;
+      var peak = Math.max(pair[1],0.0002);
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(Math.max(pair[1],0.0002), t0+0.0025);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.0025+Ti);
-      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+0.0025+Ti+0.05);
+      g.gain.exponentialRampToValueAtTime(peak, t0+0.0018);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.0018+Ti);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+0.0018+Ti+0.05);
+      durMax = Math.max(durMax, 0.0018+Ti);
     });
   });
+
+  var v = {out:out, startAt:t0, endAt:t0+durMax+0.05, dead:false};
+  if(opts.hold && opts.hold>0){
+    var tEnd = t0 + opts.hold, fd = opts.fade || 0.09;
+    try{ out.gain.setValueAtTime(g0, tEnd); out.gain.exponentialRampToValueAtTime(0.0001, tEnd+fd); }catch(e){}
+    v.endAt = tEnd + fd + 0.05;
+  }
+  VOICES.push(v);
+  if(VOICES.length > 60) VOICES.splice(0, VOICES.length-60);
+  return v;
 }
 var WAVE = {voices:[], push:function(f, vel, t, t60){
   var tau = t60 ? clamp(t60/4.2, 0.12, 3.6) : clamp(0.35 + 260/f, 0.35, 2.2);
@@ -2201,6 +2261,28 @@ function strike(u, when, vel){
   u.vel = vel||0.9;
   WAVE.push(f, vel||0.9, now, t60Of(MAT_BY[u.mat], f) * (form==='qing'?0.62:1));
 }
+function strikeSide(u, when, vel){
+  if(!u) return;
+  var R=dualRatio(u), form='qing';
+  var f=unitFreq(u)*R, now=performance.now()/1000;
+  synthTone(f, u.mat, u.kind, when, (vel||0.9)*0.92, form, {bright:0.05, t60Mul:0.90, beatMul:0.55});
+  u.swingT = (when && AUDIO.ctx && when>AUDIO.ctx.currentTime+0.05) ? now + (when-AUDIO.ctx.currentTime) : now;
+  u.vel = vel||0.9;
+  WAVE.push(f, (vel||0.9)*0.9, now, t60Of(MAT_BY[u.mat], f) * 0.62 * 0.90);
+}
+function playDual(u){
+  if(!u) return;
+  var R=dualRatio(u); if(R<=1){ strike(u, null, 0.95); return; }
+  var c=ensureCtx(); var now=c.currentTime+0.02;
+  dampAllVoices(0.05);
+  var f1=unitFreq(u), f2=f1*R;
+  synthTone(f1, u.mat, u.kind, now, 0.95, 'qing', {hold:0.72, fade:0.10});
+  synthTone(f2, u.mat, u.kind, now+0.82, 0.88, 'qing', {bright:0.05, t60Mul:0.90, beatMul:0.55});
+  var nt=performance.now()/1000;
+  WAVE.push(f1, 0.9, nt, t60Of(MAT_BY[u.mat], f1) * 0.62);
+  WAVE.push(f2, 0.85, nt, t60Of(MAT_BY[u.mat], f2) * 0.62 * 0.90);
+  u.swingT=nt; u.vel=0.95;
+}
 function normAll(W){
   var n=DESIGN.units.length, slot=(W-28)/Math.max(1,n);
   DESIGN.units.forEach(function(u,i){
@@ -2244,6 +2326,7 @@ function renderUnits(){
       + '<span class="ufreq">'+fmtHz(f)+' Hz</span>'
       + '<span class="umeta">'+m.short+' · '+KIND_CN[u.kind]+' · '+unitDim(u)+'</span>'
       + (u.deg?'<span class="tag b">'+u.deg+'</span>':'')
+      + (((DESIGN.form||'chime')==='qing' && u.kind==='plate' && dualRatio(u)>1) ? '<span class="tag b">双音 '+dualName(u)+'</span>' : '')
       + '</div>';
   });
   box.innerHTML=h;
@@ -2260,6 +2343,7 @@ function renderEditor(){
   }
   var m=MAT_BY[u.mat], f=unitFreq(u), nn=noteOf(f);
   var isPlate=u.kind==='plate', isTube=u.kind==='tube';
+  var isQing=((DESIGN.form||'chime')==='qing');
   var tmin=isPlate?1:(isTube?0.5:4), tmax=isPlate?12:(isTube?8:30), tstep=0.1;
   var tval=isPlate?u.h:(isTube?u.W:u.h), tlabel=isPlate?'壁厚 h':(isTube?'壁厚 W':'厚 h');
   var ovr=(typeof u.E==='number'||typeof u.nu==='number')?' <span class="tag w">自定义参数</span>':'';
@@ -2284,6 +2368,19 @@ function renderEditor(){
    + '<div class="insp-row"><span class="lab">形状</span><div class="seg">'
    +   ['plate','tube','bar'].map(function(k){ return '<button data-kind="'+k+'" class="'+(u.kind===k?'on':'')+'">'+KIND_CN[k]+'</button>'; }).join('')
    + '</div><span class="lab" style="margin-left:auto">顺序</span><div class="seg"><button data-act="ordprev" title="在清单中前移">◀</button><button data-act="ordnext" title="在清单中后移">▶</button></div></div>'
+   + ((isQing && isPlate) ? (function(){
+       var dk=(u.dual==='m3'||u.dual==='M3') ? u.dual : 'off', sr=dualRatio(u);
+       var seg='<div class="insp-row"><span class="lab">双音</span><div class="seg">'
+         + [['off','单音'],['m3','小三度'],['M3','大三度']].map(function(o){ return '<button data-dual="'+o[0]+'" class="'+(dk===o[0]?'on':'')+'">'+o[1]+'</button>'; }).join('')
+         + '</div></div>';
+       if(sr>1){
+         var fs=f*sr;
+         return seg
+           + '<div class="hint" style="margin:-4px 0 6px">敲<b>中间</b> = 正音 <b>'+nn.name+'</b>（'+fmtHz(f)+' Hz）；敲<b>两侧</b> = 侧音 <b>'+noteOf(fs).name+'</b>（'+fmtHz(fs)+' Hz，'+dualName(u)+'）。</div>'
+           + '<div class="btnrow"><button class="btn sm" data-act="hearMain">▶ 正音</button><button class="btn sm" data-act="hearSide">▶ 侧音</button><button class="btn sm" data-act="hearDual">▶ 双音（中→侧）</button></div>';
+       }
+       return seg + '<div class="hint" style="margin:-4px 0 6px">单音磬片。选「小三度 / 大三度」后，同一片敲中间与两侧会发出相差三度的两个音。</div>';
+     })() : '')
    + '<div class="insp-row"><span class="lab">材质</span><div class="seg wrap">'
    +   cats.map(function(c){ return '<button data-cat="'+c+'" class="'+(MATFILTER===c?'on':'')+'">'+(c==='all'?'全部':c)+'</button>'; }).join('')
    + '</div></div>'
@@ -2472,7 +2569,7 @@ function renderForm(){
   var hint=document.getElementById('formHint');
   if(hint){
     hint.innerHTML = (f==='qing')
-      ? '<b>编磬（示意形态）：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。注意：音高仍按圆片/瓷片公式估算，<b>不是仿古石磬模型</b>——瓷片默认 2.2 mm 是薄胎瓷量级；真要仿石磬实物，厚度得按 <b>16–39 mm</b>（厘米级）来，别拿 2.2 当石磬。'
+      ? '<b>编磬（示意形态）：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。注意：音高仍按圆片/瓷片公式估算，<b>不是仿古石磬模型</b>——瓷片默认 2.2 mm 是薄胎瓷量级；真要仿石磬实物，厚度得按 <b>16–39 mm</b>（厘米级）来，别拿 2.2 当石磬。<br><b>一器双音：</b>每片磬可在单件面板设「小三度 / 大三度」——敲<b>中间</b>发正音，敲<b>两侧</b>发侧音（相差三度）。原理与编钟正鼓/侧鼓同源：磬片弧面化（合瓦）加上两侧壁厚差把一对模态劈开；这里是设计目标值，实际比例需按试样在调音台用 ε / δh 标定。'
       : '<b>风铃（默认）：</b>在乐团 / 室内乐里它是<b>打击乐声部</b>——什么时候响由谱和演奏员决定，不是靠风：按谱在拍点上敲单音，或手从一端一掠而过做<b>扫奏</b>（树铃式刮奏，约 0.34 秒扫完整排）。管/片只靠一根线吊着，节点几乎不吃振动，所以轻碰也能拖很长。';
   }
   var qb=document.getElementById('btnQingAll'); if(qb) qb.style.display = (f==='qing') ? '' : 'none';
@@ -2483,6 +2580,7 @@ function setForm(f){
   if((DESIGN.form||'chime')===f) return;
   if(PLAY.on) stopDemo();
   DESIGN.form=f;
+  if(f==='qing'){ DESIGN.units.forEach(function(u){ if(u.kind==='plate' && !u.dual) u.dual='M3'; }); }
   commit(); renderAll();
   toast(f==='qing' ? '切到「编磬」：木架、短钩、槌击，余音短一截（示意模型；石磬实厚 16–39 mm，别套 2.2）' : '切回「风铃」：悬线、轻碰、余音长');
 }
@@ -2566,6 +2664,7 @@ function startDemo(){
   var b=document.getElementById('btnPlay'); b.textContent = isChime ? '▶ 演示中（按谱敲）…' : '▶ 编磬演示中…'; b.classList.add('playing');
 }
 function stopDemo(){
+  dampAllVoices(0.07);
   PLAY.on=false; PLAY.events=[]; PLAY.loopEnd=0; PLAY.beatOn=-1;
   document.querySelectorAll('#beatLeds i').forEach(function(i){ i.classList.remove('on'); });
   var b=document.getElementById('btnPlay'); if(b){ b.textContent='▶ 自动演示'; b.classList.remove('playing'); }
@@ -2792,12 +2891,16 @@ function aimRatio(R){
   document.getElementById('rd').value=Math.round(dh);
   renderTune();
 }
-function previewTone(f, matId, decay){
+function previewTone(f, matId, decay, opts){
   // 与工作台同一套物理衰减：余音随频率走 + 敲击瞬态；decay 传入时临时覆盖 440 Hz 标定值
+  opts = opts || {};
+  ensureCtx();
+  if(!opts.keep) dampAllVoices(0.05);
   var m=MAT_BY[matId]; var old=m.decay;
   if(typeof decay==='number' && decay>0) m.decay=decay;
-  synthTone(f, matId, 'plate', null, 1.0);
-  WAVE.push(f, 0.9, performance.now()/1000, t60Of(m, f));
+  var fm=opts.form||DESIGN.form||'chime';
+  synthTone(f, matId, 'plate', null, (opts.vel!==undefined?opts.vel:0.95), fm, opts);
+  WAVE.push(f, 0.9, performance.now()/1000, t60Of(m, f) * (fm==='qing'?0.62:1));
   m.decay=old;
 }
 /* —— 调音台 ↔ 工作台 联动 —— */
@@ -3008,8 +3111,13 @@ function bindEvents(){
       commit(); strike(DESIGN.units[i], null, 0.9); renderAll();
       return;
     }
+    var db=e.target.closest('[data-dual]');
+    if(db){ u.dual=db.dataset.dual; commit(); renderAll(); if(dualRatio(u)>1) playDual(u); return; }
     var btn=e.target.closest('[data-act]'); if(!btn) return;
     var act=btn.dataset.act;
+    if(act==='hearMain'){ previewTone(unitFreq(u), u.mat, null, {form:'qing'}); return; }
+    if(act==='hearSide'){ previewTone(unitFreq(u)*dualRatio(u), u.mat, null, {form:'qing', bright:0.05, t60Mul:0.90, beatMul:0.55, vel:0.88}); return; }
+    if(act==='hearDual'){ playDual(u); return; }
     if(act==='toTune'){ loadUnitToTune(i); return; }
     if(act==='up'){ retune(u,1); strike(u,null,0.9); }
     else if(act==='dn'){ retune(u,-1); strike(u,null,0.9); }
@@ -3298,8 +3406,9 @@ function bindEvents(){
     if(tb) tb.addEventListener('click', function(){
       var c=ensureCtx();
       var seq=[72,74,76,79, 79,76,74,null, 74,76,79,81, 79,76,74,72, 72,84,74,86, 76,88,79,91, 81,93,91,88, 86,84,null,null];
+      dampAllVoices(0.06);
       var t0=c.currentTime+0.08, beat=1.0; // 60 BPM
-      seq.forEach(function(m,i){ if(m!==null) synthTone(midiToF(m), 'liling', 'plate', t0+i*beat, 0.85); });
+      seq.forEach(function(m,i){ if(m!==null) synthTone(midiToF(m), 'liling', 'plate', t0+i*beat, 0.85, 'chime'); });
       toast('《初鸣》8 小节：近似醴陵瓷音色，60 拍/分（目标十音）');
     });
     function zlSpan(){
@@ -3408,7 +3517,12 @@ function bindEvents(){
   });
   document.getElementById('playBoth').addEventListener('click', function(){
     var f1=plateFreq(S.E,S.rho,S.nu,S.a,S.h)*S.karc; var f2=f1*(1+S.kappa*S.eps)*(1+S.dh/100);
-    previewTone(f1,S.mat); setTimeout(function(){ previewTone(f2,S.mat); }, 1300);
+    var c=ensureCtx(); var now=c.currentTime+0.02; dampAllVoices(0.05);
+    var fm=DESIGN.form||'chime';
+    synthTone(f1, S.mat, 'plate', now, 0.95, fm, {hold:0.72, fade:0.10});
+    synthTone(f2, S.mat, 'plate', now+0.82, 0.90, fm, {});
+    var nt=performance.now()/1000, m=MAT_BY[S.mat], qm=(fm==='qing'?0.62:1);
+    WAVE.push(f1, 0.9, nt, t60Of(m, f1)*qm); WAVE.push(f2, 0.85, nt, t60Of(m, f2)*qm);
   });
 
   // 调音台 ↔ 工作台
