@@ -2202,30 +2202,89 @@ function drawStage(t){
     if(u.kind==='plate'){
       var rpx=Math.max(12, u.a*u.mul*s);
       if(isQing){
-        // 编磬：磬片是竖长、上窄下宽的板，顶上钻一个小孔
-        wpx = Math.max(20, rpx*1.5); hpx = Math.max(34, rpx*2.0);
-        var sg=g.createLinearGradient(-wpx/2,dy,wpx/2,dy+hpx);
-        sg.addColorStop(0,m.col[0]); sg.addColorStop(0.5,m.col[1]); sg.addColorStop(1,m.col[2]);
-        g.fillStyle=sg; g.beginPath();
-        g.moveTo(-wpx*0.36,dy); g.lineTo(wpx*0.36,dy);
-        g.quadraticCurveTo(wpx*0.5,dy+hpx*0.05,wpx*0.5,dy+hpx*0.15);
-        g.quadraticCurveTo(wpx*0.5,dy+hpx*0.92,wpx*0.30,dy+hpx);
-        g.lineTo(-wpx*0.30,dy+hpx);
-        g.quadraticCurveTo(-wpx*0.5,dy+hpx*0.92,-wpx*0.5,dy+hpx*0.15);
-        g.quadraticCurveTo(-wpx*0.5,dy+hpx*0.05,-wpx*0.36,dy);
-        g.closePath(); g.fill();
-        g.strokeStyle=m.col[2]; g.lineWidth=1.4; g.stroke();
-        g.fillStyle='rgba(27,42,58,.30)'; g.beginPath(); g.arc(0,dy+hpx*0.11,Math.max(1.6,wpx*0.055),0,6.283); g.fill();
-        g.fillStyle='rgba(255,255,255,.26)'; g.beginPath(); g.ellipse(-wpx*0.17,dy+hpx*0.44,wpx*0.07,hpx*0.16,-0.18,0,6.283); g.fill();
+        // 编磬：竖长磬片，做出侧面厚度、顶面倒棱和投影，不再是一张平片
+        wpx = Math.max(24, rpx*1.58); hpx = Math.max(38, rpx*1.96);
+        var th = Math.max(5, wpx*0.17), fw = wpx - th;
+        // 投影
+        g.fillStyle='rgba(27,42,58,.16)';
+        g.beginPath(); g.ellipse(th*0.55, dy+hpx+3, fw*0.43, Math.max(3,hpx*0.055), 0, 0, 6.283); g.fill();
+        // 侧面（右缘 + 顶缘的厚度）
+        function qingPath(ox, oy, w0, h0){
+          g.beginPath();
+          g.moveTo(-w0*0.36+ox, oy);
+          g.lineTo(w0*0.36+ox, oy);
+          g.quadraticCurveTo(w0*0.5+ox, oy+h0*0.05, w0*0.5+ox, oy+h0*0.16);
+          g.quadraticCurveTo(w0*0.5+ox, oy+h0*0.92, w0*0.30+ox, oy+h0);
+          g.lineTo(-w0*0.30+ox, oy+h0);
+          g.quadraticCurveTo(-w0*0.5+ox, oy+h0*0.92, -w0*0.5+ox, oy+h0*0.16);
+          g.quadraticCurveTo(-w0*0.5+ox, oy+h0*0.05, -w0*0.36+ox, oy);
+          g.closePath();
+        }
+        qingPath(th, -th*0.42, fw, hpx);
+        var sgSide=g.createLinearGradient(0,dy,0,dy+hpx);
+        sgSide.addColorStop(0,m.col[2]); sgSide.addColorStop(0.38,'#55697d'); sgSide.addColorStop(1,m.col[2]);
+        g.fillStyle=sgSide; g.fill();
+        // 正面
+        qingPath(0, 0, fw, hpx);
+        var sg=g.createLinearGradient(-fw*0.5,dy,fw*0.5,dy+hpx);
+        sg.addColorStop(0,m.col[0]); sg.addColorStop(0.28,m.col[1]); sg.addColorStop(0.55,m.col[0]); sg.addColorStop(0.84,m.col[1]); sg.addColorStop(1,m.col[0]);
+        g.fillStyle=sg; g.fill();
+        g.strokeStyle=m.col[2]; g.lineWidth=1.2; g.stroke();
+        // 顶面倒棱
+        g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=1.4;
+        g.beginPath(); g.moveTo(-fw*0.34+th*0.4, dy-th*0.28); g.lineTo(fw*0.34+th*0.4, dy-th*0.28); g.stroke();
+        // 高光
+        g.fillStyle='rgba(255,255,255,.34)';
+        g.beginPath(); g.moveTo(-fw*0.25, dy+hpx*0.13); g.lineTo(-fw*0.15, dy+hpx*0.11); g.lineTo(-fw*0.19, dy+hpx*0.88); g.lineTo(-fw*0.29, dy+hpx*0.86); g.closePath(); g.fill();
+        // 挂孔（带内壁高光）
+        g.fillStyle='rgba(24,36,48,.46)'; g.beginPath(); g.arc(0, dy+hpx*0.11, Math.max(1.6, fw*0.055), 0, 6.283); g.fill();
+        g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=0.9; g.beginPath(); g.arc(0, dy+hpx*0.11, Math.max(1.6, fw*0.062), 0, 6.283); g.stroke();
+        // 上下两道浅浅的弦纹
+        g.strokeStyle='rgba(27,42,58,.13)'; g.lineWidth=0.8;
+        g.beginPath(); g.moveTo(-fw*0.33, dy+hpx*0.24); g.quadraticCurveTo(0, dy+hpx*0.275, fw*0.33, dy+hpx*0.24); g.stroke();
+        g.beginPath(); g.moveTo(-fw*0.36, dy+hpx*0.83); g.quadraticCurveTo(0, dy+hpx*0.865, fw*0.36, dy+hpx*0.83); g.stroke();
       } else {
-      wpx=2*rpx; hpx=2*rpx;
-      g.translate(0, dy+rpx);
-      var grd=g.createRadialGradient(-rpx*0.3,-rpx*0.3,rpx*0.1,0,0,rpx);
-      grd.addColorStop(0,'#ffffff'); grd.addColorStop(0.35,m.col[0]); grd.addColorStop(1,m.col[1]);
-      g.fillStyle=grd; g.beginPath(); g.arc(0,0,rpx,0,6.283); g.fill();
-      g.strokeStyle=m.col[2]; g.lineWidth=1.4; g.stroke();
-      g.beginPath(); g.arc(0,0,Math.max(2,rpx*0.12),0,6.283); g.strokeStyle='rgba(27,42,58,.25)'; g.lineWidth=1; g.stroke();
-      g.translate(0, -(dy+rpx));
+        // 风铃：倒杯形瓷铃（悬线吊挂、平口略外撇），不再是圆片
+        wpx = Math.max(22, rpx*1.66); hpx = Math.max(40, rpx*2.00);
+        var bw=wpx, bh=hpx, bot=dy+bh*0.86, neck=bw*0.48;
+        // 轻微落影
+        g.save(); g.shadowColor='rgba(27,42,58,.20)'; g.shadowBlur=7; g.shadowOffsetX=2; g.shadowOffsetY=3;
+        g.beginPath();
+        g.moveTo(-neck/2, dy);
+        g.lineTo(neck/2, dy);
+        g.quadraticCurveTo(bw*0.36, dy, bw*0.46, dy+bh*0.07);
+        g.quadraticCurveTo(bw*0.5, dy+bh*0.11, bw*0.5, dy+bh*0.20);
+        g.lineTo(bw*0.5, bot);
+        g.quadraticCurveTo(bw*0.5, bot+bh*0.10, 0, bot+bh*0.08);
+        g.quadraticCurveTo(-bw*0.5, bot+bh*0.10, -bw*0.5, bot);
+        g.lineTo(-bw*0.5, dy+bh*0.20);
+        g.quadraticCurveTo(-bw*0.5, dy+bh*0.11, -bw*0.46, dy+bh*0.07);
+        g.quadraticCurveTo(-bw*0.36, dy, -neck/2, dy);
+        g.closePath();
+        var grd=g.createLinearGradient(-bw*0.5,0,bw*0.5,0);
+        grd.addColorStop(0,m.col[1]); grd.addColorStop(0.16,m.col[0]); grd.addColorStop(0.42,'#ffffff'); grd.addColorStop(0.62,'#ffffff'); grd.addColorStop(0.82,m.col[0]); grd.addColorStop(1,m.col[1]);
+        g.fillStyle=grd; g.fill(); g.restore();
+        g.strokeStyle='rgba(49,70,91,.42)'; g.lineWidth=1.0; g.stroke();
+        // 底口：外沿 + 口内暗部，做出杯壳厚度
+        var rimY=bot+bh*0.08;
+        g.beginPath(); g.ellipse(0, rimY, bw*0.5, bh*0.085, 0, 0, 6.283);
+        g.fillStyle=m.col[1]; g.fill(); g.strokeStyle=m.col[2]; g.lineWidth=0.9; g.stroke();
+        g.beginPath(); g.ellipse(0, rimY+1.7, bw*0.42, bh*0.058, 0, 0, 6.283);
+        g.fillStyle='rgba(33,48,63,.48)'; g.fill();
+        // 左缘竖向高光
+        g.fillStyle='rgba(255,255,255,.50)';
+        g.beginPath(); g.ellipse(-bw*0.26, dy+bh*0.42, bw*0.055, bh*0.22, 0.06, 0, 6.283); g.fill();
+        // 釉下青花：小花 + 两片叶
+        var fx=0, fy=dy+bh*0.55, fs=Math.max(2.0, bw*0.092);
+        g.fillStyle='rgba(52,98,148,.55)'; g.strokeStyle='rgba(52,98,148,.55)'; g.lineWidth=Math.max(0.8,fs*0.35);
+        g.beginPath(); g.moveTo(fx, fy+fs*1.2); g.quadraticCurveTo(fx-bw*0.10, fy+bh*0.20, fx-bw*0.17, fy+bh*0.30); g.stroke();
+        g.beginPath(); g.ellipse(fx-bw*0.14, fy+bh*0.25, fs*0.55, fs*1.25, 0.72, 0, 6.283); g.fill();
+        g.beginPath(); g.ellipse(fx+bw*0.15, fy+bh*0.23, fs*0.50, fs*1.15, -0.78, 0, 6.283); g.fill();
+        for(var p=0;p<5;p++){ g.save(); g.translate(fx,fy); g.rotate(p*1.2566-0.3); g.beginPath(); g.ellipse(0,-fs*1.25,fs*0.52,fs*0.92,0,0,6.283); g.fillStyle='rgba(58,106,156,.52)'; g.fill(); g.restore(); }
+        g.fillStyle='rgba(232,220,188,.95)'; g.beginPath(); g.arc(fx,fy,fs*0.42,0,6.283); g.fill();
+        // 口沿压一道细细的釉线
+        g.strokeStyle='rgba(42,95,143,.35)'; g.lineWidth=0.9;
+        g.beginPath(); g.ellipse(0, rimY, bw*0.47, bh*0.068, 0, 0.08, Math.PI-0.08); g.stroke();
       }
     } else {
       var lpx=Math.max(26, u.L*u.mul*s); hpx=lpx;
@@ -2549,7 +2608,7 @@ function renderForm(){
   if(hint){
     hint.innerHTML = (f==='qing')
       ? '<b>编磬（示意形态）：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。注意：音高仍按圆片/瓷片公式估算，<b>不是仿古石磬模型</b>——瓷片默认 2.2 mm 是薄胎瓷量级；真要仿石磬实物，厚度得按 <b>16–39 mm</b>（厘米级）来，别拿 2.2 当石磬。'
-      : '<b>风铃（默认）：</b>在乐团 / 室内乐里它是<b>打击乐声部</b>——什么时候响由谱和演奏员决定，不是靠风：按谱在拍点上敲单音，或手从一端一掠而过做<b>扫奏</b>（树铃式刮奏，约 0.34 秒扫完整排）。管/片只靠一根线吊着，节点几乎不吃振动，所以轻碰也能拖很长。';
+      : '<b>风铃（默认）：</b>在乐团 / 室内乐里它是<b>打击乐声部</b>——什么时候响由谱和演奏员决定，不是靠风：按谱在拍点上敲单音，或手从一端一掠而过做<b>扫奏</b>（树铃式刮奏，约 0.34 秒扫完整排）。管/片只靠一根线吊着，节点几乎不吃振动，所以轻碰也能拖很长。图示里的瓷片按倒杯瓷铃的样式画，音高仍按圆片薄板公式估算。';
   }
   var qb=document.getElementById('btnQingAll'); if(qb) qb.style.display = (f==='qing') ? '' : 'none';
   var sw=document.getElementById('sweepRow'); if(sw) sw.style.display = (f==='qing') ? 'none' : '';
