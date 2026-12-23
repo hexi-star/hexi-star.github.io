@@ -1,10 +1,6 @@
 name: build-clean-page
-# 注意（2026-12-23）：默认关闭 push 自动触发。需要时手动在 Actions 里运行；妙搭重新发布后手动跑一次同步。
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - README.md
+# 注意（2026-12-23）：已关闭 push 自动触发。需要时手动在 Actions 里运行；妙搭重新发布后手动跑一次同步。
+on: workflow_dispatch:
 permissions:
   contents: write
 jobs:
