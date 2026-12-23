@@ -445,6 +445,17 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 .zlnote{font-size:11.5px;color:#3f4d5a;margin-top:3px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
 .zlrack-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .zlrack-status{font-size:12px;color:#5a6470;line-height:1.5}
+/* 3D 株铃架 */
+.zl3dw canvas{display:none;width:100%;height:100%;border-radius:12px;touch-action:manipulation}
+.zl3dw.zl3-on{height:380px;padding:0;background:radial-gradient(ellipse at 50% 18%,#fffdf8 0%,#f4ecde 55%,#e7dac7 100%)}
+.zl3dw.zl3-on canvas{display:block}
+.zl3dw.zl3-on .zl3d-fallback{display:none}
+.zl3d-tip{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11px;color:#83705a;background:rgba(255,253,248,.78);border:1px solid rgba(210,194,170,.6);border-radius:999px;padding:2px 10px;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+.zl3dw.zl3-on .zl3d-tip{display:block}
+@media(max-width:520px){
+  .zl3dw.zl3-on{height:330px}
+  .zl3d-tip{font-size:9.5px;bottom:6px;padding:2px 8px}
+}
 @media(max-width:520px){.zlrack{padding:10px 8px 8px}.zlrack-frame{padding:8px 18px 10px}.zlpost{width:6px}.zlpost.l{left:5px}.zlpost.r{right:5px}.zlbellbody{width:min(100%,51px)}.zlrack-row:first-child .zlbellbody{width:min(100%,44px)}.zlnote{font-size:10.5px}.zlsol{font-size:10px}.zlstring{height:10px}}
 </style>
 </head>
@@ -612,7 +623,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <span>两排演奏架 · 试架示意</span>
         <span class="zlhint">点任一口试音；下排中央 C（C4）起，上排高八度（C5）</span>
       </div>
-      <div class="zlrack-frame">
+      <div class="zlrack-frame zl3dw" id="zl3dWrap">
+        <canvas id="zl3d" aria-label="两排瓷编钟三维演奏架"></canvas>
+        <div class="zl3d-tip" id="zl3dTip">轻移鼠标看侧面 · 点瓷钟敲响 · 钟体会按重力阻尼回摆</div>
+        <div class="zl3d-fallback" id="zl3dFallback">
         <i class="zlpost l"></i><i class="zlpost r"></i>
         <div class="zlrack-row">
           <div class="zlrowtag">上排 · 高八度 C5–A5</div>
@@ -636,6 +650,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
             <button type="button" class="zlbell" data-m="69" data-note="下5 A4" data-hz="440.00"><span class="zlstring"></span><svg class="zlbellbody" viewBox="0 0 80 96" aria-hidden="true"><use href="#zlBellSvg"></use></svg><span class="zlnote">下5 · A4</span><span class="zlsol">啦</span></button>
           </div>
         </div>
+      </div>
       </div>
       <div class="zlrack-foot">
         <span class="zlrack-status" id="zlRackStatus">下排 C4–A4（中央 C 起）· 上排 C5–A5（高八度）。注意：手册 2.4–3.6 mm 试烧是 C5–A5 口径，C4 下排需另行试烧。</span>
@@ -1374,6 +1389,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 </div>
 
 <div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 /* =====================================================================
    0. 基础数据（沿用原版）
@@ -2012,7 +2028,7 @@ function applyToCurrent(){
    ===================================================================== */
 function cleanUnit(u){
   var c={};
-  for(var k in u){ if(k==='swingT'||k==='vel'||k==='dragging') continue; c[k]=u[k]; }
+  for(var k in u){ if(k==='swingT'||k==='vel'||k==='dragging'||k==='swang'||k==='swvel'||k==='swang2'||k==='swvel2') continue; c[k]=u[k]; }
   return c;
 }
 function designSnap(){
@@ -2154,6 +2170,7 @@ function stageMaxPy(){
   var H=(cv && cv.clientHeight)||380;
   return Math.max(36, H-270);
 }
+var STAGE_LAST_T=0;
 function drawStage(t){
   var cv=document.getElementById('stage'); if(!cv || !cv.offsetParent) return;
   var r=cv.getBoundingClientRect(); if(!r.width) return;
@@ -2162,6 +2179,8 @@ function drawStage(t){
   var g=cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
 
   var isQing = ((DESIGN.form||'chime')==='qing');
+  var dtStage = STAGE_LAST_T ? Math.min(0.05, Math.max(0.001, t-STAGE_LAST_T)) : 0.016;
+  STAGE_LAST_T = t;
   if(isQing){
     // 编磬：木架（上梁 + 两根立柱 + 底座），磬片挂在梁下的小钩上
     var wg=g.createLinearGradient(0,10,0,24); wg.addColorStop(0,'#b98a5e'); wg.addColorStop(1,'#8a5a36');
@@ -2189,8 +2208,19 @@ function drawStage(t){
     var m=MAT_BY[u.mat];
     var cx = (u.px!==undefined) ? 26 + u.px*(W-52) : 28+slot*(i+0.5);
     var py = u.py||0; var dy = 10 + py;
-    var angle=0;
-    if(!isQing && u.swingT){ var age=t-u.swingT; if(age<3 && age>=0) angle = 0.17*u.vel*Math.exp(-age*2.2)*Math.sin(age*14); }
+    // 悬挂件按重力摆 + 阻尼积分：θ'' = -ω0² sinθ - c θ'（半隐式欧拉）
+    if(u.swang===undefined){ u.swang=0; u.swvel=0; u.swang2=0; u.swvel2=0; }
+    var Lm = (u.kind==='plate') ? 0.36 : Math.max(0.18, (u.L||0.4)*((u.mul===undefined?1:u.mul))/1000);
+    var w0s=Math.sqrt(11.8/Lm);
+    var accS=-w0s*w0s*Math.sin(u.swang)-0.85*u.swvel;
+    u.swvel+=accS*dtStage; u.swang+=u.swvel*dtStage;
+    if(u.swang>0.24){ u.swang=0.24; if(u.swvel>0) u.swvel*=-0.25; }
+    if(u.swang<-0.24){ u.swang=-0.24; if(u.swvel<0) u.swvel*=-0.25; }
+    var w1s=w0s*0.8, accS2=-w1s*w1s*Math.sin(u.swang2)-1.0*u.swvel2;
+    u.swvel2+=accS2*dtStage; u.swang2+=u.swvel2*dtStage;
+    if(u.swang2>0.10){ u.swang2=0.10; if(u.swvel2>0) u.swvel2*=-0.2; }
+    if(u.swang2<-0.10){ u.swang2=-0.10; if(u.swvel2<0) u.swvel2*=-0.2; }
+    var angle=(u.swang||0)*(isQing?0.42:1);
     var wpx=14, hpx=60;
     g.save(); g.translate(cx, 28); g.rotate(angle);
     if(isQing){
@@ -2246,9 +2276,9 @@ function drawStage(t){
       } else {
         // 风铃：倒杯形瓷铃（悬线吊挂、平口略外撇），不再是圆片
         wpx = Math.max(22, rpx*1.66); hpx = Math.max(40, rpx*2.00);
-        var bw=wpx, bh=hpx, bot=dy+bh*0.86, neck=bw*0.48;
-        // 轻微落影
-        g.save(); g.shadowColor='rgba(27,42,58,.20)'; g.shadowBlur=7; g.shadowOffsetX=2; g.shadowOffsetY=3;
+        var bw=wpx, bh=hpx, bot=dy+bh*0.86, neck=bw*0.52;
+        // 落影
+        g.save(); g.shadowColor='rgba(27,42,58,.22)'; g.shadowBlur=8; g.shadowOffsetX=2; g.shadowOffsetY=3;
         g.beginPath();
         g.moveTo(-neck/2, dy);
         g.lineTo(neck/2, dy);
@@ -2262,39 +2292,53 @@ function drawStage(t){
         g.quadraticCurveTo(-bw*0.36, dy, -neck/2, dy);
         g.closePath();
         var grd=g.createLinearGradient(-bw*0.5,0,bw*0.5,0);
-        grd.addColorStop(0,m.col[1]); grd.addColorStop(0.16,m.col[0]); grd.addColorStop(0.42,'#ffffff'); grd.addColorStop(0.62,'#ffffff'); grd.addColorStop(0.82,m.col[0]); grd.addColorStop(1,m.col[1]);
+        grd.addColorStop(0,m.col[1]); grd.addColorStop(0.12,m.col[0]); grd.addColorStop(0.34,'#ffffff'); grd.addColorStop(0.55,'#f5f9fc'); grd.addColorStop(0.78,m.col[0]); grd.addColorStop(1,m.col[2]);
         g.fillStyle=grd; g.fill(); g.restore();
         g.strokeStyle='rgba(49,70,91,.42)'; g.lineWidth=1.0; g.stroke();
+        // 平顶、中心孔
+        g.beginPath(); g.ellipse(0, dy+1.2, neck*0.5, Math.max(1.8, bh*0.035), 0, 0, 6.283); g.fillStyle=m.col[0]; g.fill();
+        g.strokeStyle='rgba(49,70,91,.35)'; g.lineWidth=0.8; g.stroke();
+        g.beginPath(); g.ellipse(0, dy+1.2, neck*0.17, Math.max(1.2, bh*0.020), 0, 0, 6.283); g.fillStyle='rgba(30,46,62,.62)'; g.fill();
         // 底口：外沿 + 口内暗部，做出杯壳厚度
         var rimY=bot+bh*0.08;
         g.beginPath(); g.ellipse(0, rimY, bw*0.5, bh*0.085, 0, 0, 6.283);
         g.fillStyle=m.col[1]; g.fill(); g.strokeStyle=m.col[2]; g.lineWidth=0.9; g.stroke();
-        g.beginPath(); g.ellipse(0, rimY+1.7, bw*0.42, bh*0.058, 0, 0, 6.283);
-        g.fillStyle='rgba(33,48,63,.48)'; g.fill();
+        g.beginPath(); g.ellipse(0, rimY+1.7, bw*0.41, bh*0.056, 0, 0, 6.283);
+        g.fillStyle='rgba(33,48,63,.55)'; g.fill();
         // 左缘竖向高光
-        g.fillStyle='rgba(255,255,255,.50)';
-        g.beginPath(); g.ellipse(-bw*0.26, dy+bh*0.42, bw*0.055, bh*0.22, 0.06, 0, 6.283); g.fill();
-        // 釉下青花：小花 + 两片叶
-        var fx=0, fy=dy+bh*0.55, fs=Math.max(2.0, bw*0.092);
-        g.fillStyle='rgba(52,98,148,.55)'; g.strokeStyle='rgba(52,98,148,.55)'; g.lineWidth=Math.max(0.8,fs*0.35);
-        g.beginPath(); g.moveTo(fx, fy+fs*1.2); g.quadraticCurveTo(fx-bw*0.10, fy+bh*0.20, fx-bw*0.17, fy+bh*0.30); g.stroke();
-        g.beginPath(); g.ellipse(fx-bw*0.14, fy+bh*0.25, fs*0.55, fs*1.25, 0.72, 0, 6.283); g.fill();
-        g.beginPath(); g.ellipse(fx+bw*0.15, fy+bh*0.23, fs*0.50, fs*1.15, -0.78, 0, 6.283); g.fill();
-        for(var p=0;p<5;p++){ g.save(); g.translate(fx,fy); g.rotate(p*1.2566-0.3); g.beginPath(); g.ellipse(0,-fs*1.25,fs*0.52,fs*0.92,0,0,6.283); g.fillStyle='rgba(58,106,156,.52)'; g.fill(); g.restore(); }
-        g.fillStyle='rgba(232,220,188,.95)'; g.beginPath(); g.arc(fx,fy,fs*0.42,0,6.283); g.fill();
+        g.fillStyle='rgba(255,255,255,.58)';
+        g.beginPath(); g.ellipse(-bw*0.27, dy+bh*0.42, bw*0.045, bh*0.22, 0.05, 0, 6.283); g.fill();
+        // 釉下青花：五瓣小花 + 枝叶（不用圆圈，用花瓣和叶片）
+        var fx=0, fy=dy+bh*0.58, fs=Math.max(2.1, bw*0.095);
+        g.strokeStyle='rgba(46,94,152,.55)'; g.fillStyle='rgba(54,106,164,.56)'; g.lineWidth=Math.max(0.9,fs*0.34);
+        g.beginPath(); g.moveTo(fx, fy+fs*1.4); g.quadraticCurveTo(fx-bw*0.06, fy+bh*0.18, fx-bw*0.16, fy+bh*0.27); g.stroke();
+        g.beginPath(); g.moveTo(fx, fy+fs*1.1); g.quadraticCurveTo(fx+bw*0.10, fy+bh*0.16, fx+bw*0.18, fy+bh*0.21); g.stroke();
+        g.save(); g.translate(fx-bw*0.14, fy+bh*0.22); g.rotate(-0.62); g.beginPath(); g.ellipse(0,0,fs*0.45,fs*1.05,0,0,6.283); g.fill(); g.restore();
+        g.save(); g.translate(fx+bw*0.15, fy+bh*0.18); g.rotate(0.60); g.beginPath(); g.ellipse(0,0,fs*0.42,fs*0.98,0,0,6.283); g.fill(); g.restore();
+        for(var p=0;p<5;p++){ g.save(); g.translate(fx,fy); g.rotate(p*1.2566-0.3); g.beginPath(); g.ellipse(0,-fs*1.12,fs*0.46,fs*0.74,0,0,6.283); g.fillStyle='rgba(56,106,164,.56)'; g.fill(); g.restore(); }
+        g.fillStyle='rgba(234,222,190,.96)'; g.beginPath(); g.arc(fx,fy,fs*0.34,0,6.283); g.fill();
         // 口沿压一道细细的釉线
-        g.strokeStyle='rgba(42,95,143,.35)'; g.lineWidth=0.9;
+        g.strokeStyle='rgba(42,95,143,.38)'; g.lineWidth=0.9;
         g.beginPath(); g.ellipse(0, rimY, bw*0.47, bh*0.068, 0, 0.08, Math.PI-0.08); g.stroke();
       }
     } else {
       var lpx=Math.max(26, u.L*u.mul*s); hpx=lpx;
-      if(u.kind==='tube'){ wpx=clamp(u.D*s*1.9, 9, 30);
+      if(u.kind==='tube'){ wpx=clamp(u.D*s*1.9, 10, 32);
+        var ryT=Math.max(2.2,wpx*0.20);
+        // 圆柱管身：横向明暗 + 高光，上下椭圆口做出中空金属管
         var tg=g.createLinearGradient(-wpx/2,0,wpx/2,0);
-        tg.addColorStop(0,m.col[2]); tg.addColorStop(0.32,m.col[1]); tg.addColorStop(0.55,m.col[0]); tg.addColorStop(1,m.col[2]);
-        g.fillStyle=tg; roundRectPath(g,-wpx/2,dy,wpx,lpx,Math.min(wpx/2,6)); g.fill();
-        g.strokeStyle='rgba(27,42,58,.35)'; g.lineWidth=1; roundRectPath(g,-wpx/2,dy,wpx,lpx,Math.min(wpx/2,6)); g.stroke();
-        g.fillStyle='rgba(20,35,50,.35)'; g.beginPath(); g.ellipse(0,dy+4,wpx*0.3,2,0,0,6.283); g.fill();
-        g.beginPath(); g.ellipse(0,dy+lpx-4,wpx*0.3,2,0,0,6.283); g.fill();
+        tg.addColorStop(0,m.col[2]); tg.addColorStop(0.16,m.col[1]); tg.addColorStop(0.42,m.col[0]); tg.addColorStop(0.60,'#fff6d8'); tg.addColorStop(0.78,m.col[0]); tg.addColorStop(1,m.col[2]);
+        g.fillStyle=tg; g.fillRect(-wpx/2,dy,wpx,lpx);
+        g.beginPath(); g.ellipse(0,dy,wpx/2,ryT,0,0,6.283); g.fillStyle=tg; g.fill();
+        g.beginPath(); g.ellipse(0,dy+lpx,wpx/2,ryT,0,0,6.283); g.fillStyle=m.col[2]; g.fill();
+        // 上/下管口内暗
+        g.beginPath(); g.ellipse(0,dy,wpx/2*0.72,ryT*0.66,0,0,6.283); g.fillStyle='rgba(26,36,46,.70)'; g.fill();
+        g.beginPath(); g.ellipse(0,dy+lpx,wpx/2*0.72,ryT*0.66,0,0,6.283); g.fillStyle='rgba(22,32,42,.62)'; g.fill();
+        g.strokeStyle='rgba(255,248,222,.65)'; g.lineWidth=0.9; g.beginPath(); g.ellipse(0,dy,wpx/2,ryT,0,Math.PI*1.05,Math.PI*1.95); g.stroke();
+        g.beginPath(); g.ellipse(0,dy+lpx,wpx/2,ryT,0,Math.PI*0.05,Math.PI*0.95); g.strokeStyle='rgba(20,30,40,.35)'; g.stroke();
+        // 纵向高光条
+        g.fillStyle='rgba(255,255,255,.52)'; g.beginPath(); g.ellipse(-wpx*0.19, dy+lpx*0.34, Math.max(0.9,wpx*0.075), lpx*0.26, 0.02, 0, 6.283); g.fill();
+        g.strokeStyle='rgba(70,45,18,.18)'; g.lineWidth=0.8; g.beginPath(); g.moveTo(wpx*0.27,dy+ryT); g.lineTo(wpx*0.27,dy+lpx-ryT); g.stroke();
       } else { wpx=clamp(u.h*s*1.6, 8, 24);
         var bg=g.createLinearGradient(-wpx/2,0,wpx/2,0);
         bg.addColorStop(0,m.col[2]); bg.addColorStop(0.35,m.col[1]); bg.addColorStop(0.6,m.col[0]); bg.addColorStop(1,m.col[2]);
@@ -2334,6 +2378,8 @@ function strike(u, when, vel){
   var now=performance.now()/1000;
   u.swingT = (when && AUDIO.ctx && when>AUDIO.ctx.currentTime+0.05) ? now + (when-AUDIO.ctx.currentTime) : now;
   u.vel = vel||0.9;
+  u.swvel = (u.swvel||0) + u.vel*(u.kind==='plate'?2.25:1.45)*(Math.random()<0.5?-1:1);
+  u.swvel2 = (u.swvel2||0) + (Math.random()-0.5)*0.9*u.vel;
   WAVE.push(f, vel||0.9, now, t60Of(MAT_BY[u.mat], f) * (form==='qing'?0.62:1));
 }
 function normAll(W){
@@ -3250,7 +3296,7 @@ function bindEvents(){
 
   var ARM=ARM||{};
   // 画布交互：点 = 选中 + 敲响（永不挪位）；挪位置必须先点「解锁挪位」，拖完一次自动重新上锁
-  var MOVE_UNLOCKED=false, HINT_LOCK='点一件 = 选中并敲响，不会挪位 · 挪位先点「🔒 排版已锁」 · 键盘 1–9 快速敲', HINT_UNLOCK='✋ 已解锁：按住一件拖到新位置，松手自动上锁';
+  var MOVE_UNLOCKED=false, HINT_LOCK='点一件 = 选中并敲响，敲后按重力阻尼回摆 · 挪位先点「🔒 排版已锁」 · 键盘 1–9 快速敲', HINT_UNLOCK='✋ 已解锁：按住一件拖到新位置，松手自动上锁';
   function setMoveLock(locked){
     MOVE_UNLOCKED=!locked;
     var cv=document.getElementById('stage'), bt=document.getElementById('moveLock'), hn=document.getElementById('stageHint');
@@ -3438,35 +3484,351 @@ function bindEvents(){
       toast('《初鸣》8 小节：近似醴陵瓷音色，60 拍/分（目标十音）');
     });
 
-    // 两排试架：单口试音 + 两排音阶
+    // 两排试架：优先 Three.js 真三维（真光照/阴影/重力阻尼摆动）；不可用时回退到 SVG 示意
     var rack=document.getElementById('zlRack');
     if(rack){
       var rackStatus=document.getElementById('zlRackStatus');
+      var bellBtns=Array.prototype.slice.call(rack.querySelectorAll('.zlbell'));
+      var bellMeta=bellBtns.map(function(b){
+        var sol=b.querySelector('.zlsol');
+        var nt=b.querySelector('.zlnote');
+        return {
+          m:+b.getAttribute('data-m'), note:b.getAttribute('data-note'), hz:+b.getAttribute('data-hz'),
+          top:nt?nt.textContent:'', sol:sol?sol.textContent:''
+        };
+      });
+      function setRackStatus(i){
+        var mt=bellMeta[i]; if(!mt||!rackStatus) return;
+        rackStatus.textContent=mt.note+' · '+mt.hz.toFixed(2)+' Hz（近似醴陵瓷音色；点单口试音）';
+      }
       function flashBell(b, ms){
         if(!b) return;
         b.classList.add('playing');
         setTimeout(function(){ b.classList.remove('playing'); }, ms||300);
       }
-      rack.querySelectorAll('.zlbell').forEach(function(b){
-        b.addEventListener('click', function(){
-          var c=ensureCtx();
-          synthTone(midiToF(+b.getAttribute('data-m')), 'liling', 'plate', c.currentTime+0.02, 0.95);
-          flashBell(b, 320);
-          if(rackStatus) rackStatus.textContent=b.getAttribute('data-note')+' · '+b.getAttribute('data-hz')+' Hz（近似醴陵瓷音色；按目标十音示意）';
-        });
-      });
-      var scaleBtn=document.getElementById('zlScalePlay');
-      if(scaleBtn) scaleBtn.addEventListener('click', function(){
+      function playBellAudio(i, when, vel){
+        var mt=bellMeta[i]; if(!mt) return;
         var c=ensureCtx();
-        var seq=[60,62,64,67,69,72,74,76,79,81];
-        var t0=c.currentTime+0.08;
-        seq.forEach(function(m,i){
-          synthTone(midiToF(m), 'liling', 'plate', t0+i*0.62, 0.55);
-          var b=rack.querySelector('.zlbell[data-m="'+m+'"]');
-          if(b) setTimeout(function(){ flashBell(b, 280); }, i*620);
+        var t=(when!==undefined&&when!==null)?when:(c.currentTime+0.02);
+        synthTone(midiToF(mt.m), 'liling', 'plate', t, vel||0.95);
+        setRackStatus(i);
+      }
+      var rackApi=null;
+      function initZl3dRack(){
+        if(!window.THREE) return null;
+        var wrap=document.getElementById('zl3dWrap');
+        var canvas=document.getElementById('zl3d');
+        if(!wrap||!canvas) return null;
+        // 没有 WebGL 的环境直接回退 SVG，不让 Three 在控制台报错
+        try{
+          var testCv=document.createElement('canvas');
+          var testGl=testCv.getContext('webgl')||testCv.getContext('experimental-webgl');
+          if(!testGl) return null;
+        }catch(err){ return null; }
+        var renderer;
+        try{
+          renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+        }catch(err){ return null; }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+        renderer.shadowMap.enabled=true;
+        renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+        if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding;
+        renderer.toneMapping=THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure=1.03;
+        var scene=new THREE.Scene();
+        var camera=new THREE.PerspectiveCamera(28, 2.4, 0.1, 60);
+        camera.position.set(0.9,2.42,9.6);
+        camera.lookAt(0,2.05,0);
+
+        // ---------- 纹理 ----------
+        function roundRect(x,cx,cy,w,h,r){ x.beginPath(); x.moveTo(cx+r,cy); x.lineTo(cx+w-r,cy); x.quadraticCurveTo(cx+w,cy,cx+w,cy+r); x.lineTo(cx+w,cy+h-r); x.quadraticCurveTo(cx+w,cy+h,cx+w-r,cy+h); x.lineTo(cx+r,cy+h); x.quadraticCurveTo(cx,cy+h,cx,cy+h-r); x.lineTo(cx,cy+r); x.quadraticCurveTo(cx,cy,cx+r,cy); x.closePath(); }
+        function makePorcelainTexture(){
+          var c=document.createElement('canvas'); c.width=1024; c.height=512;
+          var x=c.getContext('2d');
+          var g=x.createLinearGradient(0,0,0,512);
+          g.addColorStop(0,'#ffffff'); g.addColorStop(0.55,'#f8fbfd'); g.addColorStop(1,'#e3eef7');
+          x.fillStyle=g; x.fillRect(0,0,1024,512);
+          // 釉下青花：缠枝小花 × 5 组
+          function flower(cx,cy,sc){
+            x.save(); x.translate(cx,cy); x.lineCap='round';
+            x.strokeStyle='rgba(38,88,150,.82)'; x.fillStyle='rgba(55,108,172,.78)';
+            // 枝
+            x.lineWidth=5*sc; x.beginPath(); x.moveTo(0,52*sc); x.bezierCurveTo(-6*sc,26*sc,10*sc,14*sc,0,0); x.stroke();
+            x.lineWidth=4*sc; x.beginPath(); x.moveTo(0,38*sc); x.bezierCurveTo(-26*sc,34*sc,-34*sc,16*sc,-52*sc,18*sc); x.stroke();
+            x.beginPath(); x.moveTo(4*sc,24*sc); x.bezierCurveTo(28*sc,22*sc,36*sc,4*sc,56*sc,2*sc); x.stroke();
+            // 大叶片
+            x.save(); x.translate(-36*sc,22*sc); x.rotate(-0.55); x.beginPath(); x.ellipse(0,0,10*sc,24*sc,0,0,6.283); x.fill(); x.restore();
+            x.save(); x.translate(40*sc,12*sc); x.rotate(0.62); x.beginPath(); x.ellipse(0,0,9*sc,22*sc,0,0,6.283); x.fill(); x.restore();
+            // 五瓣圆花
+            for(var p=0;p<5;p++){ x.save(); x.rotate(p*1.2566-0.2); x.beginPath(); x.ellipse(0,-20*sc,12*sc,15*sc,0,0,6.283); x.fill(); x.restore(); }
+            x.fillStyle='rgba(239,228,197,.96)'; x.beginPath(); x.arc(0,0,8*sc,0,6.283); x.fill();
+            x.fillStyle='rgba(44,96,160,.9)'; x.beginPath(); x.arc(0,0,3.5*sc,0,6.283); x.fill();
+            // 散点
+            x.fillStyle='rgba(55,108,172,.7)';
+            for(var q=0;q<6;q++){ x.beginPath(); x.arc((q%3-1)*34*sc+(q>2?18:-6)*sc, (q%2?58:56)*sc, 3.5*sc,0,6.283); x.fill(); }
+            x.restore();
+          }
+          for(var k=0;k<8;k++) flower(58+k*128, 122+(k%2)*10, 1.0);
+          // 口沿青线
+          x.strokeStyle='rgba(42,92,154,.38)'; x.lineWidth=5; x.beginPath(); x.moveTo(0,476); x.lineTo(1024,476); x.stroke();
+          var tex=new THREE.CanvasTexture(c); if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding; tex.wrapS=THREE.RepeatWrapping; tex.anisotropy=4; return tex;
+        }
+        function makeWoodTexture(){
+          var c=document.createElement('canvas'); c.width=512; c.height=64; var x=c.getContext('2d');
+          x.fillStyle='#b17a46'; x.fillRect(0,0,512,64);
+          for(var i=0;i<38;i++){
+            x.strokeStyle='rgba('+(i%3===0?'92,58,26':'220,170,110')+','+(0.10+Math.random()*0.14)+')';
+            x.lineWidth=1+Math.random()*2; x.beginPath(); var y=Math.random()*64; x.moveTo(0,y);
+            x.bezierCurveTo(150,y+(Math.random()-0.5)*8,330,y+(Math.random()-0.5)*8,512,y+(Math.random()-0.5)*10); x.stroke();
+          }
+          var tex=new THREE.CanvasTexture(c); if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding; tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(3,1); return tex;
+        }
+        var porcelainTex=makePorcelainTexture();
+        var woodTex=makeWoodTexture();
+
+        // ---------- 灯光 ----------
+        scene.add(new THREE.HemisphereLight(0xffffff,0x93806a,0.74));
+        var key=new THREE.DirectionalLight(0xfff8ee,1.58);
+        key.position.set(-4.5,7.5,7.5); key.castShadow=true;
+        key.shadow.mapSize.width=key.shadow.mapSize.height=1024;
+        key.shadow.camera.left=-6; key.shadow.camera.right=6; key.shadow.camera.top=6; key.shadow.camera.bottom=-2;
+        key.shadow.camera.near=1; key.shadow.camera.far=20; key.shadow.bias=-0.0005;
+        scene.add(key);
+        var fill=new THREE.DirectionalLight(0xc7ddff,0.38); fill.position.set(6,3,4); scene.add(fill);
+        var rim=new THREE.PointLight(0xffe6c2,0.55,18); rim.position.set(0,4.5,-3.5); scene.add(rim);
+
+        // ---------- 地面软影 ----------
+        var ground=new THREE.Mesh(new THREE.PlaneGeometry(22,14), new THREE.ShadowMaterial({opacity:0.18}));
+        ground.rotation.x=-Math.PI/2; ground.position.y=-0.56; ground.receiveShadow=true; scene.add(ground);
+
+        // ---------- 木架 / 蓝柱 ----------
+        var woodMat=new THREE.MeshStandardMaterial({map:woodTex,color:0xffffff,roughness:0.48,metalness:0.02});
+        var postMat=new THREE.MeshStandardMaterial({color:0x263c52,roughness:0.38,metalness:0.28});
+        var brassMat=new THREE.MeshStandardMaterial({color:0xc39a62,roughness:0.26,metalness:0.82});
+        [-3.82,3.82].forEach(function(px){
+          var post=new THREE.Mesh(new THREE.BoxGeometry(0.17,4.68,0.19),postMat);
+          post.position.set(px,1.80,0); post.castShadow=true; post.receiveShadow=true; scene.add(post);
+          // 柱顶、柱脚铜箍
+          [-0.52,4.12].forEach(function(cy){
+            var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.135,0.135,0.085,24),brassMat);
+            cap.position.set(px,cy,0); cap.castShadow=true; scene.add(cap);
+          });
         });
-        if(rackStatus) rackStatus.textContent='两排音阶：下排 C4–A4（中央C起） → 上排 C5–A5（高八度，点单口可单独试音）';
-      });
+        [4.02,2.20].forEach(function(by){
+          var beam=new THREE.Mesh(new THREE.BoxGeometry(7.82,0.18,0.26),woodMat);
+          beam.position.set(0,by,0); beam.castShadow=true; beam.receiveShadow=true; scene.add(beam);
+          // 横梁上沿亮边
+          var hl=new THREE.Mesh(new THREE.BoxGeometry(7.78,0.028,0.22),new THREE.MeshStandardMaterial({color:0xe1b37a,roughness:0.35,metalness:0.05}));
+          hl.position.set(0,by+0.088,0); scene.add(hl);
+          // 两端铜铆钉
+          [-3.82,3.82].forEach(function(bx){
+            var bolt=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.06,20),brassMat);
+            bolt.rotation.x=Math.PI/2; bolt.position.set(bx,by,0.14); scene.add(bolt);
+          });
+        });
+
+        // ---------- 倒杯形瓷钟（旋转体，真正的杯壳轮廓） ----------
+        function makeBellMesh(R,H){
+          var g=new THREE.Group();
+          var prof=[[0.20,0.00],[0.225,-0.012],[0.315,-0.055],[0.415,-0.115],[0.475,-0.18],[0.500,-0.25],[0.500,-0.86],[0.516,-0.955],[0.522,-1.0]];
+          var pts=prof.map(function(q){ return new THREE.Vector2(q[0]*R, q[1]*H); });
+          var geo=new THREE.LatheGeometry(pts,64);
+          var mat=new THREE.MeshPhysicalMaterial({map:porcelainTex,color:0xffffff,roughness:0.17,metalness:0.0,clearcoat:1.0,clearcoatRoughness:0.06,side:THREE.DoubleSide});
+          var body=new THREE.Mesh(geo,mat); body.castShadow=true; body.receiveShadow=true; g.add(body);
+          // 平顶环 + 中心孔
+          var topMat=new THREE.MeshPhysicalMaterial({color:0xf7fafc,roughness:0.22,clearcoat:1.0,side:THREE.DoubleSide});
+          var top=new THREE.Mesh(new THREE.RingGeometry(0.026*R,0.20*R,40),topMat);
+          top.rotation.x=-Math.PI/2; top.position.y=0.002; top.castShadow=true; g.add(top);
+          var hole=new THREE.Mesh(new THREE.CircleGeometry(0.026*R,24),new THREE.MeshBasicMaterial({color:0x22374c,side:THREE.DoubleSide}));
+          hole.rotation.x=-Math.PI/2; hole.position.y=0.004; g.add(hole);
+          // 口内暗部
+          var inner=new THREE.Mesh(new THREE.CircleGeometry(0.492*R,48),new THREE.MeshStandardMaterial({color:0x2d4155,roughness:0.9,metalness:0.0,side:THREE.DoubleSide}));
+          inner.rotation.x=Math.PI/2; inner.position.y=-H+0.045; g.add(inner);
+          // 口沿釉环
+          var rim=new THREE.Mesh(new THREE.TorusGeometry(0.505*R,0.026*R,10,56),new THREE.MeshPhysicalMaterial({color:0xf0f6fb,roughness:0.16,clearcoat:1.0}));
+          rim.rotation.x=Math.PI/2; rim.position.y=-H; rim.castShadow=true; g.add(rim);
+          // 钟顶小吊环
+          var loop=new THREE.Mesh(new THREE.TorusGeometry(0.036,0.012,8,20),brassMat);
+          loop.position.y=0.035; g.add(loop);
+          return {group:g, body:body, mat:mat};
+        }
+
+        // ---------- 文字标签 ----------
+        function makeSprite(drawFn, w, h, sw, sh, depthTest){
+          var c=document.createElement('canvas'); c.width=w; c.height=h;
+          var x=c.getContext('2d'); drawFn(x,w,h);
+          var tex=new THREE.CanvasTexture(c); if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding; tex.anisotropy=4;
+          var mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:depthTest!==false,depthWrite:false});
+          var sp=new THREE.Sprite(mat); sp.scale.set(sw,sh,1); return sp;
+        }
+        function labelSprite(mt){
+          return makeSprite(function(x,w,h){
+            x.fillStyle='rgba(255,253,249,.88)'; x.strokeStyle='rgba(203,190,169,.75)'; x.lineWidth=3;
+            roundRect(x,6,6,w-12,h-12,22); x.fill(); x.stroke();
+            x.textAlign='center'; x.textBaseline='middle';
+            x.fillStyle='#364656'; x.font='600 27px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillText(mt.top||mt.note, w/2, 36);
+            x.fillStyle='#8b6b49'; x.font='500 23px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillText(mt.sol, w/2, 72);
+          },256,96,1.00,0.375,true);
+        }
+        function tagSprite(text){
+          return makeSprite(function(x,w,h){
+            x.textAlign='center'; x.textBaseline='middle';
+            x.fillStyle='#6d5840'; x.font='600 30px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillText(text,w/2,h/2+1);
+          },512,80,2.30,0.32,false);
+        }
+
+        // ---------- 两排各五口钟 ----------
+        var rowDefs=[
+          {indices:[0,1,2,3,4], beamY:4.00, R:0.560, H:0.66, stringLen:0.30, labelY:2.75, tag:'上排 · 高八度 C5–A5', tagY:4.38},
+          {indices:[5,6,7,8,9], beamY:2.18, R:0.680, H:0.80, stringLen:0.34, labelY:0.56, tag:'下排 · 中央 C 起 C4–A4', tagY:2.36}
+        ];
+        var xs=[-2.68,-1.34,0,1.34,2.68];
+        var states=[], hitMeshes=[], bellObjects=[];
+        var hitMat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+        rowDefs.forEach(function(rd, rIdx){
+          // 排标
+          var tag=tagSprite(rd.tag); tag.position.set(-2.28,rd.tagY,0.27); scene.add(tag);
+          rd.indices.forEach(function(bi, j){
+            var mt=bellMeta[bi]; if(!mt) return;
+            var x=xs[j];
+            var pivot=new THREE.Group(); pivot.position.set(x, rd.beamY, 0); scene.add(pivot);
+            // 吊绳
+            var str=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,rd.stringLen,8),new THREE.MeshStandardMaterial({color:0x31465b,roughness:0.75,metalness:0.05}));
+            str.position.y=-rd.stringLen/2; pivot.add(str);
+            // 铜挂钩
+            var hook=new THREE.Mesh(new THREE.SphereGeometry(0.032,12,12),brassMat); hook.position.y=-rd.stringLen+0.005; pivot.add(hook);
+            // 瓷钟
+            var bell=makeBellMesh(rd.R, rd.H);
+            bell.group.position.y=-rd.stringLen;
+            pivot.add(bell.group);
+            bellObjects[bi]={pivot:pivot, bell:bell, x:x, R:rd.R, H:rd.H, stringLen:rd.stringLen};
+            // 透明碰撞体（覆盖整只钟）
+            var hg=new THREE.CylinderGeometry(rd.R*1.22,rd.R*1.22,rd.H*1.03,14,1,true);
+            hg.translate(0,-rd.H/2,0);
+            var hm=new THREE.Mesh(hg,hitMat); hm.userData.bellIndex=bi; bell.group.add(hm); hitMeshes.push(hm);
+            // 静态标签
+            var lb=labelSprite(mt); lb.position.set(x,rd.labelY,0.28); scene.add(lb);
+            states[bi]={th:0, vth:0, ph:0, vph:0, w0:Math.sqrt(22/(rd.stringLen+rd.H*0.55)), w1:Math.sqrt(15/(rd.stringLen+rd.H*0.55)), flash:0};
+          });
+        });
+
+        // ---------- 交互 & 物理 ----------
+        var raycaster=new THREE.Raycaster(), ptr=new THREE.Vector2();
+        var down=null, camOff={x:0,y:0};
+        function pickAt(e){
+          var r=canvas.getBoundingClientRect();
+          ptr.x=((e.clientX-r.left)/r.width)*2-1;
+          ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+          raycaster.setFromCamera(ptr,camera);
+          var hits=raycaster.intersectObjects(hitMeshes,false);
+          if(hits.length) return {i:hits[0].object.userData.bellIndex, x:hits[0].point.x};
+          return null;
+        }
+        function impulse(i, vel, dir){
+          var s=states[i], b=bellObjects[i]; if(!s||!b) return;
+          var v=vel||0.9;
+          var d=(dir===undefined)? (i%2? -1:1):dir;
+          s.vth += d*(2.05+0.45*v);
+          s.vph += ((i%3)-1)*0.28*v + 0.12*Math.sin(i*2.1);
+          s.flash=1;
+        }
+        canvas.addEventListener('pointerdown', function(e){ down={x:e.clientX,y:e.clientY}; });
+        canvas.addEventListener('pointerup', function(e){
+          if(!down) return;
+          var dx=e.clientX-down.x, dy=e.clientY-down.y; down=null;
+          if(dx*dx+dy*dy>64) return;
+          var hit=pickAt(e); if(!hit) return;
+          var b=bellObjects[hit.i]; var dir=(hit.x>=b.x)?-1:1;
+          impulse(hit.i,0.95,dir);
+          playBellAudio(hit.i, null, 0.95);
+        });
+        canvas.addEventListener('pointermove', function(e){
+          if(e.pointerType==='touch') return;
+          var r=canvas.getBoundingClientRect(); if(!r.width) return;
+          var nx=((e.clientX-r.left)/r.width)*2-1; var ny=((e.clientY-r.top)/r.height)*2-1;
+          camOff.x=nx*0.42; camOff.y=-ny*0.20;
+          canvas.style.cursor=pickAt(e)?'pointer':'default';
+        });
+        canvas.addEventListener('pointerleave', function(){ camOff.x=0; camOff.y=0; canvas.style.cursor='default'; });
+
+        // ---------- 尺寸 / 相机 ----------
+        var baseZ=9.45, lastW=0, lastH=0;
+        function resize(){
+          var w=wrap.clientWidth, h=wrap.clientHeight; if(!w||!h) return;
+          lastW=w; lastH=h;
+          renderer.setSize(w,h,false);
+          camera.aspect=w/h;
+          var tan=Math.tan(camera.fov*Math.PI/360);
+          baseZ=Math.max(9.45, 8.55/(2*tan*camera.aspect));
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        if(window.ResizeObserver){ try{ new ResizeObserver(resize).observe(wrap); }catch(err){} }
+
+        // ---------- 动画 ----------
+        var last=performance.now();
+        function tick(now){
+          requestAnimationFrame(tick);
+          var dt=Math.min(0.032, Math.max(0.001,(now-last)/1000)); last=now;
+          if(wrap.clientWidth!==lastW || wrap.clientHeight!==lastH) resize();
+          if(!wrap.offsetParent) return;
+          for(var i=0;i<states.length;i++){
+            var s=states[i], b=bellObjects[i]; if(!s||!b) continue;
+            // θ'' = -ω0² sinθ - c θ'  （重力摆 + 空气/悬挂阻尼，半隐式欧拉）
+            var acc=-s.w0*s.w0*Math.sin(s.th) - 0.92*s.vth;
+            s.vth += acc*dt; s.th += s.vth*dt;
+            if(s.th>0.46){ s.th=0.46; if(s.vth>0) s.vth*=-0.25; }
+            if(s.th<-0.46){ s.th=-0.46; if(s.vth<0) s.vth*=-0.25; }
+            var acc2=-s.w1*s.w1*Math.sin(s.ph) - 1.15*s.vph;
+            s.vph += acc2*dt; s.ph += s.vph*dt;
+            if(s.ph>0.20){ s.ph=0.20; if(s.vph>0) s.vph*=-0.2; }
+            if(s.ph<-0.20){ s.ph=-0.20; if(s.vph<0) s.vph*=-0.2; }
+            b.pivot.rotation.z=s.th; b.pivot.rotation.x=s.ph;
+            if(s.flash>0.001){ s.flash*=Math.exp(-dt*4.5); b.bell.mat.emissive.setHex(0x3f7fb5); b.bell.mat.emissiveIntensity=s.flash*0.35; }
+            else if(b.bell.mat.emissiveIntensity){ b.bell.mat.emissiveIntensity=0; }
+          }
+          camera.position.x=0.9+camOff.x; camera.position.y=2.42+camOff.y; camera.position.z=baseZ;
+          camera.lookAt(0,2.05,0);
+          renderer.render(scene,camera);
+        }
+        requestAnimationFrame(tick);
+        wrap.classList.add('zl3-on');
+        return {strike:impulse};
+      }
+      try{ rackApi=initZl3dRack(); }catch(err){ if(window.console) console.warn('3D 株铃架初始化失败，已回退 SVG：', err); rackApi=null; }
+
+      if(rackApi){
+        // 3D 模式：点钟由 Three 射线拾取；这里只接音阶按钮
+        var scaleBtn3=document.getElementById('zlScalePlay');
+        if(scaleBtn3) scaleBtn3.addEventListener('click', function(){
+          var c=ensureCtx(); var seq=[60,62,64,67,69,72,74,76,79,81]; var t0=c.currentTime+0.08;
+          seq.forEach(function(m,i){
+            var idx=-1; for(var k=0;k<bellMeta.length;k++){ if(bellMeta[k].m===m){ idx=k; break; } }
+            if(idx<0) return;
+            synthTone(midiToF(m), 'liling', 'plate', t0+i*0.62, 0.55);
+            setTimeout(function(){ rackApi.strike(idx, 0.62, (i%2)?-1:1); if(rackStatus) rackStatus.textContent=bellMeta[idx].note+' · '+bellMeta[idx].hz.toFixed(2)+' Hz（两排音阶示范）'; }, i*620);
+          });
+        });
+      } else {
+        // 回退：SVG 模式
+        bellBtns.forEach(function(b, idx){
+          b.addEventListener('click', function(){ playBellAudio(idx, null, 0.95); flashBell(b, 320); });
+        });
+        var scaleBtn=document.getElementById('zlScalePlay');
+        if(scaleBtn) scaleBtn.addEventListener('click', function(){
+          var c=ensureCtx(); var seq=[60,62,64,67,69,72,74,76,79,81]; var t0=c.currentTime+0.08;
+          seq.forEach(function(m,i){
+            synthTone(midiToF(m), 'liling', 'plate', t0+i*0.62, 0.55);
+            var b=rack.querySelector('.zlbell[data-m="'+m+'"]');
+            if(b) setTimeout(function(){ flashBell(b, 280); }, i*620);
+          });
+          if(rackStatus) rackStatus.textContent='两排音阶：下排 C4–A4（中央C起） → 上排 C5–A5（高八度，点单口可单独试音）';
+        });
+      }
     }
 
     function zlSpan(){
