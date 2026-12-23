@@ -390,6 +390,39 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 .beatleds i{width:8px;height:8px;border-radius:50%;background:#cfd9e3;display:inline-block;transition:background .08s,transform .08s}
 .beatleds i.on{background:var(--blue);transform:scale(1.3)}
 
+
+/* ---- 株铃Ⅰ号独立页 ---- */
+.zlcard{padding:16px 18px}
+.zlcard + .zlcard{margin-top:14px}
+.zlhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.zlhead .lead{max-width:780px}
+.zltag{font-size:11.5px;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px;white-space:nowrap;line-height:1.5}
+.zlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.zlbox{background:#f7f9fb;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-width:0}
+.zlbox>h4{margin:0 0 8px;font-size:13px;color:var(--ink);font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.zlhint{font-size:11.5px;color:var(--ink3);font-weight:400}
+.zlfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;align-items:end}
+.zlfields .field{margin:0}
+.zlfields .field label{display:block;margin-bottom:4px}
+.zlrow{display:grid;gap:6px}
+.zlrow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zlrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zlres{margin-top:10px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid var(--line2);font-size:12.5px;line-height:1.7;color:var(--ink2);min-height:42px}
+.zlres b{color:var(--ink)}
+.zlnote{margin-top:10px;padding:10px 12px;border:1px solid #e0e9f0;border-radius:10px;background:#f4f8fb;font-size:12px;color:var(--ink2);line-height:1.7}
+.zltablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:10px;background:#fff}
+.zltablewrap table{font-size:12px}
+.zltablewrap th,.zltablewrap td{padding:6px 5px}
+.zltablewrap th{white-space:normal}
+.zlfold{margin-top:10px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:0 14px}
+.zlfold summary{cursor:pointer;list-style:none;padding:10px 0;font-size:13px;font-weight:600;color:var(--ink)}
+.zlfold summary::-webkit-details-marker{display:none}
+.zlfold summary:before{content:'▸';color:var(--blue);margin-right:6px;font-size:12px}
+.zlfold[open] summary:before{content:'▾'}
+.zlinner{padding:0 0 12px;border-top:1px solid var(--line2);padding-top:8px}
+.zlinner ul{margin:0;padding-left:18px;line-height:1.75}
+@media(max-width:820px){.zlgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.zltablewrap table{font-size:11.5px}.zltablewrap th,.zltablewrap td{padding:5px 3px}.zlcard{padding:14px 12px}.zlbox{padding:11px 10px}}
 </style>
 </head>
 <body>
@@ -402,6 +435,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <nav class="tabs" id="tabs">
       <button class="tabbtn on" data-t="workshop">工作台</button>
       <button class="tabbtn" data-t="tune">调音台</button>
+      <button class="tabbtn" data-t="zhuling">株铃</button>
       <button class="tabbtn" data-t="sheet">制样表</button>
       <button class="tabbtn" data-t="mat">材料库</button>
       <button class="tabbtn" data-t="lit">资料</button>
@@ -427,146 +461,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <details class="style-more" id="styleMore">
       <summary>模板说明</summary>
       <div id="styleDetail"></div>
-    </details>
-  </div>
-
-  <div class="card" id="zhulingCard" style="border-left:3px solid #2a5f8f">
-    <h3>株铃Ⅰ号 · 双层十音瓷编钟（老师手册版，2026-12-23 录入）</h3>
-    <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；上下两层各五口，下层 C5–A5、上层 C6–A6（竖向同名音差一八度）。第一窑先做 <b>9 口同形试样</b>：只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口，先听清壁厚带来的差别。</p>
-    <div class="two-col" style="gap:14px">
-      <div>
-        <h4 style="margin-top:4px">十音列（A4=440 Hz；乐团若用 442 整体 ×442/440）</h4>
-        <table>
-          <thead><tr><th>音位</th><th>下1</th><th>下2</th><th>下3</th><th>下4</th><th>下5</th></tr></thead>
-          <tbody>
-            <tr><td>实音 / Hz</td><td>C5<br>523.25</td><td>D5<br>587.33</td><td>E5<br>659.26</td><td>G5<br>783.99</td><td>A5<br>880.00</td></tr>
-            <tr><td>上1–上5</td><td>C6<br>1046.50</td><td>D6<br>1174.66</td><td>E6<br>1318.51</td><td>G6<br>1567.98</td><td>A6<br>1760.00</td></tr>
-          </tbody>
-        </table>
-        <p class="hint" style="margin-top:4px">十音缺 F、B 与半音；C5–A6 不到两个完整八度。</p>
-      </div>
-      <div>
-        <h4 style="margin-top:4px">第一窑 9 口：同形，只改壁厚</h4>
-        <table>
-          <thead><tr><th>组</th><th>目标壁厚</th><th>模型频率</th><th>附近参照音</th><th>数量</th></tr></thead>
-          <tbody>
-            <tr><td>A1–A3</td><td>2.4 mm</td><td>521 Hz</td><td>C5 523.25（−2 Hz）</td><td>3</td></tr>
-            <tr><td>B1–B3</td><td>3.0 mm</td><td>657 Hz</td><td>E5 659.26（−3 Hz）</td><td>3</td></tr>
-            <tr><td>C1–C3</td><td>3.6 mm</td><td>794 Hz</td><td>G5 783.99（+10 Hz）</td><td>3</td></tr>
-          </tbody>
-        </table>
-        <p class="hint" style="margin-top:4px">几何（烧后）：钟口外径 Ø120、总高 120、直壁 84、外肩 R36、平顶 Ø48、中心孔 Ø6；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22（未计釉层/吊绳/空气/残余应力）。<b>首轮不按音高退样，只做工艺比较。</b></p>
-      </div>
-    </div>
-    <div style="margin-top:10px;padding:8px 12px;background:#f4f8fb;border-radius:8px">
-      <b>装架横向间距小算盘（手册第 21 页算例）</b>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px">
-        <div class="field" style="margin:0"><label>钟口外径 D（mm）</label><input type="number" id="zlD" value="120" step="1" style="width:92px"></div>
-        <div class="field" style="margin:0"><label>单侧向内摆幅（mm）</label><input type="number" id="zlS" value="15" step="1" style="width:92px"></div>
-        <div class="field" style="margin:0"><label>防碰余量（mm）</label><input type="number" id="zlG" value="20" step="1" style="width:92px"></div>
-        <div class="hint" style="margin:0" id="zlSpan"></div>
-      </div>
-    </div>
-    <div class="btnrow" style="margin-top:10px;justify-content:flex-start;flex-wrap:wrap">
-      <button type="button" class="btn sm" id="zlTrial">▶ 试听《初鸣》8 小节（60 拍/分）</button>
-      <span class="hint" style="margin:0">谱：| C5 D5 E5 G5 | A5 G5 E5 – | D5 E5 G5 A5 | G5 E5 D5 C5 | C5 C6 D5 D6 | E5 E6 G5 G6 | A5 A6 G6 E6 | D6 C6 – 0 |（只用目标十音；近似醴陵瓷音色）</span>
-    </div>
-    <p class="hint" style="margin:6px 0 0"><b>别混：</b>这页调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；株铃Ⅰ号的尺寸、壁厚、音高以手册第 9–10 页和打样实测为准。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
-
-    <details id="zhulingLab" style="margin-top:12px;padding-top:10px;border-top:1px solid #dbe7f0">
-      <summary style="cursor:pointer;color:var(--blue);width:max-content;max-width:100%;font-weight:600">手册加挂工具 <span class="hint">音分偏差 / 试厚插值 / 收样小计 / 录音与 24 周（点开）</span></summary>
-      <p class="hint" style="margin:8px 0 0;line-height:1.75">按老师手册第 12–19 页做的几个算器：只帮算，不替实测。默认值是手册示例或首窑数据，改数即算。<b>首窑 9 口只做工艺比较，不按音高退样。</b></p>
-
-      <div class="two-col" style="gap:14px;margin-top:10px">
-      <div>
-        <h4 style="margin-top:4px">① 音分偏差（手册第 18 页）</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
-          <div class="field" style="margin:0"><label>目标音位</label>
-            <select id="zlNoteSel" style="width:120px">
-              <option value="523.25">下1 C5</option><option value="587.33">下2 D5</option>
-              <option value="659.26" selected>下3 E5</option><option value="783.99">下4 G5</option>
-              <option value="880.00">下5 A5</option><option value="1046.50">上1 C6</option>
-              <option value="1174.66">上2 D6</option><option value="1318.51">上3 E6</option>
-              <option value="1567.98">上4 G6</option><option value="1760.00">上5 A6</option>
-            </select></div>
-          <div class="field" style="margin:0"><label>目标 Hz</label><input type="number" id="zlFreqT" value="659.26" step="0.01" style="width:96px"></div>
-          <div class="field" style="margin:0"><label>实测 Hz</label><input type="number" id="zlFreqM" value="657" step="0.01" style="width:96px"></div>
-        </div>
-        <div class="hint" id="zlCentsOut" style="margin-top:8px;line-height:1.75"></div>
-      </div>
-      <div>
-        <h4 style="margin-top:4px">② 试厚线性插值（手册第 19 页示例）</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
-          <div class="field" style="margin:0"><label>薄组壁厚 mm</label><input type="number" id="zlH1" value="2.4" step="0.1" style="width:88px"></div>
-          <div class="field" style="margin:0"><label>薄组实测 Hz</label><input type="number" id="zlF1" value="530" step="0.01" style="width:96px"></div>
-          <div class="field" style="margin:0"><label>厚组壁厚 mm</label><input type="number" id="zlH2" value="3.0" step="0.1" style="width:88px"></div>
-          <div class="field" style="margin:0"><label>厚组实测 Hz</label><input type="number" id="zlF2" value="650" step="0.01" style="width:96px"></div>
-          <div class="field" style="margin:0"><label>目标 Hz</label><input type="number" id="zlFt" value="587.33" step="0.01" style="width:96px"></div>
-        </div>
-        <div class="hint" id="zlInterpOut" style="margin-top:8px;line-height:1.75"></div>
-      </div>
-    </div>
-
-    <div style="margin-top:12px;padding:10px 12px;background:#f4f8fb;border-radius:8px">
-      <h4 style="margin:0 0 6px">③ 收样小计（手册第 13–15 页示例）</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:end">
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">距口沿 10 mm 同一圈的四点壁厚 mm</label>
-          <div style="display:flex;gap:6px">
-            <input type="number" id="zlT1" value="2.8" step="0.01" style="width:70px" aria-label="壁厚点1">
-            <input type="number" id="zlT2" value="3.0" step="0.01" style="width:70px" aria-label="壁厚点2">
-            <input type="number" id="zlT3" value="3.1" step="0.01" style="width:70px" aria-label="壁厚点3">
-            <input type="number" id="zlT4" value="2.9" step="0.01" style="width:70px" aria-label="壁厚点4">
-          </div>
-          <div class="hint" id="zlThickOut" style="margin-top:5px"></div>
-        </div>
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">同一口同一位置的 3 次频谱读数 Hz</label>
-          <div style="display:flex;gap:6px">
-            <input type="number" id="zlR1" value="655" step="0.01" style="width:80px" aria-label="读数1">
-            <input type="number" id="zlR2" value="657" step="0.01" style="width:80px" aria-label="读数2">
-            <input type="number" id="zlR3" value="658" step="0.01" style="width:80px" aria-label="读数3">
-          </div>
-          <div class="hint" id="zlReadOut" style="margin-top:5px"></div>
-        </div>
-      </div>
-    </div>
-
-    <details style="margin-top:10px">
-      <summary><b>录音与频谱口径（第 13–15 页）</b> · 展开看采数步骤</summary>
-      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
-        <li><b>收样：</b>距口沿 10 mm 同一圈测 4 点壁厚，记平均值与极差；示例 2.8/3.0/3.1/2.9 → 平均 2.95、极差 0.30 mm。</li>
-        <li><b>录音：</b>48 kHz / 24-bit WAV；麦与钟同高，正面约 50 cm、离钟口外壁约 20 mm；轻质软橡胶槌；每口同一处轻敲 3 次，转 90° 再录；文件名例 R1_B2_000.wav、R1_B2_090.wav。</li>
-        <li><b>频谱：</b>Audacity 或同类软件，Hann 窗，先看 300–3000 Hz；48 kHz 下 32768 点间隔约 1.46 Hz，需要至少约 0.68 s 信号；短音可用 16384 点但分辨率下降；同一口先请两名乐手哼出听到的主音，再看频谱，最响的峰未必是主音。</li>
-        <li><b>读数：</b>三次读数 655/657/658 → 中位数 657、极差 3 Hz。手册示例 B1/B2/B3 中位数 631/657/702 → 组内差 71 Hz，说明同规格离散大时先查量具、悬挂、敲击位置和制造偏差，别急着调音。</li>
-      </ul>
-    </details>
-
-    <details style="margin-top:8px">
-      <summary><b>24 周主线（2026-12-28 → 2027-06-13）</b> · 外加 6/14–7/11 四周机动</summary>
-      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
-        <li><b>第 1–3 周：</b>约厂、带样单开会、锁首轮工艺/金额/交样日；你亲自签第一次确认。</li>
-        <li><b>第 4–8 周：</b>首窑试制、干燥、烧成、出窑检视、分装；第 6 周留春节缓冲，用现有杯盏练编号和录音。</li>
-        <li><b>第 9–11 周：</b>收样称重、测四点壁厚、固定悬挂逐口录三次、盲听对照频谱、选优；第 11 周先听声音再签下一窑问题。</li>
-        <li><b>第 12–14 周：</b>重复选中规格，先做“同款复现”与相邻两档，再复测趋势；第 12 周若同规格三口差很大，先查制造与测量。</li>
-        <li><b>第 15–17 周：</b>按实测补缺音，优先下层五音；乐团试奏下层五音后再决定继续十音还是先做五音；上层另做探索件。</li>
-        <li><b>第 18–19 周：</b>按实物重量与摆幅做可调试架，先空架/替代配重，再逐口低位上架复测。</li>
-        <li><b>第 20–22 周：</b>彩绘或瓷耳对照件；慢速试奏、录同段八小节、查余音与摆动；小组合排确认可听度与音准。</li>
-        <li><b>第 23–24 周：</b>修复明确问题、复查运输/安全/复装后音准；内部展示或阶段评审，交实物、档案与后续费用计划。</li>
-      </ul>
-      <p class="hint" style="margin:6px 0 0">版本里程碑：单口声音样品 → 五音样机 → 双层十音样机 → 乐团试用版 → 后续定型版。</p>
-    </details>
-
-    <details style="margin-top:8px">
-      <summary><b>盲听后三种决定 + 安全红线（第 16–17、27 页）</b></summary>
-      <ul class="hint" style="margin:6px 0 0;line-height:1.75;padding-left:20px">
-        <li><b>继续：</b>有至少一口安全可用、主音明确、音色获认可 → 留作参照，下一窑复制。</li>
-        <li><b>复查：</b>声音喜欢但同组差异明显 → 先查量具、悬挂和制造偏差。</li>
-        <li><b>改型：</b>多组主音都不清晰，排除录音和挂法之后 → 只改一个几何参数。</li>
-        <li><b>安全：</b>出现裂声、崩口、绳结滑移或异常摆动立即停止；先卸载检查，不用重槌去“验证”还有没有声音。局部磨削会有粉尘、裂损和新音色差异，确需改造要厂方评估并复查安全后重测。</li>
-        <li><b>试厚边界：</b>只在两组实测频率之间做局部估算；同组差异已经很大、音高不随厚度稳定变化、换泥料或出现不同主峰时，停止套用。</li>
-      </ul>
-    </details>
     </details>
   </div>
 
@@ -676,6 +570,175 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <button class="btn sm danger" id="btnClear">清空编组</button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= 株铃Ⅰ号 ================= -->
+<section class="tab" id="tab-zhuling">
+  <div class="card zlcard" id="zhulingCard">
+    <div class="zlhead">
+      <div>
+        <h3>株铃Ⅰ号 · 双层十音瓷编钟</h3>
+        <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；上下两层各五口，下层 C5–A5、上层 C6–A6（竖向同名音差一八度）。第一窑先做 <b>9 口同形试样</b>：只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口，先听清壁厚带来的差别。</p>
+      </div>
+      <span class="zltag">老师手册版 · 2026-12-23 录入</span>
+    </div>
+
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>十音列</h4>
+        <div class="zltablewrap">
+          <table>
+            <thead><tr><th>音位</th><th>下1</th><th>下2</th><th>下3</th><th>下4</th><th>下5</th></tr></thead>
+            <tbody>
+              <tr><td>实音 / Hz</td><td>C5<br>523.25</td><td>D5<br>587.33</td><td>E5<br>659.26</td><td>G5<br>783.99</td><td>A5<br>880.00</td></tr>
+              <tr><td>上1–上5</td><td>C6<br>1046.50</td><td>D6<br>1174.66</td><td>E6<br>1318.51</td><td>G6<br>1567.98</td><td>A6<br>1760.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">A4=440 Hz；乐团若用 442 整体 ×442/440。十音缺 F、B 与半音，C5–A6 不到两个完整八度。</p>
+      </div>
+
+      <div class="zlbox">
+        <h4>第一窑 9 口：同形，只改壁厚</h4>
+        <div class="zltablewrap">
+          <table>
+            <thead><tr><th>组</th><th>目标壁厚</th><th>模型频率</th><th>附近参照音</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td>A1–A3</td><td>2.4 mm</td><td>521 Hz</td><td>C5 523.25（−2 Hz）</td><td>3</td></tr>
+              <tr><td>B1–B3</td><td>3.0 mm</td><td>657 Hz</td><td>E5 659.26（−3 Hz）</td><td>3</td></tr>
+              <tr><td>C1–C3</td><td>3.6 mm</td><td>794 Hz</td><td>G5 783.99（+10 Hz）</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">几何（烧后）：钟口外径 Ø120、总高 120、直壁 84、外肩 R36、平顶 Ø48、中心孔 Ø6；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22（未计釉层/吊绳/空气/残余应力）。<b>首轮不按音高退样，只做工艺比较。</b></p>
+      </div>
+    </div>
+
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>装架横向间距小算盘 <span class="zlhint">手册第 21 页</span></h4>
+        <p class="hint" style="margin:-4px 0 8px">中心距 = 两个半径 + 两侧最大内摆 + 防碰余量。</p>
+        <div class="zlfields">
+          <div class="field"><label>钟口外径 D（mm）</label><input type="number" id="zlD" value="120" step="1"></div>
+          <div class="field"><label>单侧向内摆幅（mm）</label><input type="number" id="zlS" value="15" step="1"></div>
+          <div class="field"><label>防碰余量（mm）</label><input type="number" id="zlG" value="20" step="1"></div>
+        </div>
+        <div class="zlres" id="zlSpan"></div>
+      </div>
+
+      <div class="zlbox">
+        <h4>试听《初鸣》8 小节 <span class="zlhint">60 拍/分</span></h4>
+        <p class="hint" style="margin:-2px 0 10px">只用目标十音，近似醴陵瓷音色。</p>
+        <button type="button" class="btn sm" id="zlTrial">▶ 试听《初鸣》</button>
+        <p class="hint" style="margin-top:10px">谱：| C5 D5 E5 G5 | A5 G5 E5 – | D5 E5 G5 A5 | G5 E5 D5 C5 | C5 C6 D5 D6 | E5 E6 G5 G6 | A5 A6 G6 E6 | D6 C6 – 0 |</p>
+      </div>
+    </div>
+
+    <p class="zlnote"><b>别混：</b>调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；株铃Ⅰ号的尺寸、壁厚、音高以手册第 9–10 页和打样实测为准。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
+  </div>
+
+  <div class="card zlcard" id="zhulingTools">
+    <div class="zlhead">
+      <div>
+        <h3>株铃Ⅰ号 · 手册工具</h3>
+        <p class="lead">按手册第 12–19 页做的算器与记录小计：只帮算，不替实测。默认值是手册示例或首窑数据，改数即算。<b>首窑 9 口只做工艺比较，不按音高退样。</b></p>
+      </div>
+      <span class="zltag">音分 / 试厚 / 收样</span>
+    </div>
+
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>① 音分偏差 <span class="zlhint">第 18 页</span></h4>
+        <div class="zlfields">
+          <div class="field"><label>目标音位</label>
+            <select id="zlNoteSel">
+              <option value="523.25">下1 C5</option><option value="587.33">下2 D5</option>
+              <option value="659.26" selected>下3 E5</option><option value="783.99">下4 G5</option>
+              <option value="880.00">下5 A5</option><option value="1046.50">上1 C6</option>
+              <option value="1174.66">上2 D6</option><option value="1318.51">上3 E6</option>
+              <option value="1567.98">上4 G6</option><option value="1760.00">上5 A6</option>
+            </select>
+          </div>
+          <div class="field"><label>目标 Hz</label><input type="number" id="zlFreqT" value="659.26" step="0.01"></div>
+          <div class="field"><label>实测 Hz</label><input type="number" id="zlFreqM" value="657" step="0.01"></div>
+        </div>
+        <div class="zlres" id="zlCentsOut"></div>
+      </div>
+
+      <div class="zlbox">
+        <h4>② 试厚线性插值 <span class="zlhint">第 19 页示例</span></h4>
+        <div class="zlfields">
+          <div class="field"><label>薄组壁厚 mm</label><input type="number" id="zlH1" value="2.4" step="0.1"></div>
+          <div class="field"><label>薄组实测 Hz</label><input type="number" id="zlF1" value="530" step="0.01"></div>
+          <div class="field"><label>厚组壁厚 mm</label><input type="number" id="zlH2" value="3.0" step="0.1"></div>
+          <div class="field"><label>厚组实测 Hz</label><input type="number" id="zlF2" value="650" step="0.01"></div>
+          <div class="field"><label>目标 Hz</label><input type="number" id="zlFt" value="587.33" step="0.01"></div>
+        </div>
+        <div class="zlres" id="zlInterpOut"></div>
+      </div>
+    </div>
+
+    <div class="zlbox" style="margin-top:12px">
+      <h4>③ 收样小计 <span class="zlhint">第 13–15 页示例</span></h4>
+      <div class="zlgrid" style="margin-top:0">
+        <div>
+          <label class="zlhint" style="display:block;margin-bottom:5px">距口沿 10 mm 同一圈的四点壁厚 mm</label>
+          <div class="zlrow four">
+            <input type="number" id="zlT1" value="2.8" step="0.01" aria-label="壁厚点1">
+            <input type="number" id="zlT2" value="3.0" step="0.01" aria-label="壁厚点2">
+            <input type="number" id="zlT3" value="3.1" step="0.01" aria-label="壁厚点3">
+            <input type="number" id="zlT4" value="2.9" step="0.01" aria-label="壁厚点4">
+          </div>
+          <div class="zlres" id="zlThickOut"></div>
+        </div>
+        <div>
+          <label class="zlhint" style="display:block;margin-bottom:5px">同一口同一位置的 3 次频谱读数 Hz</label>
+          <div class="zlrow three">
+            <input type="number" id="zlR1" value="655" step="0.01" aria-label="读数1">
+            <input type="number" id="zlR2" value="657" step="0.01" aria-label="读数2">
+            <input type="number" id="zlR3" value="658" step="0.01" aria-label="读数3">
+          </div>
+          <div class="zlres" id="zlReadOut"></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="zlfold">
+      <summary>录音与频谱口径（第 13–15 页）</summary>
+      <div class="zlinner"><ul class="hint">
+        <li><b>收样：</b>距口沿 10 mm 同一圈测 4 点壁厚，记平均值与极差；示例 2.8/3.0/3.1/2.9 → 平均 2.95、极差 0.30 mm。</li>
+        <li><b>录音：</b>48 kHz / 24-bit WAV；麦与钟同高，正面约 50 cm、离钟口外壁约 20 mm；轻质软橡胶槌；每口同一处轻敲 3 次，转 90° 再录；文件名例 R1_B2_000.wav、R1_B2_090.wav。</li>
+        <li><b>频谱：</b>Audacity 或同类软件，Hann 窗，先看 300–3000 Hz；48 kHz 下 32768 点间隔约 1.46 Hz，需要至少约 0.68 s 信号；短音可用 16384 点但分辨率下降；同一口先请两名乐手哼出听到的主音，再看频谱，最响的峰未必是主音。</li>
+        <li><b>读数：</b>三次读数 655/657/658 → 中位数 657、极差 3 Hz。手册示例 B1/B2/B3 中位数 631/657/702 → 组内差 71 Hz，说明同规格离散大时先查量具、悬挂、敲击位置和制造偏差，别急着调音。</li>
+      </ul></div>
+    </details>
+
+    <details class="zlfold">
+      <summary>24 周主线（2026-12-28 → 2027-06-13）</summary>
+      <div class="zlinner"><ul class="hint">
+        <li><b>第 1–3 周：</b>约厂、带样单开会、锁首轮工艺/金额/交样日；你亲自签第一次确认。</li>
+        <li><b>第 4–8 周：</b>首窑试制、干燥、烧成、出窑检视、分装；第 6 周留春节缓冲，用现有杯盏练编号和录音。</li>
+        <li><b>第 9–11 周：</b>收样称重、测四点壁厚、固定悬挂逐口录三次、盲听对照频谱、选优；第 11 周先听声音再签下一窑问题。</li>
+        <li><b>第 12–14 周：</b>重复选中规格，先做“同款复现”与相邻两档，再复测趋势；第 12 周若同规格三口差很大，先查制造与测量。</li>
+        <li><b>第 15–17 周：</b>按实测补缺音，优先下层五音；乐团试奏下层五音后再决定继续十音还是先做五音；上层另做探索件。</li>
+        <li><b>第 18–19 周：</b>按实物重量与摆幅做可调试架，先空架/替代配重，再逐口低位上架复测。</li>
+        <li><b>第 20–22 周：</b>彩绘或瓷耳对照件；慢速试奏、录同段八小节、查余音与摆动；小组合排确认可听度与音准。</li>
+        <li><b>第 23–24 周：</b>修复明确问题、复查运输/安全/复装后音准；内部展示或阶段评审，交实物、档案与后续费用计划。</li>
+      </ul>
+      <p class="hint" style="margin:6px 0 0">机动期 6/14–7/11 可留四周补烧或再排练。版本里程碑：单口声音样品 → 五音样机 → 双层十音样机 → 乐团试用版 → 后续定型版。</p></div>
+    </details>
+
+    <details class="zlfold">
+      <summary>盲听后三种决定 + 安全红线（第 16–17、27 页）</summary>
+      <div class="zlinner"><ul class="hint">
+        <li><b>继续：</b>有至少一口安全可用、主音明确、音色获认可 → 留作参照，下一窑复制。</li>
+        <li><b>复查：</b>声音喜欢但同组差异明显 → 先查量具、悬挂和制造偏差。</li>
+        <li><b>改型：</b>多组主音都不清晰，排除录音和挂法之后 → 只改一个几何参数。</li>
+        <li><b>安全：</b>出现裂声、崩口、绳结滑移或异常摆动立即停止；先卸载检查，不用重槌去“验证”还有没有声音。局部磨削会有粉尘、裂损和新音色差异，确需改造要厂方评估并复查安全后重测。</li>
+        <li><b>试厚边界：</b>只在两组实测频率之间做局部估算；同组差异已经很大、音高不随厚度稳定变化、换泥料或出现不同主峰时，停止套用。</li>
+      </ul></div>
+    </details>
   </div>
 </section>
 
@@ -1225,6 +1288,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 <nav class="tabbar" id="tabbar">
   <button class="tabbtn on" data-t="workshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M7 4v5"/><circle cx="7" cy="11.5" r="2.2"/><path d="M12 4v7"/><circle cx="12" cy="14" r="2.6"/><path d="M17 4v5"/><circle cx="17" cy="11.5" r="2.2"/></svg><span>工作台</span></button>
   <button class="tabbtn" data-t="tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>调音台</span></button>
+  <button class="tabbtn" data-t="zhuling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.2 0 3.5 1.5 3.5 3.5 0 2.1-1.5 3.2-1.5 5.2V18"/><path d="M8.5 18h7"/><path d="M9 21h6"/><path d="M8.5 7A3.5 3.5 0 0 1 12 3.5"/></svg><span>株铃</span></button>
   <button class="tabbtn" data-t="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span>制样表</span></button>
   <button class="tabbtn" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg><span>材料库</span></button>
   <button class="tabbtn" data-t="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7.5h8M8 11h6"/></svg><span>资料</span></button>
