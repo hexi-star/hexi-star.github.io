@@ -1743,17 +1743,23 @@ function ensureCtx(){
     var AC = window.AudioContext||window.webkitAudioContext;
     AUDIO.ctx = new AC();
     AUDIO.master = AUDIO.ctx.createGain();
-    AUDIO.master.gain.value = 0.27;
+    AUDIO.master.gain.value = 0.21;
     var chainOut = AUDIO.master;
     if(AUDIO.ctx.createBiquadFilter){
-      var hp = AUDIO.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=70; hp.Q.value=0.5;
-      var lp = AUDIO.ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=9500; lp.Q.value=0.5;
+      var hp = AUDIO.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=55; hp.Q.value=0.5;
+      var lp = AUDIO.ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6800; lp.Q.value=0.4;
       chainOut.connect(hp); hp.connect(lp); chainOut = lp;
     }
     if(AUDIO.ctx.createDynamicsCompressor){
       var comp = AUDIO.ctx.createDynamicsCompressor();
-      comp.threshold.value = -22; comp.knee.value = 22; comp.ratio.value = 8; comp.attack.value = 0.002; comp.release.value = 0.22;
-      chainOut.connect(comp); comp.connect(AUDIO.ctx.destination);
+      comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.25;
+      var trim = AUDIO.ctx.createGain(); trim.gain.value = 0.82;
+      chainOut.connect(comp); comp.connect(trim);
+      if(AUDIO.ctx.createDynamicsCompressor){
+        var lim = AUDIO.ctx.createDynamicsCompressor();
+        lim.threshold.value = -6; lim.knee.value = 2; lim.ratio.value = 16; lim.attack.value = 0.002; lim.release.value = 0.12;
+        trim.connect(lim); lim.connect(AUDIO.ctx.destination);
+      } else { trim.connect(AUDIO.ctx.destination); }
     } else {
       chainOut.connect(AUDIO.ctx.destination);
     }
@@ -1766,7 +1772,7 @@ function t60Of(m, f){
   // → 同一个材料，低音余音更长、高音余音更短（所以大瓷片悠长、小瓷片短促，高次泛音一闪即没）
   var base = (m && typeof m==='object') ? m.decay : m;
   if(!base || !isFinite(base)) base = 1.5;
-  return clamp(base * (440 / Math.max(60, f)), 0.06, 40);
+  return clamp(base * (440 / Math.max(60, f)), 0.06, 12);
 }
 function synthTone(f, matId, kind, when, vel, form){
   var c = ensureCtx();
@@ -1776,7 +1782,7 @@ function synthTone(f, matId, kind, when, vel, form){
   var damp = qing ? 0.62 : 1.0;   // 编磬：磬片架在木托上，接触点会吃振（保守估计，待实测）
   var parts = PARTIALS[kind]||PARTIALS.plate;
   var out = c.createGain();
-  out.gain.value = 0.34*vel;
+  out.gain.value = 0.29*vel;
   out.connect(AUDIO.master);
   // 1) 敲击瞬态：十几毫秒的带通噪声，补上"打一下"的实体敲击感（硬脆材料更亮更脆，软材料更闷）
   var hard = m.tim ? m.tim.b : 0.6; if(qing) hard = clamp(hard + 0.18, 0.2, 1);  // 石/木槌比风铃的碰片更硬
@@ -1788,7 +1794,7 @@ function synthTone(f, matId, kind, when, vel, form){
     var src = c.createBufferSource(); src.buffer = buf;
     var bp = c.createBiquadFilter(); bp.type='bandpass';
     bp.frequency.value = clamp(f*(2.0+3.0*hard), 600, 6500); bp.Q.value = 1.0;
-    var ng = c.createGain(); ng.gain.value = 0.38*(0.20+0.80*hard)*(qing?1.25:0.92);
+    var ng = c.createGain(); ng.gain.value = 0.16*(0.20+0.80*hard)*(qing?1.25:0.92);
     src.connect(bp); bp.connect(ng); ng.connect(out); src.start(t0);
   }catch(err){}
   // 2) 各阶分音：每阶按自己的频率算余音（T60∝1/f），所以高音先走、低音拖着尾巴
@@ -1796,6 +1802,8 @@ function synthTone(f, matId, kind, when, vel, form){
     var a = m.amps[Math.min(i, m.amps.length-1)];
     if(a<=0.001) return;
     var fi = f*r;
+    if(i>=2) a *= 0.70;                 // 高次泛音收一点，免得多音叠加时发尖发糊
+    if(fi>3200) a *= 0.72;
     // 板的双峰（doublet）轻微失谐 → 缓慢拍频，听感"空、闪、活"；管/条的拍频弱一些
     var beat = (kind==='plate') ? (m.cat==='玻璃'?0.0016:(m.cat==='陶瓷'?0.0011:0.0008)) : (kind==='tube'?0.0006:0.0003);
     var oscs = (i<=1) ? [[0,a],[beat, a*0.30]] : [[0,a]];
@@ -1862,45 +1870,47 @@ function schedFromStr(str){
   });
   return out;
 }
+function twoRowBuild(lower){
+  var out=[];
+  lower.forEach(function(d){ var x={}; for(var k in d) x[k]=d[k]; out.push(x); });
+  lower.forEach(function(d){ var x={}; for(var k in d) x[k]=d[k]; x.midi=d.midi+12; out.push(x); });
+  return out;
+}
 var STYLES = {
   war:{ key:'war', name:'抗战 · 烽火铿锵 ·《歌唱祖国》', tag:'进行曲 / 铜管主导', bpm:112, mode:'七声（含清角）· C 宫',
-    mix:'黄铜管 G3·C4·D4 ＋ 醴陵瓷片 E4·F4·G4·A4·C5',
-    order:'由低到高：低音三根铜管定调，瓷片接中高音。',
+    mix:'下排 G3·C4·D4 黄铜管 ＋ E4·F4 醴陵瓷；上排同五音高八度（G4–F5）',
+    order:'两排各五口：下排 G3–F4，上排同五音高八度 G4–F5；每排三根铜管配两片醴陵瓷。',
     desc:'《歌唱祖国》（王莘 词曲）开头"五星红旗迎风飘扬，胜利歌声多么响亮；歌唱我们亲爱的祖国，从今走向繁荣富强"，按常见简谱整理、节奏取整。',
-    build:function(){ return [
+    build:function(){ return twoRowBuild([
       {mat:'brass',kind:'tube',midi:55},{mat:'brass',kind:'tube',midi:60},{mat:'brass',kind:'tube',midi:62},
-      {mat:'liling',kind:'plate',midi:64,h:2.2},{mat:'liling',kind:'plate',midi:65,h:2.2},{mat:'liling',kind:'plate',midi:67,h:2.2},
-      {mat:'liling',kind:'plate',midi:69,h:2.2},{mat:'liling',kind:'plate',midi:72,h:2} ]; },
+      {mat:'liling',kind:'plate',midi:64,h:2.2},{mat:'liling',kind:'plate',midi:65,h:2.2} ]); },
     sched: schedFromStr('55:0.5:0.7 55:0.5:0.7 60:0.5 67:0.5 64:0.5 60:0.5 67:0.75 69:0.5 67:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.5 69:0.5 67:1.5 72:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.75 69:0.5 62:0.25 62:0.25 67:0.5 67:0.25 69:0.25 67:0.5 65:0.5 64:0.5 62:0.5 60:2')
   },
   liqing:{ key:'liqing', name:'抒情 · 月下流水 ·《茉莉花》', tag:'慢板 / 瓷 + 玻璃 + 竹', bpm:72, mode:'五声羽调（C 宫）',
-    mix:'醴陵瓷片 C4·A4 ＋ 景德镇瓷片 E4 ＋ 玻璃片 D4·C5 ＋ 竹管 G4',
-    order:'由低到高，材质相间：大瓷片托底、玻璃片点高音、竹管插在中间。',
+    mix:'下排 醴陵瓷 C4·A4 ＋ 玻璃片 D4 ＋ 景德镇瓷 E4 ＋ 竹管 G4；上排同五音高八度（C5–A5）',
+    order:'两排各五口：下排 C4–A4，上排同五音高八度；上下排材质顺序一一对应。',
     desc:'江苏民歌《茉莉花》"好一朵美丽的茉莉花……满园花草香也香不过它"，按常见简谱整理；纯五声（1 2 3 5 6），节奏取整。',
-    build:function(){ return [
+    build:function(){ return twoRowBuild([
       {mat:'liling',kind:'plate',midi:60,h:1.6},{mat:'glass',kind:'plate',midi:62,h:4},{mat:'jdz',kind:'plate',midi:64,h:4.5},
-      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:2},{mat:'glass',kind:'plate',midi:72,h:4} ]; },
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:2} ]); },
     sched: schedFromStr('64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 67:0.5 67:0.5 67:0.5 64:0.5 67:0.5 67:0.5 67:0.5 67:0.5 67:1.5 64:0.5 62:0.5 64:0.5 67:0.5 64:0.5 62:0.5 60:0.5 60:0.5 62:0.5 60:2 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:2')
   },
   zen:{ key:'zen', name:'禅意 · 瓷磬青岚 ·《送别》', tag:'散板 / 瓷为主 + 竹', bpm:66, mode:'七声（含变宫、清角）· C 宫',
-    mix:'醴陵瓷片 C4·D4·E4·A4·B4·E5 ＋ 景德镇瓷片 C5 ＋ 玻璃片 D5·F5 ＋ 竹管 G4',
-    order:'由低到高：最低的大瓷片托底，竹管在 G4 做"气口"，玻璃片放在最高处。',
+    mix:'下排 醴陵瓷 C4·E4·B4 ＋ 玻璃片 D4 ＋ 景德镇瓷 A4 ＋ 竹管 G4；上排同六音高八度（C5–B5）',
+    order:'两排各六口：下排 C4–B4，上排同六音高八度；上下排材质顺序一一对应。',
     desc:'李叔同《送别》"长亭外，古道边，芳草碧连天……"，按常见简谱整理，节奏取整。',
-    build:function(){ return [
-      {mat:'liling',kind:'plate',midi:60,h:2},{mat:'liling',kind:'plate',midi:62,h:2.2},{mat:'liling',kind:'plate',midi:64,h:2.2},
-      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:2},{mat:'liling',kind:'plate',midi:71,h:1.8},
-      {mat:'jdz',kind:'plate',midi:72,h:5},{mat:'glass',kind:'plate',midi:74,h:4},{mat:'liling',kind:'plate',midi:76,h:2},
-      {mat:'glass',kind:'plate',midi:77,h:3.5} ]; },
+    build:function(){ return twoRowBuild([
+      {mat:'liling',kind:'plate',midi:60,h:2},{mat:'glass',kind:'plate',midi:62,h:4},{mat:'liling',kind:'plate',midi:64,h:2.2},
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'jdz',kind:'plate',midi:69,h:5},{mat:'liling',kind:'plate',midi:71,h:1.8} ]); },
     sched: schedFromStr('67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 72:0.5 74:0.5 76:0.5 74:0.5 72:0.5 74:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5 69:0.5 72:0.5 72:1.5 71:0.5 69:0.5 71:0.5 72:1.5 69:0.5 71:0.5 72:0.5 69:0.5 69:0.5 67:0.5 64:0.5 60:0.5 62:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5')
   },
   free:{ key:'free', name:'自由 DIY ·《孤勇者》', tag:'陈奕迅 / 流行热曲 / 全自选', bpm:78, mode:'六声加变宫（C 宫 → A 羽）',
-    mix:'黄铜管 A4·B4·C5 ＋ 醴陵瓷片 D5·E5·G5 ＋ 玻璃 A5',
-    order:'由低到高：低音三根铜管定调，中音三片醴陵瓷，最高一片玻璃。',
+    mix:'下排 黄铜管 A4·B4 ＋ 醴陵瓷 C5·D5·E5 ＋ 玻璃 G5；上排同六音高八度（A5–G6）',
+    order:'两排各六口：下排 A4–G5，上排同六音高八度；上下排材质顺序一一对应。',
     desc:'《孤勇者》（唐恬词、钱雷曲、陈奕迅唱）副歌整段，按常见简谱整理、八分音符为一拍、末音拖长；原曲 1=B，这里移到 1=C 方便风铃演奏（A4–A5）。',
-    build:function(){ return [
-      {mat:'brass',kind:'tube',midi:69},{mat:'brass',kind:'tube',midi:71},{mat:'brass',kind:'tube',midi:72},
-      {mat:'liling',kind:'plate',midi:74,h:2.2},{mat:'liling',kind:'plate',midi:76,h:2.2},{mat:'liling',kind:'plate',midi:79,h:2.2},
-      {mat:'glass',kind:'plate',midi:81,h:4} ]; },
+    build:function(){ return twoRowBuild([
+      {mat:'brass',kind:'tube',midi:69},{mat:'brass',kind:'tube',midi:71},{mat:'liling',kind:'plate',midi:72,h:2.2},
+      {mat:'liling',kind:'plate',midi:74,h:2.2},{mat:'liling',kind:'plate',midi:76,h:2.2},{mat:'glass',kind:'plate',midi:79,h:4} ]); },
     sched: schedFromStr('69:0.5:0.75 71:0.5:0.75 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 69:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:1 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:0.5 79:1 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:2.5 79:0.5 79:0.5 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:3')
   },
   custom:{ key:'custom', name:'自定音域 · 五/六/七声', tag:'生成器', bpm:84, mode:'自选调式', mix:'自选材质方案',
