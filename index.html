@@ -390,7 +390,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 .beatleds i{width:8px;height:8px;border-radius:50%;background:#cfd9e3;display:inline-block;transition:background .08s,transform .08s}
 .beatleds i.on{background:var(--blue);transform:scale(1.3)}
 
-
 /* ---- 株铃Ⅰ号独立页 ---- */
 .zlcard{padding:16px 18px}
 .zlcard + .zlcard{margin-top:14px}
@@ -449,7 +448,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 </header>
 
 <div style="max-width:1180px;margin:8px auto 0;padding:8px 14px;border:1px solid #e4c98e;background:#fcf7ea;border-radius:10px;font-size:12.5px;line-height:1.7;color:#6b4a12">
-  <b>数据口径（2026-12-23）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据体检」；做样前先敲一块自家泥料、用反推器算 E 再替换。
+  <b>数据口径（2026-12-23）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据可信度说明」；做样前先敲一块自家泥料、用反推器算 E 再替换。
 </div>
 
 <main>
@@ -964,7 +963,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 <section class="tab" id="tab-lit">
   <div class="subtabs" id="subnav">
     <button class="subpill on" data-sub="dual">原理 · 双音与敲击</button>
-    <button class="subpill" data-sub="lit">文献 · 开源 · 检索记录</button>
+    <button class="subpill" data-sub="lit">文献与来源</button>
     <button class="subpill" data-sub="team">团队包</button>
   </div>
 
@@ -1030,118 +1029,83 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </section>
 
   <section class="subtab" id="sub-lit">
-    <p class="lead">检索记录（截至 2026-12-23，共六轮）都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing；第四轮（2026-12-23）专门复查壁厚口径，见下方《壁厚复查》卡与《厚度口径一览》；第五、六轮（2026-12-23）把八站又跑了一遍并交叉比对出「最优五篇」，同时把调音台默认参数、设计表 CSV 缺管径两处修掉，见下方《第五、六轮》卡。下表里的数字都是页面原文，不沿用旧记录。</p>
+    <p class="lead">本页汇总工作台用到的公式、材料参数与实验口径的文献来源、数据可信度分级，以及主要检索平台的检索记录（2026-12-23）。</p>
   <div class="card" style="border-left:3px solid #a2552f">
-    <h3>第五、六轮（2026-12-23）八站交叉：最优五篇 + 工作台复查</h3>
-    <p class="lead-sm" style="margin:0 0 8px">第五轮在云电脑浏览器里逐站重跑八站，第六轮把工作台拆开复查并复核八站数字；下面全是本轮页面原文。</p>
-    <h4>八站实检（2026-12-23 中午）</h4>
-    <div style="overflow:auto"><table>
-      <thead><tr><th>站点</th><th>本轮命中</th><th>状态 / 说明</th></tr></thead>
-      <tbody>
-        <tr><td>知网 CNKI</td><td>瓷编钟 9 · 陶瓷 乐器 声学 17 · 脉冲激励 陶瓷 弹性模量 24 · 陶瓷 敲击 检测 62 · 古陶瓷 声学 3 · 醴陵 陶瓷 乐器 2（不相关）</td><td><span class="tag g">可用</span>未登录直接走结果 URL。新命中：张彦杰（声学技术 2025 网络首发）、梁亚星（陕科大 2022 硕士）、GB/T 45598-2025、包亦望（现代技术陶瓷 2026）</td></tr>
-        <tr><td>万方</td><td>陶瓷乐器 211 · 陶瓷 乐器 声学 21 · 陶瓷 弹性模量 脉冲激励 34</td><td><span class="tag g">可用</span>登录态正常，本轮没再弹滑块。新命中：聂光临（陶瓷学报 2016(6):626–631）、程巧伶 2023、王建涛 2025</td></tr>
-        <tr><td>维普</td><td>陶瓷乐器 中文 271 / 全部 1669</td><td><span class="tag g">可用</span>与前轮一致</td></tr>
-        <tr><td>Web of Science</td><td>—</td><td><span class="tag w">受限</span>账号是 Free View；Smart Search 切 Core Collection 重提两次都报 Invalid query（timespan 不在库范围内），是权限问题不是检索词问题</td></tr>
-        <tr><td>PubScholar</td><td>陶瓷乐器 39 · 陶瓷打击乐器 1</td><td><span class="tag g">可用</span>整词才准。新命中：蔡珊等（陶瓷研究 2026(1):9–12）</td></tr>
-        <tr><td>OpenSign（清华）</td><td>陶瓷乐器 28585</td><td><span class="tag g">可用</span>分词太松，引号无效，只能看头部人工挑</td></tr>
-        <tr><td>Nature 官网</td><td>ceramic bell acoustics 12</td><td><span class="tag g">可用</span>头条：npj Heritage Science 2026-06-13《Newly tested bell pitches prove presence of chromatic scale in eleventh-century BCE China》</td></tr>
-        <tr><td>ScienceDirect（SCI）</td><td>—</td><td><span class="tag w">受限</span>弹 Are you a robot? 验证，接管一次后又是新的一枚，没拿到结果</td></tr>
-      </tbody>
-    </table></div>
-    <h4>最优五篇（+ 两标准）——写申报书/论文就引这些</h4>
+    <h3>关键文献（建议优先引用）</h3>
     <ol class="tight">
-      <li><b>聂光临, 包亦望, 万德田, 李月明. 脉冲激励技术评价陶瓷釉层的弹性模量[J]. 陶瓷学报, 2016(6): 626–631.</b>（万方）——把醴陵泥料 E 从估算*抬到实测的方法，直接能抄。</li>
-      <li><b>张彦杰, 刘利平. 陶瓷敲击检测方法的有限元分析[J]. 声学技术, 2025-11-04 网络首发.</b>（知网）——敲哪、传感器摆哪、频域峰值误差 ≤11.8%。</li>
-      <li><b>梁亚星. 基于电学声学光学性能测量的古陶瓷无损鉴识方法研究[D]. 陕西科技大学, 2022.</b>（知网）——古瓷片真实固有频率与厚度/孔隙率的关系。</li>
-      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025, 46(2): 403–410.</b>（SciOpen 全文）——唯一给全 E/ρ/ν + 12 片瓷板实测的中文核心。</li>
-      <li><b>GB/T 45598-2025</b>（精细陶瓷 高温弹性模量、剪切模量、泊松比 试验方法 脉冲激励法，2025-04-25）+ <b>JC/T 2172-2013</b>（常温版）——方法一节必须挂的规范。</li>
+      <li><b>聂光临, 包亦望, 万德田, 李月明. 脉冲激励技术评价陶瓷釉层的弹性模量[J]. 陶瓷学报, 2016(6): 626–631.</b>——脉冲激励法测陶瓷弹性模量的直接方法。</li>
+      <li><b>张彦杰, 刘利平. 陶瓷敲击检测方法的有限元分析[J]. 声学技术, 2025-11-04 网络首发.</b>——敲击点与传感器布置的有限元分析，频域峰值误差 ≤11.8%。</li>
+      <li><b>梁亚星. 基于电学声学光学性能测量的古陶瓷无损鉴识方法研究[D]. 陕西科技大学, 2022.</b>——古瓷片固有频率与厚度、孔隙率的关系。</li>
+      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025, 46(2): 403–410.</b>——含 E=85 GPa、ρ=2550、ν=0.184 及 12 片瓷板实测。</li>
+      <li><b>GB/T 45598-2025</b>（精细陶瓷 高温弹性模量、剪切模量、泊松比 试验方法 脉冲激励法）、<b>JC/T 2172-2013</b>（常温版）——测试方法标准。</li>
     </ol>
-    <p class="lead-sm" style="margin:6px 0 0"><b>备选（写背景/综述再用）：</b>刘辉文等 2010（51 音瓷瓯实测）、于芳 2015（瓷拍筒壁厚 4–6 mm）、贾鸥等 2025（「陶瓷打击乐器」唯一整词命中）、npj Heritage Science 2026。</p>
-    <p class="lead-sm" style="margin:6px 0 0"><b>空白确认：</b>「醴陵瓷 + 声学/弹性模量」在知网 0、万方 0、维普 0、Nature 0 → 醴陵瓷没有公开声学实测，创新点站得住；工作台的 E=65 也还只能带 *。</p>
-    <h4>本轮工作台改掉的地方（2026-12-23）</h4>
-    <ul class="tight">
-      <li><b>调音台默认参数：</b>旧 S 初值 E=70/ν=0.20 与材料库 E=65/ν=0.22 打架（主音 492.3 vs 471.6 Hz，差 74 音分）→ 初值改 65/0.22，旧存档 v3→v4 自动迁移，旧值不再带回来。</li>
-      <li><b>设计表 CSV：</b>管件原来缺管径 → 新增「平均管径mm、外径mm」两列；清单里的管件尺寸也改成「平均Ø22（外径24）×壁2.0」，不再把平均管径当外径看。</li>
-      <li><b>反推器默认 ν：</b>0.20 → 0.22，和醴陵瓷一致；<b>四周实验清单</b>第 2 周「h=5 mm」→「h=2.2 mm + 3.0 mm 对照」。</li>
-      <li><b>部署流程：</b>原 GitHub Action 每次 push 都从妙搭 raw 链接重抓覆盖 index.html，改完会被盖回 → 已把自动触发改成手动（workflow_dispatch），以后在妙搭里重新发布要记得同步。</li>
-    </ul>
+    <p class="lead-sm" style="margin:8px 0 0">备选：刘辉文等《瓷乐器声学特性的实验分析与研究》（中国陶瓷 2010）；于芳《新型瓷乐器——“瓷马林巴”“瓷拍筒”的设计研究》（中国陶瓷 2015）；贾鸥等《古陶瓷打击乐器的历史演进与文化传承研究——从“击缶而歌”到现代设计》（艺术科技 2025）；npj Heritage Science 2026 测音研究。</p>
   </div>
+
   <div class="card" style="border-left:3px solid #2a5f8f">
       <h3>先分清：哪些是风铃的直接依据，哪些是编磬/编钟的参照</h3>
       <p class="lead" style="margin:0">这个工作台的主形态是<b>风铃</b>。下面文献里，圆管/管钟风铃的损耗因子、泛音列、管长公式是风铃的直接依据；编钟、编磬（石/瓷磬片）的实测是“同源参照”——同属被敲的悬/架置弹性体，衰减规律相通，但编磬片架在托上、接触点吃振更多，余音比同材质的风铃短（工作台按 0.62× 估算，待实测修正）。编磬是工作台里的第二个形态，不是主角。</p>
-      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 第四轮（壁厚复查）→ 第五、六轮（八站交叉与工作台复查）→ 损耗因子 → 投稿格式。</p>
+      
     </div>
   <div class="card">
-    <h3>八平台检索记录</h3>
-    <table>
-      <thead><tr><th>平台</th><th>检索词</th><th class="num">命中</th><th>结果 / 说明</th></tr></thead>
+    <h3>检索平台与检索记录（2026-12-23）</h3>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>平台</th><th>检索词</th><th class="num">命中</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>知网 CNKI</td><td>主题：陶瓷 乐器 / 陶瓷 乐器 声学 / 陶瓷 风铃 / 醴陵 陶瓷 乐器 / 陶瓷 固有频率</td><td class="num">226 / 17 / 16 / 2 / 2115</td><td><span class="tag g">可用</span>未登录直接可检，无滑块。更正：226 是「陶瓷 乐器」的命中数，之前记到了「陶瓷 乐器 声学」名下，后者实际只有 17 条。「陶瓷 固有频率」多为压电/超声，和瓷片不沾边，只能当噪声</td></tr>
-        <tr><td>知网 CNKI（第三轮新命中）</td><td>—</td><td class="num">—</td><td><span class="tag g">可用</span>刘辉文,赵雪政,董新忠《瓷乐器声学特性的实验分析与研究》（中国陶瓷 2010）；于芳《新型瓷乐器——"瓷马林巴""瓷拍筒"的设计研究》（中国陶瓷 2015）；张复宇《陶瓷乐器研究》（沈阳理工硕士 2008）；李涛《基于频响分析的陶瓷手机扩音器声学特性研究与设计》（浙江理工硕士 2021）；杨莉娟《听见长沙窑——长沙窑瓷乐器浅析》（景德镇陶瓷 2026-08-28）；罗澄宇,张佳欣《陶瓷乐器发展史及其音乐声学特性探究》（陶瓷科学与艺术 2025(8):42-43）</td></tr>
-        <tr><td>万方</td><td>陶瓷乐器（本轮）</td><td class="num">—</td><td><span class="tag w">受限</span>本轮弹滑块验证，两次接管后仍停在 verify 页，没拿到新数字；前轮记录保留：陶瓷 乐器 声学 21 / 陶瓷乐器 211（含罗澄宇 2025、刘妍玲 2007）</td></tr>
-        <tr><td>维普</td><td>陶瓷乐器（任意字段）</td><td class="num">中文 271 / 全部 1669</td><td><span class="tag g">可用</span>未登录可直接检。旧记录 92 条已过期，按本轮中文 271 更新（期刊 138、学位 28、会议 4、专利 78、标准 23）。新增：王建涛《非遗传承视角下陶瓷乐器音质优化的配方创新路径》（中华手工 2025(16):10–12）；于芳《景德镇陶瓷乐器的发展综述》（中国陶瓷 2021(6):101–106）；刘妍玲,邵奇《我国的陶瓷乐器》（中国陶瓷 2007(12):88–90）</td></tr>
-        <tr><td>PubScholar</td><td>瓷瓯 / 陶瓷打击乐器 / 陶瓷 乐器 声学</td><td class="num">38 / 1 / 103,709</td><td><span class="tag g">可用</span>整词才准：带空格的检索按 OR 拆，数字虚高。新命中：贾鸥,郝容静,王昱瑾,周小儒《古陶瓷打击乐器的历史演进与文化传承研究——从"击缶而歌"到现代设计》（艺术科技 2025(11):4–6）；"瓷瓯"结果里也翻到定窑白瓷"声如磬"的记载</td></tr>
-        <tr><td>OpenSign（清华）</td><td>陶瓷乐器 / 编钟 振动</td><td class="num">28,585 / 78,601</td><td><span class="tag g">可用</span>同样是 OR 分词，只能看头部；命中刘欢欢,刘佑年,叶升平《基于3D设计及FDM快速成型的编钟铸造实践》（铸造设备与工艺 2014）</td></tr>
-        <tr><td>Web of Science</td><td>ceramic bell vibration acoustics / ceramic acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>本轮登录账号 hexi he，页脚明确写 "Web of Science Free View"；Smart Search 两次提交均报 "Invalid query. Please check that the timespan is within the selected database's coverage."，仍取不到记录；SCI 系论文由 Nature、综合检索补齐</td></tr>
-        <tr><td>Nature 官网</td><td>ceramic bell acoustics / chladni plate resonance</td><td class="num">12 / 6</td><td><span class="tag g">可用</span>新增：npj Heritage Science 2026-06-13 "Newly tested bell pitches prove presence of chromatic scale in eleventh-century BCE China"；Nature 1964 "Sonic Investigations on Internal Damping in Solids"；Sci Rep 板振动、Chladni 对称破缺仍可用</td></tr>
-        <tr><td>ScienceDirect（SCI 库）</td><td>ceramic percussion acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>"Are you a robot?" 人机验证，两次接管后换 IP 仍被拦，本轮没有结果</td></tr>
-        <tr><td>浏览器通用检索（Bing）</td><td>醴陵瓷 弹性模量 声学 检测 陶瓷 乐器</td><td class="num">144,000</td><td><span class="tag g">可用</span>前 10 条全是醴陵城市、旅游、百科、政府网，没有一条声学实测——"醴陵瓷缺公开声学数据"这个判断站得住</td></tr>
+        <tr><td>知网 CNKI</td><td>陶瓷 乐器 / 陶瓷 乐器 声学 / 瓷编钟 / 陶瓷 敲击 检测 / 古陶瓷 声学 / 醴陵 陶瓷 乐器</td><td class="num">226 / 17 / 9 / 62 / 3 / 2</td><td><span class="tag g">可用</span>未登录可检。「醴陵 陶瓷 乐器」2 条均为美术教育与设计文化类，与声学无关</td></tr>
+        <tr><td>万方</td><td>陶瓷乐器 / 陶瓷 乐器 声学 / 陶瓷 弹性模量 脉冲激励</td><td class="num">211 / 21 / 34</td><td><span class="tag g">可用</span>期刊、学位、专利均有覆盖</td></tr>
+        <tr><td>维普</td><td>陶瓷乐器（任意字段）</td><td class="num">中文 271 / 全部 1669</td><td><span class="tag g">可用</span>期刊 138、学位 28、会议 4、专利 78、标准 23</td></tr>
+        <tr><td>PubScholar</td><td>瓷瓯 / 陶瓷打击乐器 / 陶瓷 乐器 声学</td><td class="num">38 / 1 / 103,709</td><td><span class="tag g">可用</span>整词检索更准；带空格会按 OR 拆分，数量偏高</td></tr>
+        <tr><td>OpenSign（清华）</td><td>陶瓷乐器 / 编钟 振动</td><td class="num">28,585 / 78,601</td><td><span class="tag g">可用</span>分词较宽，需对头部结果人工筛选</td></tr>
+        <tr><td>Nature 官网</td><td>ceramic bell acoustics / chladni plate resonance</td><td class="num">12 / 6</td><td><span class="tag g">可用</span>含 npj Heritage Science 2026-06-13 测音研究、Nature 1964 内耗研究等</td></tr>
+        <tr><td>Web of Science</td><td>ceramic bell vibration acoustics / ceramic acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>当前账号为 Free View 权限，Smart Search 返回 Invalid query，未取到记录；SCI 论文由 Nature 官网与综合检索补充</td></tr>
+        <tr><td>ScienceDirect（SCI 库）</td><td>ceramic percussion acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>人机验证未通过，未取到结果</td></tr>
+        <tr><td>综合搜索（Bing）</td><td>醴陵瓷 弹性模量 声学 检测 陶瓷 乐器</td><td class="num">144,000</td><td><span class="tag g">可用</span>首页均为醴陵城市、旅游、百科内容，未见醴陵瓷声学实测</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
-  <div class="card" style="margin-top:16px;border-left:3px solid #2a5f8f">
-    <h3>株铃Ⅰ号手册核对（2026-12-23）：补充了什么、哪些不能混</h3>
-    <ol class="tight">
-      <li><b>已录入手册核心数据：</b>双层十音 C5 D5 E5 G5 A5（下）/ C6 D6 E6 G6 A6（上）；第一窑 9 口同形（Ø120×120、直壁 84、外肩 R36、顶 Ø48、中心孔 Ø6）只改壁厚 <b>2.4 / 3.0 / 3.6 mm</b> 各 3 口；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22；FEM 估算 521 / 657 / 794 Hz ≈ C5 / E5 / G5（−2 / −3 / +10 Hz）。手册第 9 页写明：首轮不按音高退样，不能把 0.1 mm 当成固定音高差。</li>
-      <li><b>工作台同步：</b>醴陵瓷参数从旧估 E=70/ν=0.20 改为手册暂用 <b>E=65/ν=0.22</b>（仍标待实测*）；厚度口径表加“株铃Ⅰ号瓷器钟壁 2.4/3.0/3.6 mm”；工作台顶部加《株铃Ⅰ号》卡：十音列、第一窑三档、装架间距算盘、<b>《初鸣》8 小节试听</b>（60 拍/分，用目标十音频率）。</li>
-      <li><b>不能混的地方：</b>该卡试听是醴陵瓷圆片近似音色，<b>不是瓷钟杯壳 FEM</b>；调音台/制样表仍是自由圆片薄板公式，不能拿来算 Ø120 瓷钟的尺寸。2.2 mm 是圆瓷片薄胎量级，2.4–3.6 mm 是株铃瓷钟第一窑试验档，4.5 mm 只是瓷片加厚对照档——三个数各归各的。</li>
-      <li><b>旁证与检索（浏览器 + 八站复核）：</b>知网“瓷编钟” 9 条（期刊 3、学位 4 等；全是文化/音乐/教学类，没有壁厚或声学实测）；赵雪政/刘辉文/董新忠 2010《瓷乐器声学机理的实验设计与研究》提到“瓷编钟”存在，但实验对象是 51 音瓷瓯，正文只写“盘壁厚度相当”，没给毫米数；《声学学报》1987《古钟形状和特性》给同形钟基频 <b>f ∝ T₀/R₀²</b>（壁厚/开口半径平方），与手册“同形只改壁厚、f 近似随 t 线性”的 FEM 趋势一致，但那是青铜钟、不是瓷钟实测。维普“瓷编钟” 2571 条是分词松（噪声大）；万方滑块、WOS Free View、ScienceDirect 人机验证仍受限，本轮未突破。</li>
-      <li><b>手册里值得继续用的：</b>离口沿 10 mm 四点壁厚（0°/90°/180°/270°）取平均/极差；同一口三次敲击取中位数；音分偏差公式 1200·log₂(f测/f标)；±20 音分排练候选、±10 音分合奏（项目讨论值，待指挥确认）；装架中心距 D+2×摆幅+余量、五口占宽 4×中心距+D（已做小算盘）。手册封面是 AI 概念效果图，第一轮用穿绳孔试音，不是实物照片/实测。</li>
-    </ol>
-  </div>
-
-  <div class="card" style="margin-top:16px;border-left:3px solid #8a5a1a">
-    <h3>数据体检（2026-12-23）：除壁厚外，其它数据也按可信度分级</h3>
-    <p class="lead">壁厚那件事把我也吓到了，所以把工作台里所有会“说数”的地方过了一遍。每个参数只允许三种身份：<span class="tag g">A 实测/文献</span> <span class="tag b">B 手册/典型范围</span> <span class="tag w">C 估算*待实测</span>；带 <b>*</b> 的都不能直接当论文/申报数据。</p>
+    <div class="card" style="margin-top:16px;border-left:3px solid #8a5a1a">
+    <h3>数据可信度说明</h3>
+    <p class="lead">工作台里的参数按可信度分三级，每个参数只允许三种身份：<span class="tag g">A 实测/文献</span> <span class="tag b">B 手册/典型范围</span> <span class="tag w">C 估算*待实测</span>；带 <b>*</b> 的都不能直接当论文/申报数据。</p>
     <table>
       <thead><tr><th>数据</th><th>等级</th><th>实际情况 / 怎么来的</th></tr></thead>
       <tbody>
         <tr><td><b>醴陵 / 景德镇 / 龙泉 / 德化 / 汝 / 青白瓷</b> E、ρ、ν</td><td><span class="tag w">C</span></td><td>全是 <b>估算待实测</b>*：只是按原料与烧成温度推的合理量级（醴陵现用 E=65、ρ=2400、ν=0.22，是株铃Ⅰ号手册第 9 页 FEM 暂用值），没有醴陵本料的公开实测。不能把 65 GPa 当“醴陵瓷实测值”写进论文。</td></tr>
-        <tr><td><b>建水紫陶</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>张隆鑫等 2025《陶瓷学报》46(2):403–410：建水红泥 ρ=2550、E=85 GPa、ν=0.184；方板 3.5/5.5 mm 实测 2093–3951 Hz、音长 0.29–0.46 s。<b>已改正：</b>原先工作台把 Bridges 2023 的“B-Mix 白炻器”数值贴成了“建水紫陶”，两者 E 差 4–7 倍，现已拆成两个独立材料，名字写明不是同一种泥。</td></tr>
+        <tr><td><b>建水紫陶</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>张隆鑫等 2025《陶瓷学报》46(2):403–410：建水红泥 ρ=2550、E=85 GPa、ν=0.184；方板 3.5/5.5 mm 实测 2093–3951 Hz、音长 0.29–0.46 s。</td></tr>
         <tr><td><b>B-Mix 白炻器</b>（素烧 / cone-6）E、ρ</td><td><span class="tag g">A</span></td><td>Bridges 2023《Ceramic Bells》实测：素烧 E=11.3 GPa、ρ=2005；cone-6 E=22.2、ρ=2180；ν 是估计*。原文明确是白色炻器 B-Mix，不是建水紫陶。</td></tr>
         <tr><td><b>高铝瓷</b></td><td><span class="tag g">A</span><span class="tag w">C</span></td><td>E=115 GPa、ν=0.20 来自 AIP Conf. Proc. 2429, 020039；ρ=2600 是估计*。</td></tr>
         <tr><td><b>玻璃</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>屏东科大 Harmonic Glass Plate 实测：E=67 GPa、ρ=2420.9、ν=0.23。</td></tr>
         <tr><td><b>黄铜 / 紫铜 / 青铜 / 铝合金 / 钢</b> 等</td><td><span class="tag b">B</span></td><td>东南大学《常用材料性质参数》等手册范围取中值（例：黄铜 E 96–110、ρ 8400–8600、ν 0.34）；是手册典型值，不是本批管材实测，实际牌号/退火状态会有偏差。</td></tr>
         <tr><td><b>木 / 竹 / 石 / 其它</b></td><td><span class="tag b">B</span><span class="tag w">C</span></td><td>多为文献范围或常用值，带 * 的是估计；使用前按同批料实测替换。</td></tr>
-        <tr><td><b>t60 / decay、amps、timbre（听感）</b></td><td><span class="tag w">C</span></td><td>全是从文献损耗因子换算的<b>听感估计</b>*，不是本批实测。紫陶论文实测音长只有 0.29–0.46 s（2093–3951 Hz），已把“偏乐观”写在备注里；金属 8–12 s、瓷/玻璃 4–5 s 同样别当实测。</td></tr>
+        <tr><td><b>t60 / decay、amps、timbre（听感）</b></td><td><span class="tag w">C</span></td><td>全是从文献损耗因子换算的<b>听感估计</b>*，不是本批实测。紫陶论文实测音长只有 0.29–0.46 s（2093–3951 Hz），备注中注明“偏乐观”；金属 8–12 s、瓷/玻璃 4–5 s 同样为估计值，非实测。</td></tr>
         <tr><td><b>各材质默认厚度</b></td><td><span class="tag w">C</span></td><td>除醴陵 2.2 mm（薄胎量级）、建水紫陶 5.5 mm（论文试样档）外，其余默认厚度都是<b>演示初值</b>，未逐项考据；换材质会重置成该材质默认，别把它当定值。</td></tr>
         <tr><td><b>尺寸、频率、侧鼓音 ε</b></td><td><span class="tag w">C</span></td><td>薄板 Kirchhoff 理论估算，未计烧成收缩、开孔、挂绳节点、釉层、厚壁效应；建水紫陶论文验证的线性段只到 <b>h/l ≤ 10%</b>。所有尺寸下料前必须打样敲击、用反推器算 E 再重算。</td></tr>
         <tr><td><b>编磬 / 瓷管</b></td><td><span class="tag g">A</span></td><td>编磬厚度 16–55 mm 是考古实测（石质，厘米级）；瓷管壁厚 4–6 mm 是于芳 2015 原文；都不能套进圆瓷片的 2.2 mm 公式。</td></tr>
       </tbody>
     </table>
-    <p class="lead-sm" style="margin:8px 0 0"><b>界面防呆：</b>顶部常驻黄色“数据口径”条；材料库每行加「含估计* / 文献手册」标签、点开备注写明估计项与“默认厚度只是初值”；生成器 h ≥ 4.0 亮橙警示；单件编辑器写当前材质厚度依据；旧版 v2 存档打开时自动从 4.5 体系迁移到 2.2。<b>还没做的事：</b>醴陵本料 E/ρ/ν、各材质默认厚度、t60 这些只能靠你/工坊实测补——工作台不编数，也不许它再装成实测。</p>
+    <p class="lead-sm" style="margin:8px 0 0"><b>界面提示：</b>顶部常驻黄色“数据口径”条；材料库每行标注「含估计* / 文献手册」、点开备注写明估计项与“默认厚度只是初值”；生成器 h ≥ 4.0 亮橙警示；单件编辑器写明当前材质厚度依据；本地存档自动按当前厚度口径读取。<b>待实测项：</b>醴陵本料 E/ρ/ν、各材质默认厚度、t60 需由实测补全；在此之前均按估算或文献典型值使用，不作为实测数据引用。</p>
   </div>
 
   <div class="card" style="margin-top:16px;border-left:3px solid #b8860b">
-    <h3>壁厚复查（2026-12-23）：4.5 mm 的依据 & 为什么改成 2.2 mm</h3>
-    <p class="lead">原先醴陵瓷片默认 <b>h 4.5 mm</b> 没在页面上写出处——它是按于芳 2015 里“瓷拍筒”瓷管壁厚 4–6 mm 的中值拍的，但那是<b>圆管</b>不是圆瓷片。本轮在云电脑浏览器里把八个站又过了一遍，把出处摊开，并把圆瓷片默认改成 <b>2.2 mm</b>。</p>
+    <h3>厚度口径与依据</h3>
+    <p class="lead">圆瓷片默认取 <b>2.2 mm</b>（薄胎瓷量级）；瓷管壁厚 4–6 mm 另有出处，二者不可混用。主要依据：</p>
     <ol class="tight">
-      <li><b>于芳. 新型瓷乐器——“瓷马林巴”“瓷拍筒”的设计研究[J]. 中国陶瓷, 2015, 51(9): 49–52.</b>（万方全文）：瓷拍筒 25 根瓷管柱，长 37–86.5 cm、直径 5.8–9.2 cm、<b>壁厚 4–6 mm</b>；瓷马林巴 54 根瓷音条，长 12–45 cm、宽 3.8–5 cm、<b>厚 20 mm</b>；烧成 1200–1350 ℃。→ 4.5 mm 落在瓷管 4–6 mm 区间中点，只能算“瓷管”依据。</li>
+      <li><b>于芳. 新型瓷乐器——“瓷马林巴”“瓷拍筒”的设计研究[J]. 中国陶瓷, 2015, 51(9): 49–52.</b>（万方全文）：瓷拍筒 25 根瓷管柱，长 37–86.5 cm、直径 5.8–9.2 cm、<b>壁厚 4–6 mm</b>；瓷马林巴 54 根瓷音条，长 12–45 cm、宽 3.8–5 cm、<b>厚 20 mm</b>；烧成 1200–1350 ℃。4–6 mm 为瓷管壁厚区间，4.5 mm 即该区间中值。</li>
       <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025(2).</b>（SciOpen 全文）：方板试件与仿真用 <b>3.5 mm / 5.5 mm</b> 两档，边长 100–200 mm；E=85 GPa、ρ=2550 kg/m³、ν=0.184；12 片带调音孔乐板实测 2093–3951 Hz、f∝h（线性）、f∝1/l²；论文的线性公式适用边界是 <b>h/l ≤ 10%</b>，超出只能外推。</li>
       <li><b>刘辉文, 赵雪政, 董新忠. 瓷乐器声学特性的实验分析与研究[J]. 中国陶瓷, 2010, 46(8): 54–56, 73.</b>（知网/维普）：51 音瓷瓯，正文只写“各瓷盘底盘及壁的厚度相当、底盘比壁厚一些”，<b>公开文本没有给毫米数</b>。</li>
       <li><b>Jingdezhen bowl 声学实测</b>（ISJOS v14 p5）：景德镇瓷碗中段壁厚 <b>2.00±0.05 mm</b>——日用薄胎瓷的壁厚量级就在 2 mm 左右，与 2.2 mm 同档。</li>
       <li><b>古陶瓷残片实测厚度</b>（<a href="https://www.shturl.cc/cfdf6448b78ffb74ecbb39d9804d17ff" target="_blank">Accurate acoustic classification of visually similar monochrome porcelain fragments</a> 表 1）：越窑 4.11–10.01 mm、耀州窑 3.14–6.01 mm、湖田窑 2.14–3.31 mm、建窑 4.01–6.01 mm——日用瓷片整体 2–10 mm、薄胎/湖田段 2–3 mm，醴陵薄胎片 2.2 mm 落在这个薄段；同文 RF 也说明厚度/吸水率/窑口不同频响就不同，一个数套不了所有窑。</li>
-      <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。⚠ Bridges 用的是 <b>B-Mix 白炻器</b>，不是建水紫陶，已在材料库里拆开改名。</li>
+      <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。（Bridges 2023 用的是 <b>B-Mix 白炻器</b>，不是建水紫陶。）</li>
     </ol>
     <p class="lead-sm" style="margin:8px 0 6px"><b>顺带对比编磬（石磬，不是瓷）：</b>考古实测厚度普遍在 <b>1.6–3.9 cm</b>（双墩编磬 12 件 2.2–3.0 cm；平顶山战国石编磬 13 件 1.6–3.5 cm；三星堆 K8 石磬 3.3–3.6 cm；江陵彩绘石编磬 4.6–5.5 cm）。石磬是 <b>厘米级</b>，比瓷片厚一个数量级，<b>4.5 mm 对编磬来说太薄</b>，不能把两者套在一起。</p>
-    <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm，厚的更沉、同音更小）；做<b>瓷管</b>时壁厚才按 4–6 mm；黄铜管 2 mm 是金属管，别混。八站里没有“醴陵瓷片 2.2 mm”或“4.5 mm”的论文原文，<b>4.5 从来不是文献数</b>。受限：万方今天一直弹滑块没进去（靠快照取到于芳全文）、WOS 登录掉了（Free View）、ScienceDirect 仍被人机验证挡。</p>
-    <h4 style="margin-top:12px">厚度口径一览（工作台里所有默认值都按这张表来）</h4>
+    <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm）；<b>瓷管</b>壁厚 4–6 mm；黄铜管 2 mm 为金属管默认。4.5 mm 仅作加厚对照档，不是文献值。公开文献中暂无醴陵瓷片 2.2 mm 或 4.5 mm 的实测数据。</p>
+    <h4 style="margin-top:12px">厚度口径一览（工作台所有默认厚度都按此表）</h4>
     <table>
       <thead><tr><th>对象</th><th class="num">厚度</th><th>性质</th><th>依据</th></tr></thead>
       <tbody>
         <tr><td><b>醴陵薄胎瓷片（默认）</b></td><td class="num"><b>2.2 mm</b></td><td>薄胎瓷量级</td><td>景德镇瓷碗壁实测 2.00±0.05 mm（ISJOS v14）；醴陵本料待自测*</td></tr>
-        <tr><td>醴陵瓷片 · 加厚对照档</td><td class="num">4.5 mm</td><td>工作台对照档，非文献值</td><td>原为瓷管 4–6 mm 中值误套圆片；现只作一键对照，界面会弹警示</td></tr>
+        <tr><td>醴陵瓷片 · 加厚对照档</td><td class="num">4.5 mm</td><td>工作台对照档，非文献值</td><td>瓷管 4–6 mm 中值，仅作加厚对照档；界面会弹警示</td></tr>
         <tr><td>古瓷片（越/耀/湖田/建窑）</td><td class="num">2.1–10.0 mm</td><td>出土瓷片实测</td><td>越窑 4.1–10.0；耀州 3.1–6.0；湖田 2.1–3.3；建窑 4.0–6.0 mm</td></tr>
         <tr><td>建水紫陶板（论文试样）</td><td class="num">3.5 / 5.5 mm</td><td>论文实测档</td><td>陶瓷学报 2025，方板 100–200 mm，12 片实测；材料 E=85/ρ=2550/ν=0.184</td></tr>
         <tr><td><b>株铃Ⅰ号 · 瓷器钟壁（试验档）</b></td><td class="num"><b>2.4 / 3.0 / 3.6 mm</b></td><td>手册第一窑三档（模型暂用）</td><td>手册第 9–10 页：同形 Ø120×120，只改壁厚；FEM 521/657/794 Hz≈C5/E5/G5；E=65/ρ2400/ν=0.22 暂用，首轮不按音高退样</td></tr>
@@ -1151,19 +1115,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <tr><td><b>编磬（石磬实物）</b></td><td class="num"><b>16–39 mm</b><br>（大件到 55 mm）</td><td>考古实测，厘米级</td><td>双墩 22–30 mm；平顶山 16–35 mm；三星堆 33–36 mm；江陵大磬 46/55 mm；不适用 2.2 / 4.5 mm</td></tr>
       </tbody>
     </table>
-    <p class="lead-sm" style="margin:8px 0 0"><b>防呆：</b>① 旧版存档（v2，含 4.5 默认）打开时自动迁移到 2.2 体系，不再把 4.5 带回来；② 生成器把 h 拖到 ≥4.0 会亮橙色警示；③ 单件编辑器写清当前材质厚度依据；④ 换材质改回新材质默认厚度（不再把景瓷 5 / 玻璃 4 带进醴陵瓷）；⑤ 调音台与反推器默认 h 同步改 2.2。</p>
   </div>
 
   <div class="card" style="margin-top:16px;border-left:3px solid #a2552f">
-    <h3>第三轮（2026-12-22 晚）浏览器实检：查出的问题和改法</h3>
-    <ol class="tight">
-      <li><b>管钟公式的 D 定义写错了。</b>原句"D=外径+内径（平均直径）"自相矛盾：平均直径是 (外径+内径)/2，也就是 外径−壁厚。照"外径+内径"直接代进去，√(D²+W²) 会大一倍，频率直接高八度。公式本身没错，错的是定义；已把界面上的"管径 Ø"改成"平均管径 Ø（=外径−壁厚）"，本页公式与 AI 提示词也一并改了。</li>
-      <li><b>知网 226 不是"陶瓷 乐器 声学"。</b>226 是"陶瓷 乐器"的命中数；"陶瓷 乐器 声学"只有 17 条。旧表把两行对错了位，已拆开写。</li>
-      <li><b>维普 92 条过期了。</b>本轮"陶瓷乐器"中文 271 条（全部 1669），顺手挖到一篇讲配方的：王建涛《非遗传承视角下陶瓷乐器音质优化的配方创新路径》（中华手工 2025(16)），和醴陵泥料配方这条线对得上。</li>
-      <li><b>紫陶余音的数别信太满。</b>《陶瓷学报》2025 那篇建水紫陶论文里：12 片板 2093–3951 Hz、音准绝对误差 &lt;3 Hz、音量 50–75 dB、<b>音长只有 0.29–0.46 s</b>、阻尼比约 0.0006。工作台给"紫陶釉烧"的 t60@440 = 1.6 s 明显偏乐观，只能当未标定的估值；做样前拿自家泥实测一次再回填。</li>
-      <li><b>核对过、没问题的：</b>Applied Acoustics 的 Guide for Authors 现行原文写 Highlights "maximum 100 characters including spaces per bullet point"（通用 Elsevier 网页写 85，期刊自己的口径优先，页面写 100 是对的）；《声学技术》"综述/研究论文≥8000 字、简报≥3000 字、摘要 300 字左右、GB/T 7714—2015、单位保密证明"也对得上。</li>
-    </ol>
-    <h4>第三轮新捡到的文献（能直接进的参考文献）</h4>
+    <h3>其他参考文献（瓷乐器 · 工艺 · 新近研究）</h3>
+    <h4>文献列表</h4>
     <ol class="refs" style="padding-left:20px;margin-top:6px">
       <li>贾鸥, 郝容静, 王昱瑾, 周小儒. 古陶瓷打击乐器的历史演进与文化传承研究——从"击缶而歌"到现代设计[J]. 艺术科技, 2025(11): 4–6.（PubScholar 整词"陶瓷打击乐器"唯一命中）</li>
       <li>刘辉文, 赵雪政, 董新忠. 瓷乐器声学特性的实验分析与研究[J]. 中国陶瓷, 2010.（知网；目前最贴"瓷乐器声学实验"的中文期刊文献）</li>
@@ -1176,7 +1132,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </div>
 
   <div class="card" style="margin-top:16px">
-    <h3>本轮新增的关键文献（材质 · 音色）</h3>
+    <h3>参考文献 · 材质与音色</h3>
     <ol class="refs" style="padding-left:20px;margin-top:6px">
       <li><b>管钟公式与泛音</b>：<a href="https://en.wikipedia.org/wiki/Wind_chime" target="_blank">Wind chime（Wikipedia）</a> · <a href="https://www.leehite.org/Chimes.htm" target="_blank">Lee Hite · Chime Design and Build</a>（泛音 2.76/5.40/8.93/13.34，吊点 22.4%）· <a href="https://www.hibberts.co.uk/tubular-bells/" target="_blank">Hibberts · Tubular bells</a>（61 根管 769 个分音拟合 <span class="mono">fn=K·√(a²+b²)/L²·(2n+c)^1.651</span>）</li>
       <li><b>铜管钟实验</b>：<a href="https://www.acoustics.asn.au/conference_proceedings/ICA2010/cdrom-ICA2010/papers/p1020.pdf" target="_blank">ICA 2010 · tubular tower bells</a>（厚壁黄铜管基频可用 Flügge 薄壳公式预测；管钟音高常比第 4 分音低八度）</li>
@@ -1191,7 +1147,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </div>
 
   <div class="card" style="margin-top:16px">
-    <h3>第一轮核心文献（陶瓷板 / 双音编钟，仍有效）</h3>
+    <h3>参考文献 · 陶瓷板与双音编钟</h3>
     <ol class="refs" style="padding-left:20px;margin-top:6px">
       <li><a href="https://www.sciopen.com/local/article_pdf/10.13957/j.cnki.tcxb.2025.02.019.pdf" target="_blank">《陶瓷学报》2025 · 基于有限元的建水紫陶振动特性应用研究</a>（最贴题：ANSYS 自由模态 + 12 片调音孔瓷板）</li>
       <li><a href="https://www.mathartfun.com/fractaldiversions/BridgesFathauer2023.pdf" target="_blank">Bridges 2023 · Ceramic Bells</a>（素烧 E=11.3/ρ=2005；cone-6 E=22.2/ρ=2180；瓷条 f≈1.028(a/L²)√(E/ρ)）</li>
@@ -1220,7 +1176,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <p class="hint" style="margin-top:8px">结论不变：<b>没有现成的"多材质风铃/陶瓷风铃调音"开源项目</b>。可组合的路线：薄板/梁解析式（本页）→ ANSYS 或 CalculiX 做真实弧面与混合结构模态 → ModalDish 出声 → 实测标定。</p>
   </div>
     <div class="card" style="margin-top:16px">
-      <h3>第三轮：余音为什么短、各材质应该多长（损耗因子 η 与 T60）</h3>
+      <h3>余音为什么短、各材质应该多长（损耗因子 η 与 T60）</h3>
       <p class="hint" style="margin:0 0 6px">余音长度不是拍脑袋定的：自由衰减时振幅按 e<sup>−π f η t</sup> 掉，衰减 60 dB 的时间 T60 = 2.2 / (f · η)。η 是材料损耗因子（内耗 tanδ = 1/Q）。所以 η 越小余音越长；同一件东西，音越低余音越长、高次泛音一闪即没。</p>
       <table>
         <thead><tr><th>材料 / 对象</th><th>损耗因子 η 或实测衰减</th><th>换算 T60</th><th>来源</th></tr></thead>
@@ -1270,7 +1226,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </div>
     <div class="card">
       <h3>四周实验清单（第一版样品用）</h3>
-      <p class="hint" style="margin:0 0 8px">对应 PPT 第一轮"只要材料样品和草图"、第二轮"同等条件录两次给乐团试听"。</p>
       <div class="checkline"><i></i><span><b>第 1 周 · 泥料与烧成标定</b>：醴陵、景德镇同规格泥各 6 条 20×2.5×0.6 cm 瓷条（素烧/釉烧），敲击录谱 + 称重，反推 E、ρ、T60，填进工作台"材料库"。</span></div>
       <div class="checkline"><i></i><span><b>第 2 周 · 圆片尺寸扫描</b>：固定 h=2.2 mm（另做一组 3.0 mm 做厚度对照），做 a=50/60/70/80 mm 四片（正圆）；再各加一组弧高 5/10 mm 的弧片，测 k<sub>弧</sub>。</span></div>
       <div class="checkline"><i></i><span><b>第 3 周 · 双音与混合试样</b>：做 ε=0.1/0.2/0.3/0.4 的椭圆片各 2 片，测正鼓/侧鼓两个峰标定 κ；另做黄铜管 D=22/W=2（D 是平均管径，即外径 24）与竹筒 D=28/W=5 各 2 根，量 L 验证管公式。</span></div>
@@ -1306,7 +1261,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </div>
   </div>
     <div class="card" style="margin-top:16px">
-      <h3>投稿格式核对（本轮 2026-12-22 对官网/投稿须知复核）</h3>
+      <h3>投稿格式核对</h3>
       <ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">
         <li><b>《声学技术》</b>（中文核心，官网投稿指南）：综述/研究论文不少于 8000 字，研究简报不少于 3000 字；结构 = 中英文题名、中英文摘要（300 字左右，目的/方法/结果/结论）、中英文关键词 3–8 个、中图分类号、正文、参考文献；首页脚注写基金项目（批准号）与第一作者简介；图题表题中英文对照，三线表，坐标标“物理量/单位”（如 f/Hz）；量和单位按 GB 3100–3102，数字按 GB/T 15835；参考文献按 GB/T 7714—2015 顺序编码制、正文右上角 [1] 标注，中文文献附英文对照；投稿需单位保密证明（盖章）。</li>
         <li><b>Applied Acoustics（Elsevier，SCI）</b>：需有实验或实验验证（纯理论/纯数值不收）；摘要 ≤250 词，关键词 1–7 个；Highlights 必交：3–5 条、每条 ≤100 字符（含空格），单独文件；另交 Statement of Novelty and Significance ≤100 词（新颖性/意义/方法创新/主要结果）；参考文献顺序编码制；提供 LaTeX 模板。</li>
