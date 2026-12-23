@@ -430,6 +430,50 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </details>
   </div>
 
+  <div class="card" id="zhulingCard" style="border-left:3px solid #2a5f8f">
+    <h3>株铃Ⅰ号 · 双层十音瓷编钟（老师手册版，2026-12-23 录入）</h3>
+    <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；上下两层各五口，下层 C5–A5、上层 C6–A6（竖向同名音差一八度）。第一窑先做 <b>9 口同形试样</b>：只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口，先听清壁厚带来的差别。</p>
+    <div class="two-col" style="gap:14px">
+      <div>
+        <h4 style="margin-top:4px">十音列（A4=440 Hz；乐团若用 442 整体 ×442/440）</h4>
+        <table>
+          <thead><tr><th>音位</th><th>下1</th><th>下2</th><th>下3</th><th>下4</th><th>下5</th></tr></thead>
+          <tbody>
+            <tr><td>实音 / Hz</td><td>C5<br>523.25</td><td>D5<br>587.33</td><td>E5<br>659.26</td><td>G5<br>783.99</td><td>A5<br>880.00</td></tr>
+            <tr><td>上1–上5</td><td>C6<br>1046.50</td><td>D6<br>1174.66</td><td>E6<br>1318.51</td><td>G6<br>1567.98</td><td>A6<br>1760.00</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:4px">十音缺 F、B 与半音；C5–A6 不到两个完整八度。</p>
+      </div>
+      <div>
+        <h4 style="margin-top:4px">第一窑 9 口：同形，只改壁厚</h4>
+        <table>
+          <thead><tr><th>组</th><th>目标壁厚</th><th>模型频率</th><th>附近参照音</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td>A1–A3</td><td>2.4 mm</td><td>521 Hz</td><td>C5 523.25（−2 Hz）</td><td>3</td></tr>
+            <tr><td>B1–B3</td><td>3.0 mm</td><td>657 Hz</td><td>E5 659.26（−3 Hz）</td><td>3</td></tr>
+            <tr><td>C1–C3</td><td>3.6 mm</td><td>794 Hz</td><td>G5 783.99（+10 Hz）</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:4px">几何（烧后）：钟口外径 Ø120、总高 120、直壁 84、外肩 R36、平顶 Ø48、中心孔 Ø6；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22（未计釉层/吊绳/空气/残余应力）。<b>首轮不按音高退样，只做工艺比较。</b></p>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding:8px 12px;background:#f4f8fb;border-radius:8px">
+      <b>装架横向间距小算盘（手册第 21 页算例）</b>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px">
+        <div class="field" style="margin:0"><label>钟口外径 D（mm）</label><input type="number" id="zlD" value="120" step="1" style="width:92px"></div>
+        <div class="field" style="margin:0"><label>单侧向内摆幅（mm）</label><input type="number" id="zlS" value="15" step="1" style="width:92px"></div>
+        <div class="field" style="margin:0"><label>防碰余量（mm）</label><input type="number" id="zlG" value="20" step="1" style="width:92px"></div>
+        <div class="hint" style="margin:0" id="zlSpan"></div>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:10px;justify-content:flex-start;flex-wrap:wrap">
+      <button type="button" class="btn sm" id="zlTrial">▶ 试听《初鸣》8 小节（60 拍/分）</button>
+      <span class="hint" style="margin:0">谱：| C5 D5 E5 G5 | A5 G5 E5 – | D5 E5 G5 A5 | G5 E5 D5 C5 | C5 C6 D5 D6 | E5 E6 G5 G6 | A5 A6 G6 E6 | D6 C6 – 0 |（只用目标十音；近似醴陵瓷音色）</span>
+    </div>
+    <p class="hint" style="margin:6px 0 0"><b>别混：</b>这页调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；株铃Ⅰ号的尺寸、壁厚、音高以手册第 9–10 页和打样实测为准。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
+  </div>
+
   <div class="card mixcard2" id="mixCard">
     <div class="mixhead"><b>材质混编方向</b><span class="hint" id="mixNow">—</span></div>
     <div class="pillrow tight" id="mixDirs" style="margin:7px 0 3px"></div>
@@ -852,13 +896,24 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </table>
   </div>
 
+  <div class="card" style="margin-top:16px;border-left:3px solid #2a5f8f">
+    <h3>株铃Ⅰ号手册核对（2026-12-23）：补充了什么、哪些不能混</h3>
+    <ol class="tight">
+      <li><b>已录入手册核心数据：</b>双层十音 C5 D5 E5 G5 A5（下）/ C6 D6 E6 G6 A6（上）；第一窑 9 口同形（Ø120×120、直壁 84、外肩 R36、顶 Ø48、中心孔 Ø6）只改壁厚 <b>2.4 / 3.0 / 3.6 mm</b> 各 3 口；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22；FEM 估算 521 / 657 / 794 Hz ≈ C5 / E5 / G5（−2 / −3 / +10 Hz）。手册第 9 页写明：首轮不按音高退样，不能把 0.1 mm 当成固定音高差。</li>
+      <li><b>工作台同步：</b>醴陵瓷参数从旧估 E=70/ν=0.20 改为手册暂用 <b>E=65/ν=0.22</b>（仍标待实测*）；厚度口径表加“株铃Ⅰ号瓷器钟壁 2.4/3.0/3.6 mm”；工作台顶部加《株铃Ⅰ号》卡：十音列、第一窑三档、装架间距算盘、<b>《初鸣》8 小节试听</b>（60 拍/分，用目标十音频率）。</li>
+      <li><b>不能混的地方：</b>该卡试听是醴陵瓷圆片近似音色，<b>不是瓷钟杯壳 FEM</b>；调音台/制样表仍是自由圆片薄板公式，不能拿来算 Ø120 瓷钟的尺寸。2.2 mm 是圆瓷片薄胎量级，2.4–3.6 mm 是株铃瓷钟第一窑试验档，4.5 mm 只是瓷片加厚对照档——三个数各归各的。</li>
+      <li><b>旁证与检索（浏览器 + 八站复核）：</b>知网“瓷编钟” 9 条（期刊 3、学位 4 等；全是文化/音乐/教学类，没有壁厚或声学实测）；赵雪政/刘辉文/董新忠 2010《瓷乐器声学机理的实验设计与研究》提到“瓷编钟”存在，但实验对象是 51 音瓷瓯，正文只写“盘壁厚度相当”，没给毫米数；《声学学报》1987《古钟形状和特性》给同形钟基频 <b>f ∝ T₀/R₀²</b>（壁厚/开口半径平方），与手册“同形只改壁厚、f 近似随 t 线性”的 FEM 趋势一致，但那是青铜钟、不是瓷钟实测。维普“瓷编钟” 2571 条是分词松（噪声大）；万方滑块、WOS Free View、ScienceDirect 人机验证仍受限，本轮未突破。</li>
+      <li><b>手册里值得继续用的：</b>离口沿 10 mm 四点壁厚（0°/90°/180°/270°）取平均/极差；同一口三次敲击取中位数；音分偏差公式 1200·log₂(f测/f标)；±20 音分排练候选、±10 音分合奏（项目讨论值，待指挥确认）；装架中心距 D+2×摆幅+余量、五口占宽 4×中心距+D（已做小算盘）。手册封面是 AI 概念效果图，第一轮用穿绳孔试音，不是实物照片/实测。</li>
+    </ol>
+  </div>
+
   <div class="card" style="margin-top:16px;border-left:3px solid #8a5a1a">
     <h3>数据体检（2026-12-23）：除壁厚外，其它数据也按可信度分级</h3>
     <p class="lead">壁厚那件事把我也吓到了，所以把工作台里所有会“说数”的地方过了一遍。每个参数只允许三种身份：<span class="tag g">A 实测/文献</span> <span class="tag b">B 手册/典型范围</span> <span class="tag w">C 估算*待实测</span>；带 <b>*</b> 的都不能直接当论文/申报数据。</p>
     <table>
       <thead><tr><th>数据</th><th>等级</th><th>实际情况 / 怎么来的</th></tr></thead>
       <tbody>
-        <tr><td><b>醴陵 / 景德镇 / 龙泉 / 德化 / 汝 / 青白瓷</b> E、ρ、ν</td><td><span class="tag w">C</span></td><td>全是 <b>估算待实测</b>*：只是按原料与烧成温度推的合理量级（如醴陵 E=70、ρ=2400、ν=0.20），没有醴陵本料的公开实测。不能把 70 GPa 当“醴陵瓷实测值”写进论文。</td></tr>
+        <tr><td><b>醴陵 / 景德镇 / 龙泉 / 德化 / 汝 / 青白瓷</b> E、ρ、ν</td><td><span class="tag w">C</span></td><td>全是 <b>估算待实测</b>*：只是按原料与烧成温度推的合理量级（醴陵现用 E=65、ρ=2400、ν=0.22，是株铃Ⅰ号手册第 9 页 FEM 暂用值），没有醴陵本料的公开实测。不能把 65 GPa 当“醴陵瓷实测值”写进论文。</td></tr>
         <tr><td><b>建水紫陶</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>张隆鑫等 2025《陶瓷学报》46(2):403–410：建水红泥 ρ=2550、E=85 GPa、ν=0.184；方板 3.5/5.5 mm 实测 2093–3951 Hz、音长 0.29–0.46 s。<b>已改正：</b>原先工作台把 Bridges 2023 的“B-Mix 白炻器”数值贴成了“建水紫陶”，两者 E 差 4–7 倍，现已拆成两个独立材料，名字写明不是同一种泥。</td></tr>
         <tr><td><b>B-Mix 白炻器</b>（素烧 / cone-6）E、ρ</td><td><span class="tag g">A</span></td><td>Bridges 2023《Ceramic Bells》实测：素烧 E=11.3 GPa、ρ=2005；cone-6 E=22.2、ρ=2180；ν 是估计*。原文明确是白色炻器 B-Mix，不是建水紫陶。</td></tr>
         <tr><td><b>高铝瓷</b></td><td><span class="tag g">A</span><span class="tag w">C</span></td><td>E=115 GPa、ν=0.20 来自 AIP Conf. Proc. 2429, 020039；ρ=2600 是估计*。</td></tr>
@@ -895,6 +950,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <tr><td>醴陵瓷片 · 加厚对照档</td><td class="num">4.5 mm</td><td>工作台对照档，非文献值</td><td>原为瓷管 4–6 mm 中值误套圆片；现只作一键对照，界面会弹警示</td></tr>
         <tr><td>古瓷片（越/耀/湖田/建窑）</td><td class="num">2.1–10.0 mm</td><td>出土瓷片实测</td><td>越窑 4.1–10.0；耀州 3.1–6.0；湖田 2.1–3.3；建窑 4.0–6.0 mm</td></tr>
         <tr><td>建水紫陶板（论文试样）</td><td class="num">3.5 / 5.5 mm</td><td>论文实测档</td><td>陶瓷学报 2025，方板 100–200 mm，12 片实测；材料 E=85/ρ=2550/ν=0.184</td></tr>
+        <tr><td><b>株铃Ⅰ号 · 瓷器钟壁（试验档）</b></td><td class="num"><b>2.4 / 3.0 / 3.6 mm</b></td><td>手册第一窑三档（模型暂用）</td><td>手册第 9–10 页：同形 Ø120×120，只改壁厚；FEM 521/657/794 Hz≈C5/E5/G5；E=65/ρ2400/ν=0.22 暂用，首轮不按音高退样</td></tr>
         <tr><td>瓷拍筒 · 瓷管壁</td><td class="num">4–6 mm</td><td>论文原文（管，不是片）</td><td>于芳 2015，中国陶瓷 51(9):49–52</td></tr>
         <tr><td>瓷马林巴音条</td><td class="num">20 mm</td><td>论文原文（条，不是片）</td><td>于芳 2015</td></tr>
         <tr><td>黄铜管 / 金属管（工作台）</td><td class="num">2 mm</td><td>工作台默认（金属管）</td><td>金属风铃管常用 1–2 mm；与瓷管不是一回事</td></tr>
@@ -1007,7 +1063,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 反推：E = 12ρ(1−ν²)·(2π f a²/(λ² h))²（圆板）
 
 【材料默认（GPa，kg/m³）】
-醴陵瓷 E≈70 ρ2400 ν0.20*；景德镇瓷 E≈68 ρ2380 ν0.21*；建水紫陶 85/2550/0.184（论文值）；白炻器 B-Mix 素烧 11.3/2005、cone-6 22.2/2180（Bridges，不是紫陶）；高铝瓷 115/2600；玻璃 67/2420/0.23；黄铜 100/8500/0.34；紫铜 110/8900/0.34；青铜 110/8800；铝 70/2700；玫瑰木 16/1050；桐木 8/300；毛竹 15/780。（带*为估计）
+醴陵瓷 E=65 ρ2400 ν0.22*（株铃Ⅰ号手册暂用）；景德镇瓷 E≈68 ρ2380 ν0.21*；建水紫陶 85/2550/0.184（论文值）；白炻器 B-Mix 素烧 11.3/2005、cone-6 22.2/2180（Bridges，不是紫陶）；高铝瓷 115/2600；玻璃 67/2420/0.23；黄铜 100/8500/0.34；紫铜 110/8900/0.34；青铜 110/8800；铝 70/2700；玫瑰木 16/1050；桐木 8/300；毛竹 15/780。（带*为估计）
 
 【回答要求】
 1) 给音高或尺寸 → 算出基频、音名、音分误差；给材质改换时，同步重算尺寸（保音高）或频率（保尺寸）。
@@ -1104,10 +1160,10 @@ var MODES = [
 var PARTIALS = {plate:[1,1.551,2.304,4.023,6.15], tube:[1,2.756,5.404,8.933,13.34], bar:[1,2.756,5.404,8.933]};
 var KIND_CN = {plate:'片', tube:'管', bar:'条'};
 var MATS = [
-  {id:'liling', cat:'陶瓷', name:'醴陵釉下五彩瓷（薄胎硬质瓷）', short:'醴陵瓷', E:70, rho:2400, nu:0.20,
+  {id:'liling', cat:'陶瓷', name:'醴陵釉下五彩瓷（薄胎硬质瓷）', short:'醴陵瓷', E:65, rho:2400, nu:0.22,
    amps:[1,0.30,0.12,0.05], decay:4.8, def:{plateH:2.2}, tim:{b:.85,s:.80,w:.30,m:.60}, col:['#f2f7fb','#cfe0ee','#3f74a3'],
    desc:'亮、脆、余音长，带一点金属感——"声如磬"的主力。',
-   src:'醴陵瓷器地标：SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原；E/ρ/ν 为待实测估计*；板厚默认 2.2 mm（薄胎瓷壁厚量级：景德镇碗壁实测 2.00±0.05 mm、建水紫陶板 3.5/5.5 mm；醴陵瓷片 2.2 mm 待自测*）'},
+   src:'醴陵瓷器地标：SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原；E=65 GPa、ρ=2400 kg/m³、ν=0.22 暂用株铃Ⅰ号手册第 9 页 FEM 参数（待实测）*；圆瓷片默认 2.2 mm 仅薄胎量级（景德镇碗壁实测 2.00±0.05 mm；待自测*）；株铃瓷钟壁厚按手册 2.4/3.0/3.6 mm'},
   {id:'jdz', cat:'陶瓷', name:'景德镇绢云母质瓷', short:'景瓷', E:68, rho:2380, nu:0.21,
    amps:[1,0.26,0.09,0.035], decay:4.2, def:{plateH:5}, tim:{b:.72,s:.68,w:.45,m:.50}, col:['#f7f4ef','#e3e0d8','#8a9bb0'],
    desc:'清雅温润，比醴陵略柔、余音略短。',
@@ -3081,6 +3137,27 @@ function bindEvents(){
   });
   document.getElementById('gGo').addEventListener('click', function(){ runGenerator(false); });
   document.getElementById('gApply').addEventListener('click', function(){ applyToCurrent(); });
+  // 株铃Ⅰ号：《初鸣》试听 + 装架间距
+  (function(){
+    var tb=document.getElementById('zlTrial');
+    if(tb) tb.addEventListener('click', function(){
+      var c=ensureCtx();
+      var seq=[72,74,76,79, 79,76,74,null, 74,76,79,81, 79,76,74,72, 72,84,74,86, 76,88,79,91, 81,93,91,88, 86,84,null,null];
+      var t0=c.currentTime+0.08, beat=1.0; // 60 BPM
+      seq.forEach(function(m,i){ if(m!==null) synthTone(midiToF(m), 'liling', 'plate', t0+i*beat, 0.85); });
+      toast('《初鸣》8 小节：近似醴陵瓷音色，60 拍/分（目标十音）');
+    });
+    function zlSpan(){
+      var D=parseFloat(document.getElementById('zlD').value)||0;
+      var S=parseFloat(document.getElementById('zlS').value)||0;
+      var G=parseFloat(document.getElementById('zlG').value)||0;
+      var c=D+2*S+G, w=4*c+D;
+      var el=document.getElementById('zlSpan');
+      if(el) el.innerHTML='中心距 ≥ <b>'+c.toFixed(0)+' mm</b>；五口占宽约 <b>'+w.toFixed(0)+' mm</b>（另加两端摆动、立柱与演奏余量）';
+    }
+    ['zlD','zlS','zlG'].forEach(function(id){ var e=document.getElementById(id); if(e) e.addEventListener('input', zlSpan); });
+    zlSpan();
+  })();
 
   // 调音台控件
   ['ra','rh','re','rk','rd','rka','rsh'].forEach(function(id){
