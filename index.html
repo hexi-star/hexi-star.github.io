@@ -1736,30 +1736,38 @@ function validUnit(u){
 /* =====================================================================
    4. 音频引擎 + 流动音波
    ===================================================================== */
-var DPR = Math.min(2, window.devicePixelRatio||1);
+var DPR = Math.min(3, window.devicePixelRatio||1);
 var AUDIO = {ctx:null, master:null};
 function ensureCtx(){
   if(!AUDIO.ctx){
     var AC = window.AudioContext||window.webkitAudioContext;
     AUDIO.ctx = new AC();
     AUDIO.master = AUDIO.ctx.createGain();
-    AUDIO.master.gain.value = 1.15;
+    AUDIO.master.gain.value = 0.74;
     AUDIO.voices = [];
     var chainOut = AUDIO.master;
     if(AUDIO.ctx.createBiquadFilter){
       var hp = AUDIO.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=60; hp.Q.value=0.5;
-      var lp = AUDIO.ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=5200; lp.Q.value=0.45;
+      var lp = AUDIO.ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=4600; lp.Q.value=0.45;
       chainOut.connect(hp); hp.connect(lp); chainOut = lp;
     }
     if(AUDIO.ctx.createDynamicsCompressor){
       var comp = AUDIO.ctx.createDynamicsCompressor();
-      comp.threshold.value = -13; comp.knee.value = 10; comp.ratio.value = 2.5; comp.attack.value = 0.006; comp.release.value = 0.18;
-      var trim = AUDIO.ctx.createGain(); trim.gain.value = 0.92;
+      comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 3.0; comp.attack.value = 0.003; comp.release.value = 0.20;
+      var trim = AUDIO.ctx.createGain(); trim.gain.value = 0.80;
       chainOut.connect(comp); comp.connect(trim);
       if(AUDIO.ctx.createDynamicsCompressor){
         var lim = AUDIO.ctx.createDynamicsCompressor();
-        lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
-        trim.connect(lim); lim.connect(AUDIO.ctx.destination);
+        lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.0005; lim.release.value = 0.08;
+        trim.connect(lim);
+        // 末端软限幅（tanh）：即使多音叠加也绝不让波形削顶成“炸麦”
+        try{
+          if(AUDIO.ctx.createWaveShaper){
+            var ws=AUDIO.ctx.createWaveShaper(); var curve=new Float32Array(1024); var kk=Math.tanh(1.25);
+            for(var ci=0;ci<1024;ci++){ var x=(ci/1023)*2-1; curve[ci]=Math.tanh(x*1.25)/kk; }
+            ws.curve=curve; ws.oversample='2x'; lim.connect(ws); ws.connect(AUDIO.ctx.destination);
+          } else { lim.connect(AUDIO.ctx.destination); }
+        }catch(err){ lim.connect(AUDIO.ctx.destination); }
       } else { trim.connect(AUDIO.ctx.destination); }
     } else {
       chainOut.connect(AUDIO.ctx.destination);
@@ -1784,7 +1792,7 @@ function synthTone(f, matId, kind, when, vel, form){
   var parts = PARTIALS[kind]||PARTIALS.plate;
   var nowT = c.currentTime;
   var out = c.createGain();
-  var baseOut = 0.30*vel;
+  var baseOut = 0.24*vel;
   out.gain.value = baseOut;
   out.connect(AUDIO.master);
   // 多音管理：新音一出来，把还在响的旧音压低一点，避免十几条长尾巴叠成糊墙和爆音
@@ -1795,12 +1803,12 @@ function synthTone(f, matId, kind, when, vel, form){
       try{
         if(v.g.gain.cancelAndHoldAtTime) v.g.gain.cancelAndHoldAtTime(nowT);
         else { v.g.gain.cancelScheduledValues(nowT); v.g.gain.setValueAtTime(v.base*0.38, nowT); }
-        v.g.gain.setTargetAtTime(v.base*0.38, nowT, 0.035);
-        v.g.gain.setTargetAtTime(0.0001, Math.max(nowT+0.55, v.end-0.55), 0.22);
+        v.g.gain.setTargetAtTime(v.base*0.30, nowT, 0.035);
+        v.g.gain.setTargetAtTime(0.0001, Math.max(nowT+0.45, v.end-0.50), 0.22);
       }catch(err){}
     }
   });
-  if(AUDIO.voices.length > 14){
+  if(AUDIO.voices.length > 10){
     var victim = AUDIO.voices.slice().sort(function(a,b){ return a.t0-b.t0; })[0];
     if(victim){ try{
       if(victim.g.gain.cancelAndHoldAtTime) victim.g.gain.cancelAndHoldAtTime(nowT);
@@ -1818,21 +1826,21 @@ function synthTone(f, matId, kind, when, vel, form){
     var src = c.createBufferSource(); src.buffer = buf;
     var bp = c.createBiquadFilter(); bp.type='bandpass';
     bp.frequency.value = clamp(f*(1.6+2.4*hard), 500, 4200); bp.Q.value = 0.85;
-    var ng = c.createGain(); ng.gain.value = 0.085*(0.20+0.80*hard)*(qing?1.12:0.85);
+    var ng = c.createGain(); ng.gain.value = 0.052*(0.20+0.80*hard)*(qing?1.12:0.85);
     src.connect(bp); bp.connect(ng); ng.connect(out); src.start(t0);
   }catch(err){}
   // 2) 各阶分音：先归一化总幅度，保证单个音不冲顶；高次泛音和高频分量再收一点
   var ampList = parts.map(function(r,i){
     var a = m.amps[Math.min(i, m.amps.length-1)];
     if(a<=0.001) return 0;
-    if(i>=2) a *= 0.62;
-    if(f*r>2800) a *= 0.58;
-    if(f*r>5000) a *= 0.35;
+    if(i>=2) a *= 0.46;
+    if(f*r>2200) a *= 0.50;
+    if(f*r>4200) a *= 0.25;
     return a;
   });
   var ampSum=0;
   ampList.forEach(function(a,i){ if(a>0) ampSum += a*(i<=1?1.30:1); });
-  var norm = 0.85 / Math.max(0.55, ampSum);
+  var norm = 0.80 / Math.max(0.55, ampSum);
   parts.forEach(function(r,i){
     var a = ampList[i]; if(a<=0.001) return;
     var fi = f*r;
@@ -1843,7 +1851,7 @@ function synthTone(f, matId, kind, when, vel, form){
       var o = c.createOscillator(); o.type='sine'; o.frequency.value = fr;
       var g = c.createGain();
       // 合成余音上限 2.2 s：保留瓷/金属的长尾质感，但不让低音尾巴无限叠糊
-      var t60a = clamp(t60Of(m, fr)*damp, 0.08, 2.2);
+      var t60a = clamp(t60Of(m, fr)*damp, 0.08, 1.6);
       var Ti = 1.3333 * t60a;
       g.gain.setValueAtTime(0.0001, t0);
       g.gain.exponentialRampToValueAtTime(Math.max(pair[1]*norm,0.0002), t0+0.004);
@@ -1947,7 +1955,7 @@ var STYLES = {
     sched: schedFromStr('69:0.5:0.75 71:0.5:0.75 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 69:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:1 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:0.5 79:1 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:2.5 79:0.5 79:0.5 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:3')
   },
   custom:{ key:'custom', name:'自定音域 · 五/六/七声', tag:'生成器', bpm:84, mode:'自选调式', mix:'自选材质方案',
-    order:'生成器按音高由低到高排好；之后每件都能拖、能换材质。',
+    order:'两排成对：下排由低到高，上排同音高八度；每排 5–7 口，之后每件都能拖、能换材质。',
     desc:'上面「音域 DIY 生成器」选的：调式、主音、最低音、最高音、材质方案、壁厚。',
     build:function(){ return genUnitsFromUI(); }, sched:null }
 };
@@ -1989,7 +1997,9 @@ function gPreviewText(){
   var g=gRead(), el=document.getElementById('gPreview');
   if(!el) return;
   if(!g.notes.length){ el.textContent='这个音域里一个音都没有，拉宽一点或换调式。'; return; }
-  el.textContent='将生成 '+g.notes.length+' 件：'+g.notes[0].name+'（'+g.notes[0].deg+'）… '+g.notes[g.notes.length-1].name+'（'+g.notes[g.notes.length-1].deg+'），'+g.sc.name+'，'+NOTE[g.base]+' 宫';
+  var lowN=g.notes.filter(function(n){ return n.m<g.low+12; }).slice(0,7);
+  if(!lowN.length) lowN=g.notes.slice(0,5);
+  el.textContent='将生成两排共 '+(lowN.length*2)+' 件（每排 '+lowN.length+' 口，上排高八度）：下排 '+lowN[0].name+'… '+lowN[lowN.length-1].name+'，上排 '+noteOf(midiToF(lowN[0].m+12)).name+'… '+noteOf(midiToF(lowN[lowN.length-1].m+12)).name+'，'+g.sc.name+'，'+NOTE[g.base]+' 宫';
 }
 function syncGenLabels(){
   var gh=document.getElementById('gH'), gm=document.getElementById('gMul');
@@ -2008,7 +2018,10 @@ function genUnitsFromUI(){
   var cyc={liling_jdz:['liling','jdz'], liling_glass:['liling','glass'], liqing:['liling','glass','jdz','bamboo'],
            war:['brass','brass','liling'], metal:['brass','steel'], wood:['rosewood','maple','spruce']};
   var mid=(g.low+g.high)/2;
-  g.notes.forEach(function(n,idx){
+  var lowN=g.notes.filter(function(n){ return n.m<g.low+12; }).slice(0,7);
+  if(!lowN.length) lowN=g.notes.slice(0,5);
+  var made=[];
+  lowN.forEach(function(n,idx){
     var mat, kind;
     if(g.plan==='liling'){ mat='liling'; kind='plate'; }
     else if(g.plan==='jdz'){ mat='jdz'; kind='plate'; }
@@ -2025,7 +2038,12 @@ function genUnitsFromUI(){
       kind=(mat==='brass'||mat==='steel'||mat==='bamboo')?'tube':(mat==='rosewood'||mat==='maple'||mat==='spruce')?'bar':'plate'; }
     var u=makeUnit(mat, kind, n.m, (kind==='plate')?g.h:undefined);
     u.mul=g.mul; u.deg=n.deg;
+    made.push(u);
+  });
+  made.forEach(function(u){
     out.push(u);
+    var nu=makeUnit(u.mat,u.kind,u.midi+12,u.kind==='plate'?u.h:undefined);
+    nu.mul=u.mul; nu.deg=u.deg; out.push(nu);
   });
   return out;
 }
@@ -2569,7 +2587,7 @@ var MIXDIRS = {
   war: [
     {v:'A', label:'铜管领奏（模板原配）',
      desc:'低音 3 根黄铜管定调 → 中高音 5 片醴陵薄胎瓷片（h 2.0–2.2）。亮、硬、铿锵，铜管是骨架。',
-     rule:function(u,r,n){ return r<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r>=n-1?2:2.2)}; }},
+     rule:function(u,r,n){ if(n===10){ return (r%5)<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:2.2}; } return r<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r>=n-1?2:2.2)}; }},
     {v:'B', label:'一铜定音 · 其余全瓷',
      desc:'只留最低一根黄铜管压阵，其余全换醴陵瓷片，低音两片加厚到 h 2.8 补浑厚。省铜管、整体更“瓷”。',
      rule:function(u,r,n){ return r===0 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r<3?2.8:2.2)}; }},
@@ -2580,7 +2598,7 @@ var MIXDIRS = {
   liqing: [
     {v:'A', label:'瓷·玻璃·竹 相间',
      desc:'由低到高循环：醴陵瓷片 → 玻璃片 → 景德镇瓷片 → 竹管。瓷托底、玻璃点高音、竹在中间透气。',
-     rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id,r){ return id==='jdz'?4.5:(r===0?1.6:2); })},
+     rule:function(u,r,n){ if(n===10){ var j=r%5; var seq=['liling','glass','jdz','bamboo','liling']; var id=seq[j]; return {mat:id,kind:id==='bamboo'?'tube':'plate',h:(id==='glass'?4:(id==='jdz'?4.5:(j===4?2:1.6)))}; } return mixCycRule(['liling','glass','jdz','bamboo'], function(id,r){ return id==='jdz'?4.5:(r===0?1.6:2); })(u,r,n); }},
     {v:'B', label:'瓷为主 · 玻璃点睛',
      desc:'中低音全用醴陵瓷片（h 2.0），只最高两件换玻璃片提亮。温润里带一点亮，不放竹。',
      rule:function(u,r,n){ return r>=n-2 ? {mat:'glass',kind:'plate',h:4} : {mat:'liling',kind:'plate',h:2}; }},
@@ -2591,7 +2609,7 @@ var MIXDIRS = {
   zen: [
     {v:'A', label:'瓷片为主 · 竹作气口',
      desc:'醴陵瓷片打底；约三分之一处放一根竹管作气口，约三分之二处放一件景德镇瓷片，最高两件换玻璃片。',
-     rule:function(u,r,n){ if(r===3) return {mat:'bamboo',kind:'tube'}; if(r===6) return {mat:'jdz',kind:'plate',h:5}; if(r===7) return {mat:'glass',kind:'plate',h:4}; if(r===9) return {mat:'glass',kind:'plate',h:3.5}; return {mat:'liling',kind:'plate',h:(r===1||r===2?2.2:(r===5?1.8:2))}; }},
+     rule:function(u,r,n){ if(n===12){ var j=r%6; if(j===1) return {mat:'glass',kind:'plate',h:4}; if(j===3) return {mat:'bamboo',kind:'tube'}; if(j===4) return {mat:'jdz',kind:'plate',h:5}; return {mat:'liling',kind:'plate',h:(j===0?2:(j===2?2.2:1.8))}; } if(r===3) return {mat:'bamboo',kind:'tube'}; if(r===6) return {mat:'jdz',kind:'plate',h:5}; if(r===7) return {mat:'glass',kind:'plate',h:4}; if(r===9) return {mat:'glass',kind:'plate',h:3.5}; return {mat:'liling',kind:'plate',h:(r===1||r===2?2.2:(r===5?1.8:2))}; }},
     {v:'B', label:'全瓷片（不掺玻璃竹）',
      desc:'全部醴陵瓷片：低音厚胎 h 2.5、高音薄胎 h 1.8。最沉、余音长、音色最统一。',
      rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<n/3?2.5:1.8)}; }},
@@ -2602,7 +2620,7 @@ var MIXDIRS = {
   free: [
     {v:'A', label:'铜管起句 · 瓷片接副歌（模板原配）',
      desc:'低音 3 根黄铜管起句，中音 3 片醴陵瓷片接副歌，最高 1 片玻璃。',
-     rule:function(u,r,n){ if(r<3) return {mat:'brass',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:2.2}; }},
+     rule:function(u,r,n){ if(n===12){ var j=r%6; if(j<2) return {mat:'brass',kind:'tube'}; if(j===5) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:2.2}; } if(r<3) return {mat:'brass',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:2.2}; }},
     {v:'B', label:'全瓷自奏',
      desc:'整组醴陵瓷片：低音两件厚胎 h 2.8，其余 h 2.2。统一、便宜。',
      rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<2?2.8:2.2)}; }},
@@ -3608,7 +3626,7 @@ function bindEvents(){
         try{
           renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
         }catch(err){ return null; }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 3));
         renderer.shadowMap.enabled=true;
         renderer.shadowMap.type=THREE.PCFSoftShadowMap;
         if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding;
@@ -3616,8 +3634,8 @@ function bindEvents(){
         renderer.toneMappingExposure=1.03;
         var scene=new THREE.Scene();
         var camera=new THREE.PerspectiveCamera(28, 2.4, 0.1, 60);
-        camera.position.set(0.9,2.42,9.6);
-        camera.lookAt(0,2.05,0);
+        camera.position.set(0.9,2.46,9.95);
+        camera.lookAt(0,2.12,0);
 
         // ---------- 纹理 ----------
         function roundRect(x,cx,cy,w,h,r){ x.beginPath(); x.moveTo(cx+r,cy); x.lineTo(cx+w-r,cy); x.quadraticCurveTo(cx+w,cy,cx+w,cy+r); x.lineTo(cx+w,cy+h-r); x.quadraticCurveTo(cx+w,cy+h,cx+w-r,cy+h); x.lineTo(cx+r,cy+h); x.quadraticCurveTo(cx,cy+h,cx,cy+h-r); x.lineTo(cx,cy+r); x.quadraticCurveTo(cx,cy,cx+r,cy); x.closePath(); }
@@ -3745,23 +3763,23 @@ function bindEvents(){
             x.fillStyle='rgba(255,253,249,.88)'; x.strokeStyle='rgba(203,190,169,.75)'; x.lineWidth=3;
             roundRect(x,6,6,w-12,h-12,22); x.fill(); x.stroke();
             x.textAlign='center'; x.textBaseline='middle';
-            x.fillStyle='#364656'; x.font='600 27px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
-            x.fillText(mt.top||mt.note, w/2, 36);
-            x.fillStyle='#8b6b49'; x.font='500 23px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
-            x.fillText(mt.sol, w/2, 72);
-          },256,96,1.00,0.375,true);
+            x.fillStyle='#364656'; x.font='600 54px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillText(mt.top||mt.note, w/2, 72);
+            x.fillStyle='#8b6b49'; x.font='500 46px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillText(mt.sol, w/2, 146);
+          },512,192,1.00,0.375,true);
         }
         function tagSprite(text){
           return makeSprite(function(x,w,h){
             x.textAlign='center'; x.textBaseline='middle';
-            x.fillStyle='#6d5840'; x.font='600 30px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+            x.fillStyle='#6d5840'; x.font='600 60px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
             x.fillText(text,w/2,h/2+1);
-          },512,80,2.30,0.32,false);
+          },1024,160,2.30,0.32,false);
         }
 
         // ---------- 两排各五口钟 ----------
         var rowDefs=[
-          {indices:[0,1,2,3,4], beamY:4.00, R:0.560, H:0.66, stringLen:0.30, labelY:2.75, tag:'上排 · 高八度 C5–A5', tagY:4.38},
+          {indices:[0,1,2,3,4], beamY:4.00, R:0.560, H:0.66, stringLen:0.30, labelY:2.75, tag:'上排 · 高八度 C5–A5', tagY:4.28},
           {indices:[5,6,7,8,9], beamY:2.18, R:0.680, H:0.80, stringLen:0.34, labelY:0.56, tag:'下排 · 中央 C 起 C4–A4', tagY:2.36}
         ];
         var xs=[-2.68,-1.34,0,1.34,2.68];
@@ -3834,14 +3852,14 @@ function bindEvents(){
         canvas.addEventListener('pointerleave', function(){ camOff.x=0; camOff.y=0; canvas.style.cursor='default'; });
 
         // ---------- 尺寸 / 相机 ----------
-        var baseZ=9.45, lastW=0, lastH=0;
+        var baseZ=9.95, lastW=0, lastH=0;
         function resize(){
           var w=wrap.clientWidth, h=wrap.clientHeight; if(!w||!h) return;
           lastW=w; lastH=h;
           renderer.setSize(w,h,false);
           camera.aspect=w/h;
           var tan=Math.tan(camera.fov*Math.PI/360);
-          baseZ=Math.max(9.45, 8.55/(2*tan*camera.aspect));
+          baseZ=Math.max(9.95, 8.85/(2*tan*camera.aspect));
           camera.updateProjectionMatrix();
         }
         resize();
@@ -3870,8 +3888,8 @@ function bindEvents(){
             if(s.flash>0.001){ s.flash*=Math.exp(-dt*4.5); b.bell.mat.emissive.setHex(0x3f7fb5); b.bell.mat.emissiveIntensity=s.flash*0.35; }
             else if(b.bell.mat.emissiveIntensity){ b.bell.mat.emissiveIntensity=0; }
           }
-          camera.position.x=0.9+camOff.x; camera.position.y=2.42+camOff.y; camera.position.z=baseZ;
-          camera.lookAt(0,2.05,0);
+          camera.position.x=0.9+camOff.x; camera.position.y=2.46+camOff.y; camera.position.z=baseZ;
+          camera.lookAt(0,2.12,0);
           renderer.render(scene,camera);
         }
         requestAnimationFrame(tick);
