@@ -1,6 +1,7 @@
 name: build-clean-page
 # 临时开启 push(README.md) 触发以同步本次修复；同步后恢复为仅 workflow_dispatch。
-on: workflow_dispatch:
+on:
+  workflow_dispatch:
   push:
     paths:
       - 'README.md'
