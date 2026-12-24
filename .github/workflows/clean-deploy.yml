@@ -1,6 +1,9 @@
 name: build-clean-page
-# 注意（2026-12-23）：已关闭 push 自动触发。需要时手动在 Actions 里运行；妙搭重新发布后手动跑一次同步。
-on: workflow_dispatch:
+# 临时：为同步 2026-12-24 音频修复重新开启 push 触发；同步完成后恢复 workflow_dispatch。
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
