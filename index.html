@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f2f4f7">
-<title>醴陵瓷 · 风铃声学工作台</title>
+<title>醴陵瓷 · 风铃声学工作台 ｜ 含《株铃寻声记》1.0</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -458,6 +458,43 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 }
 @media(max-width:520px){.zlrack{padding:10px 8px 8px}.zlrack-frame{padding:8px 18px 10px}.zlpost{width:6px}.zlpost.l{left:5px}.zlpost.r{right:5px}.zlbellbody{width:min(100%,51px)}.zlrack-row:first-child .zlbellbody{width:min(100%,44px)}.zlnote{font-size:10.5px}.zlsol{font-size:10px}.zlstring{height:10px}}
 
+
+/* 首屏寻声记入口横幅 */
+.xsbanner{max-width:1160px;width:calc(100% - 36px);margin:8px auto 0;padding:12px 16px 12px 18px;border-radius:14px;display:flex;gap:16px;align-items:center;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(135deg,#1d4b76 0%,#285f86 55%,#3b7a8b 100%);color:#fff;box-shadow:0 6px 18px rgba(31,79,122,.18)}
+.xsbanner::after{content:"";position:absolute;right:-46px;top:-78px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,160,.3),rgba(255,225,160,0) 68%);pointer-events:none}
+.xsbanner-main{min-width:0;position:relative;z-index:1}
+.xsbanner-kicker{font-size:11px;letter-spacing:.06em;color:#ffe2a8;font-weight:700;margin-bottom:1px}
+.xsbanner-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+.xsbanner-title span{font-size:12.5px;font-weight:400;color:#e3f0f8;margin-left:8px}
+.xsbanner-desc{font-size:12px;line-height:1.65;color:#e8f2f8;margin-top:3px;max-width:760px}
+.xsbanner-facts{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:7px}
+.xsbanner-facts span{font-size:10.5px;line-height:1.55;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.17);padding:2px 8px;border-radius:999px;color:#f2f8fc}
+.xsbanner-facts b{color:#ffe2a8;font-weight:700;margin-right:2px}
+.xsbanner-actions{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto;position:relative;z-index:1}
+.xsbanner-go{appearance:none;border:0;background:#fff;color:#1c4b74;font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.13);cursor:pointer;white-space:nowrap}
+.xsbanner-go:hover{background:#fff7e6;color:#153d60}
+.xsbanner-links{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.xsbanner-links button{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#eaf4fa;border-radius:999px;padding:3px 8px;font-size:10.5px;cursor:pointer;white-space:nowrap}
+.xsbanner-links button:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}
+.tabnew{display:inline-block;font-style:normal;font-size:9px;line-height:1.45;padding:0 5px;margin-left:4px;border-radius:999px;background:#c4582d;color:#fff;font-weight:700;vertical-align:1px;letter-spacing:0}
+@media(max-width:760px){
+  .xsbanner{width:calc(100% - 20px);margin:7px auto 0;padding:11px 12px 10px;flex-direction:column;align-items:stretch;gap:9px;border-radius:12px}
+  .xsbanner-title{font-size:18px}
+  .xsbanner-title span{display:block;margin-left:0;font-size:11.5px;margin-top:1px}
+  .xsbanner-desc{font-size:11.5px;line-height:1.6}
+  .xsbanner-facts{gap:4px 5px}
+  .xsbanner-facts span{font-size:10px;padding:1px 7px}
+  .xsbanner-actions{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+  .xsbanner-go{padding:7px 12px;font-size:12px}
+  .xsbanner-links{justify-content:flex-end}
+  .xsbanner-links button{font-size:10px;padding:2px 7px}
+}
+@media(max-width:420px){
+  .xsbanner-actions{flex-direction:column;align-items:stretch}
+  .xsbanner-go{width:100%;text-align:center}
+  .xsbanner-links{justify-content:center}
+}
+
 /* ===== 株铃寻声记 ===== */
 .xsflow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .xsstep{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
@@ -488,7 +525,7 @@ textarea.xsarea{width:100%;min-height:88px;border:1px solid var(--line);border-r
       <button class="tabbtn on" data-t="workshop">工作台</button>
       <button class="tabbtn" data-t="tune">调音台</button>
       <button class="tabbtn" data-t="zhuling">株铃</button>
-      <button class="tabbtn" data-t="xunsheng">寻声</button>
+      <button class="tabbtn" data-t="xunsheng">寻声<span class="tabnew">新</span></button>
       <button class="tabbtn" data-t="sheet">制样表</button>
       <button class="tabbtn" data-t="mat">材料库</button>
       <button class="tabbtn" data-t="lit">资料</button>
@@ -500,6 +537,29 @@ textarea.xsarea{width:100%;min-height:88px;border:1px solid var(--line);border-r
     </div>
   </div>
 </header>
+
+<div class="xsbanner" id="xsBanner">
+  <div class="xsbanner-main">
+    <div class="xsbanner-kicker">2026-12-28 新版手册 · 已融合进工作台</div>
+    <div class="xsbanner-title">《株铃寻声记》<span>从一口瓷钟到十音编钟</span></div>
+    <div class="xsbanner-desc">26 页研发实践手册的 13 章流程、验收 / 录音 / 复核口径与 A·B·C 算器都在这里：先量清楚第一口，听清楚，再决定第二口怎么做。</div>
+    <div class="xsbanner-facts">
+      <span><b>ZL-001</b>口长跨 124 · 高 160 · 壁厚约 6 mm</span>
+      <span><b>首窑</b>一口看形 / 三口同款 / 九口试外形 / 九口试厚度</span>
+      <span><b>算例</b>820 → 920.42 Hz（+2 半音）</span>
+      <span><b>排练</b>三音 1·2·4·6 → 双层十音</span>
+    </div>
+  </div>
+  <div class="xsbanner-actions">
+    <button type="button" class="xsbanner-go" id="xsBannerGo">打开《寻声记》 →</button>
+    <div class="xsbanner-links">
+      <button type="button" data-xsgo="xs5">算下一口</button>
+      <button type="button" data-xsgo="xs3">第一窑验收</button>
+      <button type="button" data-xsgo="xs4">录音读谱</button>
+      <button type="button" data-xsgo="xs6">偏音复核</button>
+    </div>
+  </div>
+</div>
 
 <div style="max-width:1180px;margin:8px auto 0;padding:8px 14px;border:1px solid #e4c98e;background:#fcf7ea;border-radius:10px;font-size:12.5px;line-height:1.7;color:#6b4a12">
   <b>数据口径（2026-12-28）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据体检」；做样前先敲一块自家泥料、用反推器算 E 再替换。
@@ -1756,7 +1816,7 @@ textarea.xsarea{width:100%;min-height:88px;border:1px solid var(--line);border-r
 </section>
 
 <footer class="wrap" style="max-width:1200px;margin:0 auto;padding-left:18px;padding-right:18px">
-  醴陵瓷 · 风铃声学工作台（多材质 DIY 版）｜ 解析式计算 + 文献调研整理 ｜ 2026-12-22
+  醴陵瓷 · 风铃声学工作台（多材质 DIY 版）｜ 解析式计算 + 文献调研整理 ｜ 2026-12-28
 </footer>
 </main>
 
@@ -1764,7 +1824,7 @@ textarea.xsarea{width:100%;min-height:88px;border:1px solid var(--line);border-r
   <button class="tabbtn on" data-t="workshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M7 4v5"/><circle cx="7" cy="11.5" r="2.2"/><path d="M12 4v7"/><circle cx="12" cy="14" r="2.6"/><path d="M17 4v5"/><circle cx="17" cy="11.5" r="2.2"/></svg><span>工作台</span></button>
   <button class="tabbtn" data-t="tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>调音台</span></button>
   <button class="tabbtn" data-t="zhuling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.2 0 3.5 1.5 3.5 3.5 0 2.1-1.5 3.2-1.5 5.2V18"/><path d="M8.5 18h7"/><path d="M9 21h6"/><path d="M8.5 7A3.5 3.5 0 0 1 12 3.5"/></svg><span>株铃</span></button>
-  <button class="tabbtn" data-t="xunsheng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2.2 0 3-1.2 4-2.4C9.4 10 11 7.5 13.5 7.5c2.6 0 3.3 2.1 2.5 3.8"/><path d="M5 19h14"/><path d="M7 5.5v2M12 4v2M17 5.5v2"/></svg><span>寻声</span></button>
+  <button class="tabbtn" data-t="xunsheng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2.2 0 3-1.2 4-2.4C9.4 10 11 7.5 13.5 7.5c2.6 0 3.3 2.1 2.5 3.8"/><path d="M5 19h14"/><path d="M7 5.5v2M12 4v2M17 5.5v2"/></svg><span>寻声<i class="tabnew">新</i></span></button>
   <button class="tabbtn" data-t="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span>制样表</span></button>
   <button class="tabbtn" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg><span>材料库</span></button>
   <button class="tabbtn" data-t="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7.5h8M8 11h6"/></svg><span>资料</span></button>
@@ -3613,6 +3673,7 @@ function copyText(t){
    ===================================================================== */
 function switchTab(t){
   document.querySelectorAll('.tabbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
+  var xsB=document.getElementById('xsBanner'); if(xsB) xsB.style.display = (t==='xunsheng') ? 'none' : '';
   document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('on', s.id==='tab-'+t); });
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
   if(t==='workshop'){ setTimeout(function(){ var now=performance.now()/1000; drawStage(now); drawWave(now); }, 40); }
@@ -4793,6 +4854,20 @@ function placeTuneStats(){
   var triF=el('xsTriF');
   if(triF) triF.addEventListener('input', xsTri);
   xsTri();
+})();
+
+/* 首屏《株铃寻声记》入口：一键切页并定位 */
+(function(){
+  function openXS(id){
+    switchTab('xunsheng');
+    window.scrollTo(0,0);
+    if(id){ setTimeout(function(){ var t=document.getElementById(id); if(t) t.scrollIntoView({behavior:'auto',block:'start'}); }, 70); }
+  }
+  var bg=document.getElementById('xsBannerGo');
+  if(bg) bg.addEventListener('click', function(){ openXS(); });
+  document.querySelectorAll('[data-xsgo]').forEach(function(b){
+    b.addEventListener('click', function(){ openXS(b.getAttribute('data-xsgo')); });
+  });
 })();
 
 (function boot(){ wrapTables(); placeTuneStats();
