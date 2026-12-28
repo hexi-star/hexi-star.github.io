@@ -457,6 +457,24 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   .zl3d-tip{font-size:9.5px;bottom:6px;padding:2px 8px}
 }
 @media(max-width:520px){.zlrack{padding:10px 8px 8px}.zlrack-frame{padding:8px 18px 10px}.zlpost{width:6px}.zlpost.l{left:5px}.zlpost.r{right:5px}.zlbellbody{width:min(100%,51px)}.zlrack-row:first-child .zlbellbody{width:min(100%,44px)}.zlnote{font-size:10.5px}.zlsol{font-size:10px}.zlstring{height:10px}}
+
+/* ===== 株铃寻声记 ===== */
+.xsflow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.xsstep{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.xsstep:hover{border-color:var(--blue);color:var(--blue)}
+.zlrow.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.xsrow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xsrow3 b{font-size:12.5px;color:var(--ink)}
+.xspattern{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.xsbeat{min-width:44px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:11.5px;color:var(--ink3)}
+.xsbeat b{display:block;font-size:17px;color:var(--blue);font-family:var(--serif);line-height:1.2}
+.xsbeat.rest b{color:var(--ink3)}
+.xscheck{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:12.5px;color:var(--ink2);line-height:1.6}
+.xscheck:last-of-type{border-bottom:0}
+.xscheck input{margin-top:4px;accent-color:var(--blue);width:16px;height:16px;flex:0 0 auto}
+textarea.xsarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;color:var(--ink);background:#fff;resize:vertical}
+#tab-xunsheng [id^="xs"]{scroll-margin-top:76px}
+@media(max-width:700px){.xsrow3{grid-template-columns:1fr;gap:8px}.zlrow.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.xsstep{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -470,6 +488,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <button class="tabbtn on" data-t="workshop">工作台</button>
       <button class="tabbtn" data-t="tune">调音台</button>
       <button class="tabbtn" data-t="zhuling">株铃</button>
+      <button class="tabbtn" data-t="xunsheng">寻声</button>
       <button class="tabbtn" data-t="sheet">制样表</button>
       <button class="tabbtn" data-t="mat">材料库</button>
       <button class="tabbtn" data-t="lit">资料</button>
@@ -483,7 +502,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 </header>
 
 <div style="max-width:1180px;margin:8px auto 0;padding:8px 14px;border:1px solid #e4c98e;background:#fcf7ea;border-radius:10px;font-size:12.5px;line-height:1.7;color:#6b4a12">
-  <b>数据口径（2026-12-23）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据体检」；做样前先敲一块自家泥料、用反推器算 E 再替换。
+  <b>数据口径（2026-12-28）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据体检」；做样前先敲一块自家泥料、用反推器算 E 再替换。
 </div>
 
 <main>
@@ -613,9 +632,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     <div class="zlhead">
       <div>
         <h3>株铃Ⅰ号 · 双层十音瓷编钟</h3>
-        <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；按老师意见改成两排编钟架，每排五口：下排从<b>中央 C（C4，261.63 Hz）</b>起，上排同五音高八度。第一窑仍先做 <b>9 口同形试样</b>，只改壁厚 2.4 / 3.0 / 3.6 mm，各 3 口——那是手册的 C5–A6 试烧口径，不是 C4 下排的壁厚。</p>
+        <p class="lead">圆肩、直壁、平口的倒杯形瓷钟；按老师意见搭成两排演奏试架，每排五口：下排从<b>中央 C（C4，261.63 Hz）</b>起，上排同五音高八度。本页保留 12-23 旧版手册的 9 口试烧口径（2.4 / 3.0 / 3.6 mm，C5–A6）；<b>12-28 新版《株铃寻声记》1.0 已并入顶部「寻声」页</b>：以约 6 mm 壁厚、ZL-001 高 160 mm 为试制讨论起点，另带路线 A/B/C、复核和排练算器。</p>
       </div>
-      <span class="zltag">老师手册版 · 2026-12-23 录入</span>
+      <span class="zltag">试架 + 12-23 旧版 · 12-28 寻声记见「寻声」</span>
     </div>
 
     <div class="zlrack" id="zlRack">
@@ -653,7 +672,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       </div>
       </div>
       <div class="zlrack-foot">
-        <span class="zlrack-status" id="zlRackStatus">下排 C4–A4（中央 C 起）· 上排 C5–A5（高八度）。注意：手册 2.4–3.6 mm 试烧是 C5–A5 口径，C4 下排需另行试烧。</span>
+        <span class="zlrack-status" id="zlRackStatus">下排 C4–A4（中央 C 起）· 上排 C5–A5（高八度）。旧版 2.4–3.6 mm 试烧是 C5–A5 口径；新版《株铃寻声记》的 ZL-001 讨论样钟是 Ø口长跨 124 / 高 160 / 壁厚约 6 mm，见「寻声」页。</span>
         <button type="button" class="btn sm" id="zlScalePlay">▶ 试听两排音阶</button>
       </div>
       <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
@@ -686,7 +705,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       </div>
 
       <div class="zlbox">
-        <h4>第一窑 9 口：同形，只改壁厚</h4>
+        <h4>旧版第一窑 9 口：同形，只改壁厚 <span class="zlhint">12-23 版</span></h4>
         <div class="zltablewrap">
           <table>
             <thead><tr><th>组</th><th>目标壁厚</th><th>模型频率</th><th>附近参照音</th><th>数量</th></tr></thead>
@@ -697,7 +716,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
             </tbody>
           </table>
         </div>
-        <p class="hint">几何（烧后）：钟口外径 Ø120、总高 120、直壁 84、外肩 R36、平顶 Ø48、中心孔 Ø6；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22（未计釉层/吊绳/空气/残余应力）。<b>首轮不按音高退样，只做工艺比较。</b></p>
+        <p class="hint">几何（烧后）：钟口外径 Ø120、总高 120、直壁 84、外肩 R36、平顶 Ø48、中心孔 Ø6；模型暂用 E=65 GPa、ρ=2400 kg/m³、ν=0.22（未计釉层/吊绳/空气/残余应力）。<b>首轮不按音高退样，只做工艺比较。</b> 新版 1.0 改为「一口 / 三口 / 九口试外形 / 九口试厚度」，见「寻声」页。</p>
       </div>
     </div>
 
@@ -721,14 +740,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       </div>
     </div>
 
-    <p class="zlnote"><b>别混：</b>调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；株铃Ⅰ号的尺寸、壁厚、音高以手册第 9–10 页和打样实测为准。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
+    <p class="zlnote"><b>别混：</b>调音台算的是自由圆片薄板（风铃）的近似公式，<b>不是瓷钟杯壳的有限元模型</b>；旧版的尺寸、壁厚、音高以 12-23 手册第 9–10 页和打样实测为准；12-28 新版《株铃寻声记》见「寻声」页。瓷钟壁厚 2.4–3.6 mm 与圆瓷片默认 2.2 mm 同属薄壁量级，但一个是杯形壳、一个是圆片，不能互相套公式；4.5 mm 只是瓷片加厚对照档。</p>
   </div>
 
   <div class="card zlcard" id="zhulingTools">
     <div class="zlhead">
       <div>
-        <h3>株铃Ⅰ号 · 手册工具</h3>
-        <p class="lead">按手册第 12–19 页做的算器与记录小计：只帮算，不替实测。默认值是手册示例或首窑数据，改数即算。<b>首窑 9 口只做工艺比较，不按音高退样。</b></p>
+        <h3>株铃Ⅰ号 · 旧版手册工具 <span class="zlhint">12-23 版</span></h3>
+        <p class="lead">按 12-23 旧版手册第 12–19 页做的算器与记录小计：只帮算，不替实测。默认值是旧版示例或首窑数据，改数即算。<b>首窑 9 口只做工艺比较，不按音高退样。</b></p>
       </div>
       <span class="zltag">音分 / 试厚 / 收样</span>
     </div>
@@ -823,6 +842,376 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <li><b>改型：</b>多组主音都不清晰，排除录音和挂法之后 → 只改一个几何参数。</li>
         <li><b>安全：</b>出现裂声、崩口、绳结滑移或异常摆动立即停止；先卸载检查，不用重槌去“验证”还有没有声音。局部磨削会有粉尘、裂损和新音色差异，确需改造要厂方评估并复查安全后重测。</li>
         <li><b>试厚边界：</b>只在两组实测频率之间做局部估算；同组差异已经很大、音高不随厚度稳定变化、换泥料或出现不同主峰时，停止套用。</li>
+      </ul></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 株铃寻声记 ================= -->
+<section class="tab" id="tab-xunsheng">
+  <div class="card zlcard">
+    <div class="zlhead">
+      <div>
+        <h3>株铃寻声记 · 研发实践手册 1.0</h3>
+        <p class="lead">从一口瓷钟到十音编钟：<b>把第一口钟量清楚、听清楚，再决定第二口怎么做。</b> 本页把 2026-12-28 手册的 13 章流程、算器、验收与排练口径并进工作台。封面与所有 820 Hz / 920.42 Hz / 160 mm 算例均为<b>试制讨论示例</b>，尚无实物测声结论，实物必须自己测。</p>
+      </div>
+      <span class="zltag">2026-12-28 融合 · 26 页</span>
+    </div>
+    <div class="xsflow" id="xsFlow">
+      <button type="button" class="xsstep" data-go="xs1">1 先试软件</button>
+      <button type="button" class="xsstep" data-go="xs2">2 见厂方·图纸</button>
+      <button type="button" class="xsstep" data-go="xs3">3 第一窑·验收</button>
+      <button type="button" class="xsstep" data-go="xs4">4 录音·读谱</button>
+      <button type="button" class="xsstep" data-go="xs5">5 下一口 A/B/C</button>
+      <button type="button" class="xsstep" data-go="xs6">6 复核·排查</button>
+      <button type="button" class="xsstep" data-go="xs7">7 有限元·排练</button>
+    </div>
+    <p class="zlnote"><b>和株铃页的关系：</b>「株铃」页保留两排演奏试架（C4–A4 / C5–A5）和 12-23 旧版手册算器；本页是 12-28 新版《株铃寻声记》1.0。新版把试制候选改为<b>约 6 mm 壁厚、ZL-001 高 160 mm</b>，首窑先选「一口看形 / 三口同款 / 九口试外形 / 九口试厚度」，不再直接沿用旧版 2.4 / 3.0 / 3.6 mm 三档。</p>
+  </div>
+
+  <div class="card zlcard" id="xs1">
+    <div class="zlhead">
+      <div><h3>01 先试软件｜三分音、五槌与半音</h3><p class="lead">先用耳朵和电脑对一次答案。练习模式中的 820 / 1360 / 2130 Hz 是人为合成音，不能用来证明实物有这些频率。</p></div>
+      <span class="zltag">手册 02–03 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>三分音练习 <span class="zlhint">听一声，再猜里面有几个音</span></h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>合成时设置</th><th>本版试算读数</th><th>怎样读</th></tr></thead>
+          <tbody>
+            <tr><td>820 Hz</td><td>819.99 Hz</td><td>这一段最突出的谱峰</td></tr>
+            <tr><td>1360 Hz</td><td>1360.00 Hz</td><td>同一次敲击中的另一个成分</td></tr>
+            <tr><td>2130 Hz</td><td>2130.00 Hz</td><td>较高的成分也能同时出现</td></tr>
+          </tbody>
+        </table></div>
+        <div class="pillrow" style="margin-top:8px"><button type="button" class="btn sm" id="xsPlayTri">▶ 依次听 820 / 1360 / 2130</button></div>
+        <p class="hint">程序从能量峰后 20 ms 开始，取约 0.50 s。谱峰属于声音成分，音高属于人的听觉判断；实物若听不出稳定音，先写“未确定”。</p>
+      </div>
+      <div class="zlbox">
+        <h4>五槌中位数 <span class="zlhint">同一口、同一点轻敲 5 次</span></h4>
+        <div class="zlrow five">
+          <input type="number" id="xsM1" value="819" step="0.1" aria-label="第1槌 Hz">
+          <input type="number" id="xsM2" value="821" step="0.1" aria-label="第2槌 Hz">
+          <input type="number" id="xsM3" value="820" step="0.1" aria-label="第3槌 Hz">
+          <input type="number" id="xsM4" value="820.5" step="0.1" aria-label="第4槌 Hz">
+          <input type="number" id="xsM5" value="819.5" step="0.1" aria-label="第5槌 Hz">
+        </div>
+        <div class="pillrow" style="margin-top:8px">
+          <button type="button" class="btn sm" id="xsSim5">模拟五槌</button>
+          <button type="button" class="btn sm" id="xsMedApply">采用中位频率</button>
+        </div>
+        <div class="zlres" id="xsMedOut"></div>
+        <p class="hint">若第一槌最强是 820、第二槌却是 1360，不要直接平均；先看第二槌里 820 附近的峰是否仍在。追踪中心填 820，只在上下 3% 内找候选峰。</p>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>从参照 820 Hz 算下一口 <span class="zlhint">上行 2 个半音 = 大二度；5 个半音 = 纯四度</span></h4>
+      <div class="zlfields">
+        <div class="field"><label>参照频率 Hz</label><input type="number" id="xsRefF" value="820" step="0.01"></div>
+        <div class="field"><label>上行半音数</label><input type="number" id="xsSemi" value="2" step="1"></div>
+        <div class="field"><label>目标频率 Hz</label><input type="number" id="xsTargetF" value="920.42" step="0.01" readonly></div>
+      </div>
+      <div class="pillrow" style="margin:8px 0">
+        <button type="button" class="pill2" data-sem="2">大二度 +2</button>
+        <button type="button" class="pill2" data-sem="5">纯四度 +5</button>
+        <button type="button" class="btn sm" id="xsPlayTarget">▶ 试听目标音</button>
+      </div>
+      <div class="zlres" id="xsTargetOut"></div>
+      <p class="hint">A4=440 Hz 时 820 Hz 比 G5 低约 22.3 音分；即使后面每个音程都做得准，整组仍会偏低。正式合奏先向指挥确认 A4、调性和音区。</p>
+    </div>
+  </div>
+
+  <div class="card zlcard" id="xs2">
+    <div class="zlhead">
+      <div><h3>02 见厂方与图纸｜先问能不能稳定做同一款</h3><p class="lead">把 A3 草图放桌上，请师傅指出哪一处最难脱模、最容易变形；第一轮不按某个音名验收，把能否成形、能否重复、能否安全试音分开确认。</p></div>
+      <span class="zltag">手册 04–08 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>带图去厂里先问四件事</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>要问的事</th><th>为什么要问</th><th>写下什么</th></tr></thead>
+          <tbody>
+            <tr><td>弧口、钟钮能否成形</td><td>一处变形就可能改变轮廓</td><td>请师傅圈出要改的地方</td></tr>
+            <tr><td>泥料和表面怎样选</td><td>以后还要补做同样的钟</td><td>料号、釉面、烧成批次</td></tr>
+            <tr><td>哪段壁厚做得稳</td><td>要据此选择预测方法</td><td>范围、测点和允许偏差</td></tr>
+            <tr><td>怎么支烧和试挂</td><td>窑内承托与演出承重不同</td><td>支具、挂点、检查负责人</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">一口和三口分别报价；若厂里没有同类经验，先做一口看形；若已有成熟工艺，可同款三口看差别。报价分列开模、单件、改模、补烧、检验和运输，问清坏件与交期。</p>
+      </div>
+      <div class="zlbox">
+        <h4>同一口钟量什么 <span class="zlhint">ZL-001 讨论尺寸</span></h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>部位</th><th>示例 mm</th><th>量法</th></tr></thead>
+          <tbody>
+            <tr><td>最大高 / 中点高</td><td>160 / 136</td><td>量到最低端和正面弧口中点，差 24</td></tr>
+            <tr><td>口长跨 / 短跨</td><td>124 / 88</td><td>左右、前后两对最外端直线间距</td></tr>
+            <tr><td>肩长跨 / 短跨</td><td>102 / 76</td><td>暂在顶面下 9 mm 同一截面测量</td></tr>
+            <tr><td>钟钮</td><td>高 44</td><td>钮根与连接处另审，不凭造型判断承重</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">从钟钮下方的钟身顶面起量；<b>不要把钮高 44 加进 160。</b>每项拍一张能看清量具两端接触位置的照片。</p>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>P 点与四点壁厚 <span class="zlhint">20 mm 找位置，6 mm 量厚度</span></h4>
+      <div class="xsrow3">
+        <div><b>先找正面 P 点</b><p class="hint">从正面弧口中点竖直向上 20 mm；该款离顶面 136 − 20 = 116 mm。请师傅以顶面为基准，把同一水平圈标到背、左、右。</p></div>
+        <div><b>四点壁厚怎么记</b><p class="hint">6 mm 是试制候选；若实测 6.0 / 6.0 / 5.8 / 6.2 mm，平均仍是 6.0，最厚最薄却差 0.4。四个原始数都要留。</p></div>
+        <div><b>够不到就记“未测”</b><p class="hint">不能用 0 代替；请厂方改定可复测的位置。弧口两侧比中间低，不能都从各自口沿往上量 20 mm。</p></div>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>收缩换算 <span class="zlhint">先干燥再烧成，第二次的起点已经变小</span></h4>
+      <div class="zlfields">
+        <div class="field"><label>干燥收缩 %</label><input type="number" id="xsShrinkDry" value="5" step="0.1"></div>
+        <div class="field"><label>烧成收缩 %</label><input type="number" id="xsShrinkFire" value="8" step="0.1"></div>
+        <div class="field"><label>成品目标尺寸 mm</label><input type="number" id="xsShrinkTarget" value="160" step="0.1"></div>
+      </div>
+      <div class="zlres" id="xsShrinkOut"></div>
+      <p class="hint">若师傅给的已经是总收缩率 12.6%，就在第一格填 12.6、第二格填 0，避免重复扣减。湿坯估值只供讨论，模具放量由工厂按泥料与方向核定。</p>
+    </div>
+  </div>
+
+  <div class="card zlcard" id="xs3">
+    <div class="zlhead">
+      <div><h3>03 第一窑与验收｜先定要回答哪一个问题</h3><p class="lead">不要把三口同款预先命名为哆、来、咪；同一只钟敲五次查录音稳定，五口独立烧成才初步比较制作差异，这两类证据不能互换。</p></div>
+      <span class="zltag">手册 09–10 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>一口、三口、九口分别能了解什么</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>方案</th><th>怎样安排</th><th>能回答什么</th></tr></thead>
+          <tbody>
+            <tr><td>一口看形</td><td>先看弧口、钟钮、变形和能否安全试音</td><td>能否做出一件合适的样品？</td></tr>
+            <tr><td>三口同款</td><td>同泥、同模、同表面，记录不同窑位</td><td>同样的做法，三口能有多接近？</td></tr>
+            <tr><td>九口试外形</td><td>厚度约 6 mm，高度 148 / 154 / 160 各三口，宽深跟着变</td><td>固定厚度时，外形变化影响多大？</td></tr>
+            <tr><td>九口试厚度</td><td>外形一致，选厂方能稳定区分的三个厚度，各三口</td><td>外形固定时，改变厚度有何效果？</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">若两档厚度最终都落在 5.8–6.2 mm，先查工艺和测量；让不同规格尽量交错排窑、打乱录音顺序。</p>
+      </div>
+      <div class="zlbox">
+        <h4>从拆箱到第一槌：四项检查</h4>
+        <label class="xscheck"><input type="checkbox" id="xsChk1"><span><b>01 拍照，给照片留一把尺：</b>正面、背面、口沿、顶部、钮根各一张；样品编号牌录音前移开。</span></label>
+        <label class="xscheck"><input type="checkbox" id="xsChk2"><span><b>02 量尺寸：</b>目标值与实测值分开记；缺点位保留“未测”，不能用 0 代替。</span></label>
+        <label class="xscheck"><input type="checkbox" id="xsChk3"><span><b>03 称净重：</b>取下绳、标牌、包装，秤归零称两次；同款特别重先查肩部、钮根或积浆。</span></label>
+        <label class="xscheck"><input type="checkbox" id="xsChk4"><span><b>04 专业检查后先单独试一口：</b>低位试装，拍接触处、朝向和绳长；同挂法重装再录，比较音高与余音。</span></label>
+        <p class="hint"><b>安全红线：</b>裂损、钮根可疑或突然异响时，停止试敲并交专业人员复检；肉眼没看出裂纹，也不能据此判断吊挂安全。</p>
+      </div>
+    </div>
+    <p class="zlnote"><b>和旧版的分界：</b>株铃页的 2.4 / 3.0 / 3.6 mm 与 Ø120×120 是 12-23 旧版手册的 C5–A6 试烧口径；12-28 新版 1.0 的讨论样钟是 Ø口长跨 124、高 160、侧壁约 6 mm。两套口径不要混填到同一张预测表里；做哪一版，先在项目记录里写清版本。</p>
+  </div>
+
+  <div class="card zlcard" id="xs4">
+    <div class="zlhead">
+      <div><h3>04 录音与读谱｜先让五次录音可比</h3><p class="lead">今天只回答一个问题：同一口钟、同一点轻敲五次，能不能听出同一个音？固定槌、话筒、增益、朝向和挂法。</p></div>
+      <span class="zltag">手册 11–14 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>一口钟敲五槌怎样录</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>动作</th><th>现场操作</th></tr></thead>
+          <tbody>
+            <tr><td>设设备</td><td>优先单声道 48 kHz / 24 位 WAV；关闭自动增益、混响与降噪；先试最响一槌留余量</td></tr>
+            <tr><td>定落点 P</td><td>请师傅确认可敲区域，在照片上标落点和方向；避开薄弱处</td></tr>
+            <tr><td>分五次敲</td><td>同支软头槌、相近力度，每次等上一声消尽；文件名 ZL-001_P_01.wav 至 05</td></tr>
+            <tr><td>存证据</td><td>保留原件和环境声；每个 WAV 一槌，保留前静音与完整衰减；录爆或敲偏注明、补录另存</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">话筒振膜距钟口中心约 0.50 m，记录朝向与高度；先录 10 秒房间底噪。先请两名乐手独立听、不展示目标值。</p>
+      </div>
+      <div class="zlbox">
+        <h4>余音：从 −5 dB 降到 −25 dB <span class="zlhint">20 ms 窗、5 ms 步进、连续三窗</span></h4>
+        <p class="hint" style="margin:-2px 0 8px">从最响到完全听不到很容易受房间底噪影响，只比较中间一段。第一次跌到线下后，接下来两次还在线下，就记第一次的时刻。</p>
+        <div class="zlfields">
+          <div class="field"><label>穿过 −5 dB 的时刻 s</label><input type="number" id="xsT5" value="0.170" step="0.001"></div>
+          <div class="field"><label>穿过 −25 dB 的时刻 s</label><input type="number" id="xsT25" value="0.915" step="0.001"></div>
+        </div>
+        <div class="zlres" id="xsT60Out"></div>
+        <p class="hint">练习音结果约 0.745 s；不能直接当成房间混响时间。尾音被切断、底噪太响或反复起伏时要复核；明显忽强忽弱先保留原声并注明拍音。</p>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>换一支槌，声音更亮就更高吗？</h4>
+      <div class="zltablewrap"><table>
+        <thead><tr><th>想知道什么</th><th>怎么做</th><th>怎样解释</th></tr></thead>
+        <tbody>
+          <tr><td>音高变了吗</td><td>听者背对乐手，先哼唱，再调参考音匹配</td><td>确认是否低唱了一个八度；记录听不准的回答</td></tr>
+          <tr><td>音色变了吗</td><td>同一口、同一点只换槌头，两份响度相近的副本随机播放</td><td>先写温润、清脆或刺耳，再看高频是否加强</td></tr>
+          <tr><td>质心是什么</td><td>把各频率成分按幅度放在跷跷板上找平衡位置</td><td>高频分量增强常使质心上移；它不等于主音频率</td></tr>
+          <tr><td>比得公平吗</td><td>两组都在峰后相同时刻开始，用同一分析长度</td><td>前段包含槌头声，尾段留下较持久的成分，不能随意混比</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">让两位同学分别做听辨和记录；意见冲突时保留分歧、换播放顺序复听。优先选听得清旋律、在乐团里不刺耳的版本。</p>
+    </div>
+  </div>
+
+  <div class="card zlcard" id="xs5">
+    <div class="zlhead">
+      <div><h3>05 下一口｜路线 A / B / C</h3><p class="lead">同样要一个“来”，三种演算会给出不同高度。先选工艺条件，再选预测方法；<b>三个答案不能平均，也不能用彼此接近来证明已经做准。</b></p></div>
+      <span class="zltag">手册 15–18 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>路线 A · 所有尺寸跟着变 <span class="zlhint">理想同比缩放，含壁厚与钮高</span></h4>
+        <div class="zlfields">
+          <div class="field"><label>参照频率 Hz</label><input type="number" id="xsARef" value="820" step="0.01"></div>
+          <div class="field"><label>参照最大高 mm</label><input type="number" id="xsAH" value="160" step="0.1"></div>
+          <div class="field"><label>参照口长跨 mm</label><input type="number" id="xsALong" value="124" step="0.1"></div>
+          <div class="field"><label>参照口短跨 mm</label><input type="number" id="xsAShort" value="88" step="0.1"></div>
+          <div class="field"><label>参照侧壁 mm</label><input type="number" id="xsAWall" value="6" step="0.01"></div>
+          <div class="field"><label>参照钮高 mm</label><input type="number" id="xsAKnob" value="44" step="0.1"></div>
+          <div class="field"><label>上行半音数</label><input type="number" id="xsASemi" value="2" step="1"></div>
+        </div>
+        <div class="zlres" id="xsAOut"></div>
+        <p class="hint">从 820 升到 920.42，理想同比缩放时每 100 mm 缩到约 89.09 mm；宽度、深度、顶部、内腔、钮都要跟着动，少改一项就不能直接套这个比例。图纸上的两位小数用于核算，不代表加工公差。</p>
+      </div>
+      <div class="zlbox">
+        <h4>路线 B · 固定壁厚，两档实测夹逼 <span class="zlhint">只内插，不外推</span></h4>
+        <div class="zlfields">
+          <div class="field"><label>大款高 mm</label><input type="number" id="xsBH1" value="160" step="0.1"></div>
+          <div class="field"><label>大款频率 Hz</label><input type="number" id="xsBF1" value="820" step="0.01"></div>
+          <div class="field"><label>小款高 mm</label><input type="number" id="xsBH2" value="148" step="0.1"></div>
+          <div class="field"><label>小款频率 Hz</label><input type="number" id="xsBF2" value="940" step="0.01"></div>
+          <div class="field"><label>目标频率 Hz</label><input type="number" id="xsBTarget" value="920.42" step="0.01"></div>
+          <div class="field"><label>固定壁厚 mm</label><input type="number" id="xsBWall" value="6" step="0.01"></div>
+        </div>
+        <div class="zlres" id="xsBOut"></div>
+        <p class="hint">只有一档能用时先补另一档；若同档忽高忽低、或大、小款跟踪的振动不同，先解决测量与工艺问题。导出插值询价单前，核对量尺寸页的外形比例。</p>
+      </div>
+    </div>
+    <details class="zlfold" style="margin-top:12px">
+      <summary>路线 C · 多样品回归（可选：粘贴你自己的实测表）</summary>
+      <div class="zlinner">
+        <div class="zlfields">
+          <div class="field"><label>目标频率 Hz</label><input type="number" id="xsRegTarget" value="920.42" step="0.01"></div>
+          <div class="field"><label>采用壁厚 mm</label><input type="number" id="xsRegWall" value="6" step="0.01"></div>
+        </div>
+        <label class="zlhint" style="display:block;margin:4px 0">训练样本（每行一口：烧后高 mm、同圈平均壁厚 mm、核对后的频率 Hz；至少 4 口）</label>
+        <textarea class="xsarea" id="xsRegTrain" placeholder="160 6.0 820&#10;148 6.0 940&#10;154 6.0 878&#10;160 5.5 801"></textarea>
+        <label class="zlhint" style="display:block;margin:8px 0 4px">留出验证样本（可选，同样三列；不参与拟合，只算误差）</label>
+        <textarea class="xsarea" id="xsRegVal" placeholder="154 6.0 879"></textarea>
+        <div class="pillrow" style="margin:8px 0"><button type="button" class="btn sm" id="xsRegRun">▸ 拟合模型并预测高度</button></div>
+        <div class="zlres" id="xsRegOut"></div>
+        <p class="hint">做法：对每口取 ln(高)、ln(厚)、ln(频率) 做三系数最小二乘，再由目标频率解出高度（宽深随外形走）。手册示例：27 口模拟训练数据 + 3 口验证钟，目标 920.42 Hz、厚 6 mm → 约 149.57 mm，验证中位绝对误差约 15.5 音分（不代表醴陵瓷厂生产精度）。本页不伪造那 27 行原始数据；粘贴实测表才计算，空表只保留手册参考值。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card zlcard" id="xs6">
+    <div class="zlhead">
+      <div><h3>06 出窑复核｜先解释偏差，再改下一窑</h3><p class="lead">明明想要 920.42 Hz，怎么只剩 900？先看实际偏差，再回头检查做出来的钟与原图相差多少；把烧前预测、烧后尺寸重算、独立录音实测<b>分开存</b>。</p></div>
+      <span class="zltag">手册 19–20 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>偏音复核 <span class="zlhint">默认：目标 920.42 / 实测 900 / 计划 142.54 / 实际 145</span></h4>
+        <div class="zlfields">
+          <div class="field"><label>目标 Hz</label><input type="number" id="xsCTarget" value="920.42" step="0.01"></div>
+          <div class="field"><label>成品实测 Hz</label><input type="number" id="xsCMeas" value="900" step="0.01"></div>
+          <div class="field"><label>计划高 mm</label><input type="number" id="xsCPlan" value="142.54" step="0.01"></div>
+          <div class="field"><label>实物高 mm</label><input type="number" id="xsCActual" value="145" step="0.01"></div>
+        </div>
+        <div class="zlres" id="xsCOut"></div>
+        <p class="hint">按实物重算默认只按高度缩放；若宽深和厚度也同比偏大，才更接近这个估算。手册按未舍入的 142.534 mm 算得 904.83 Hz，这里按输入框 142.54 算得 904.80 Hz（0.03 Hz 属显示舍入）。剩余差异还要查材料、厚度、挂法、选峰和模型误差。</p>
+      </div>
+      <div class="zlbox">
+        <h4>下一窑向师傅提什么</h4>
+        <p class="hint" style="margin-top:0">以新样 145 mm、900 Hz 为参照。若每个相关尺寸都能跟着缩，先试约 <b>141.8 mm</b> 高；请保留原款同窑对照。若只能固定厚度，回路线 B 补一档同壁厚的钟。</p>
+        <p class="hint">20 音分是试用设置，实际容差由乐手和指挥按曲目确定；若暂定 ±20 音分，900 Hz 相对 920.42 Hz 低约 38.8 音分，就要复核。</p>
+        <h4>为什么不直接把偏低的钟磨一磨？</h4>
+        <p class="hint">磨掉一点瓷会同时改变质量、局部刚度和应力；现阶段没有“磨这里就升几音分”的可靠表。先复测，再从同批合格品里配组，仍不合适才改下一窑。</p>
+        <p class="hint"><b>安全：</b>保留第一口好钟；永久加工只研究获准的专用试件，由具备相应工艺、防尘和复检条件的人员执行，学生不自行磨削。</p>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>音准合格但听起来不对：先做一次只改一个条件的对照</h4>
+      <div class="zltablewrap"><table>
+        <thead><tr><th>乐手的反馈</th><th>先查什么</th><th>下一步怎么试</th></tr></thead>
+        <tbody>
+          <tr><td>整组都低</td><td>基准音、收缩和测量起点</td><td>先与乐团对一个持续音，再查每口的差值是否相似</td></tr>
+          <tr><td>只有一口不准</td><td>裂损、变形、挂法和选峰</td><td>疑点件立即停用；确认完好后按相同条件重挂复测</td></tr>
+          <tr><td>音准但发闷</td><td>绳扣、垫片或支架接触</td><td>只换经过确认的支承，对听前后两条录音</td></tr>
+          <tr><td>太亮、太刺耳</td><td>槌头材料和落点</td><td>先只换槌，听音头和尾音；再单做一次换落点比较</td></tr>
+          <tr><td>尾音遮住下一拍</td><td>邻钟、架体或房间共鸣</td><td>先单钟试，随后加入邻钟；再试留空拍或改伴奏力度</td></tr>
+          <tr><td>声音一强一弱</td><td>是否有两个很近的谱峰</td><td>延长有效选段看拍音，别匆忙归因于裂纹</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card zlcard" id="xs7">
+    <div class="zlhead">
+      <div><h3>07 有限元、排练与交接｜把数字交给该用的人</h3><p class="lead">仿真可以帮你在改模前先试一次，但网格一变答案漂移比想比较的差异还大时，先别花钱改模；排练先让乐手顺手换层，交接让下一位同学不用口头补充就能照做。</p></div>
+      <span class="zltag">手册 21–26 页</span>
+    </div>
+    <div class="zlgrid">
+      <div class="zlbox">
+        <h4>这份仿真值得拿去改模吗？</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>原算例</th><th>第一阶计算值</th><th>发生了什么</th></tr></thead>
+          <tbody>
+            <tr><td>中网格</td><td>2243.5 Hz</td><td>高 160、厚 6，采用假定材料</td></tr>
+            <tr><td>仅改网格</td><td>2091.3 Hz</td><td>几何不动，数值就变了约 152 Hz</td></tr>
+            <tr><td>中网格只改高</td><td>2254.2 Hz</td><td>口肩外跨不动，高改为 152，变化约 10.7 Hz</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">换了计算精细程度，答案漂移比本次想比较的差异还大：本次先不花钱改模。需要确认不同网格里比较的是同一个振型；只算了自由振动，不能给出音量、余音或吊挂强度。820 Hz 来自音乐算例，与这组简化钟体数据没有对应关系。</p>
+      </div>
+      <div class="zlbox">
+        <h4>先用三口钟，奏出别人能认出的八拍</h4>
+        <div class="xspattern">
+          <span class="xsbeat"><b>1</b>低</span><span class="xsbeat"><b>2</b>中</span><span class="xsbeat"><b>4</b>高</span><span class="xsbeat rest"><b>0</b>停</span><span class="xsbeat"><b>4</b>高</span><span class="xsbeat"><b>2</b>中</span><span class="xsbeat"><b>1</b>低</span><span class="xsbeat"><b>–</b>延</span>
+        </div>
+        <p class="hint">低→中接近大二度，中→高接近小三度，低→高接近纯四度。第 4 拍不敲，第 8 拍让低音延续，听上一声会不会盖住下一声。若只有两口合适，先做两音问答，第三口暂作节奏色彩。</p>
+      </div>
+    </div>
+    <div class="zlbox" style="margin-top:12px">
+      <h4>候选频率试排 <span class="zlhint">空格分隔；按三个音程中最差的一项排序</span></h4>
+      <div class="zlfields">
+        <div class="field"><label>候选频率 Hz（至少 3 个，空格或逗号分隔）</label><input type="text" id="xsTriF" value="820 920 1095"></div>
+      </div>
+      <div class="zlres" id="xsTriOut"></div>
+      <p class="hint">目标音程：低→中 200 音分（大二度）、中→高 300 音分（小三度）、低→高 500 音分（纯四度）。试听均为合成音。</p>
+    </div>
+    <div class="zlgrid" style="margin-top:12px">
+      <div class="zlbox">
+        <h4>十音规划：第三口做咪还是发？</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>下排选音</th><th>上排高八度</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>C5 D5 F5 G5 A5</td><td>C6 D6 F6 G6 A6</td><td>保留三音试奏句（1 2 4 5 6）</td></tr>
+            <tr><td>C5 D5 E5 G5 A5</td><td>C6 D6 E6 G6 A6</td><td>以宫为 1 的五声选择（1 2 3 5 6）</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">练习模式以 820 Hz 为参照，把半音数改为 0，输入厂方最薄壁厚，原高 160、厚 6 的示例推到上排第五音时只剩约 47.57 mm 高、1.78 mm 厚——用来暴露问题，不等于师傅已同意制作。向上跨八度是音乐目标，机械缩一半可能超过瓷厂能力。</p>
+      </div>
+      <div class="zlbox">
+        <h4>交接：让下一位同学能复做这口钟</h4>
+        <div class="zltablewrap"><table>
+          <thead><tr><th>什么时候</th><th>程序中做什么</th><th>另存什么</th></tr></thead>
+          <tbody>
+            <tr><td>第一口听辨后</td><td>确认参照频率，记录参照样品</td><td>逐槌 CSV、WAV 和听辨表</td></tr>
+            <tr><td>下一窑下单前</td><td>保存下一口或模型预测</td><td>带日期的询价单、回签图和模型版本</td></tr>
+            <tr><td>成品送回时</td><td>录新编号、高度、频率，保存复核</td><td>新样完整尺寸、照片、偏差解释</td></tr>
+            <tr><td>结束本次工作</td><td>导出档案 CSV 和备份 JSON</td><td>CSV 用 Excel 看，JSON 回同一模式追加</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">按窑次建文件夹，每口钟单独放图纸版本、实测照、原始 WAV 和试演谱；原始记录不覆盖。访谈、录影、公开图纸和发表引语分别确认许可；用于正式研究前核对学校伦理流程。</p>
+      </div>
+    </div>
+    <details class="zlfold" style="margin-top:10px">
+      <summary>合排：十口上架，先看乐手能不能顺手换层</summary>
+      <div class="zlinner"><ul class="hint">
+        <li><b>先看换手再看造型：</b>上五下五只是造型构想；请两名习惯不同的演奏者先用同组三口分别试横排和双层，熟悉后互换顺序。</li>
+        <li><b>现场盯三件事：</b>琴槌回弹会碰横梁吗；低音跳到高音会漏一拍吗；乐手坐奏时最远端弱音还能控制吗。</li>
+        <li><b>三遍只改一个条件：</b>第一遍只奏三口钟，听者背对乐手写旋律；第二遍让二胡轻托长音，核对钟声能否穿过伴奏；第三遍仅调低二胡力度，同位置复听是否改善。</li>
+        <li><b>安全：</b>先由专业人员确认架体、防落、摆幅与连接，每次装架后复查；候选布局图没有标明结构尺寸，不能交给工厂直接承重施工。</li>
       </ul></div>
     </details>
   </div>
@@ -1375,6 +1764,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   <button class="tabbtn on" data-t="workshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M7 4v5"/><circle cx="7" cy="11.5" r="2.2"/><path d="M12 4v7"/><circle cx="12" cy="14" r="2.6"/><path d="M17 4v5"/><circle cx="17" cy="11.5" r="2.2"/></svg><span>工作台</span></button>
   <button class="tabbtn" data-t="tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>调音台</span></button>
   <button class="tabbtn" data-t="zhuling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.2 0 3.5 1.5 3.5 3.5 0 2.1-1.5 3.2-1.5 5.2V18"/><path d="M8.5 18h7"/><path d="M9 21h6"/><path d="M8.5 7A3.5 3.5 0 0 1 12 3.5"/></svg><span>株铃</span></button>
+  <button class="tabbtn" data-t="xunsheng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2.2 0 3-1.2 4-2.4C9.4 10 11 7.5 13.5 7.5c2.6 0 3.3 2.1 2.5 3.8"/><path d="M5 19h14"/><path d="M7 5.5v2M12 4v2M17 5.5v2"/></svg><span>寻声</span></button>
   <button class="tabbtn" data-t="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span>制样表</span></button>
   <button class="tabbtn" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg><span>材料库</span></button>
   <button class="tabbtn" data-t="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7.5h8M8 11h6"/></svg><span>资料</span></button>
@@ -4155,6 +4545,256 @@ function placeTuneStats(){
   else { if(big.parentNode!==resCol){ big.classList.remove('big-fixed'); resCol.insertBefore(big, resCol.firstChild); } }
 }
 (function(){ var mq=window.matchMedia('(max-width:980px)'); if(mq.addEventListener) mq.addEventListener('change', placeTuneStats); else if(mq.addListener) mq.addListener(placeTuneStats); })();
+/* =====================================================================
+   17. 株铃寻声记 · 手册 1.0 算器
+   ===================================================================== */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function num(id){ var e=el(id); if(!e) return NaN; var v=parseFloat(e.value); return isFinite(v)?v:NaN; }
+  function out(id, html){ var e=el(id); if(e) e.innerHTML=html; }
+  function fmt(v, d){ return (isFinite(v)?v.toFixed(d):'—'); }
+
+  // 页内导航
+  var flow=el('xsFlow');
+  if(flow) flow.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-go]'); if(!b) return;
+    var t=el(b.dataset.go); if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // 1. 目标频率：820 Hz 上行半音
+  function xsTarget(){
+    var f0=num('xsRefF'), semi=num('xsSemi');
+    var e=el('xsTargetF'); if(!e) return;
+    if(!(f0>0) || !isFinite(semi)){ e.value=''; out('xsTargetOut','请填大于 0 的参照频率和半音数。'); return; }
+    var f=f0*Math.pow(2, semi/12);
+    e.value=f.toFixed(2);
+    var cents=semi*100;
+    var name=(Math.abs(semi-2)<1e-9)?'大二度':((Math.abs(semi-5)<1e-9)?'纯四度':'');
+    out('xsTargetOut','目标频率 ≈ <b>'+f.toFixed(2)+' Hz</b>（'+semi.toFixed(0)+' 个半音'+(name?' · '+name:'')+'，'+cents.toFixed(0)+' 音分）<br><span class="hint">从参照 '+f0.toFixed(2)+' Hz 算起；音程合适以后，再用路线 A / B / C 换算下一口的尺寸。</span>');
+    document.querySelectorAll('#tab-xunsheng .pill2[data-sem]').forEach(function(b){ b.classList.toggle('on', Math.abs(parseFloat(b.dataset.sem)-semi)<1e-9); });
+  }
+  ['xsRefF','xsSemi'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsTarget); });
+  document.querySelectorAll('#tab-xunsheng .pill2[data-sem]').forEach(function(b){
+    b.addEventListener('click', function(){ var s=el('xsSemi'); if(s){ s.value=b.dataset.sem; xsTarget(); } });
+  });
+  xsTarget();
+
+  // 试听合成分音 / 目标
+  var triBtn=el('xsPlayTri');
+  if(triBtn) triBtn.addEventListener('click', function(){
+    try{
+      var c=ensureCtx(), t0=c.currentTime+0.06;
+      [820,1360,2130].forEach(function(f,i){ synthTone(f,'liling','plate',t0+i*0.72,0.55); });
+    }catch(err){}
+  });
+  var tgtBtn=el('xsPlayTarget');
+  if(tgtBtn) tgtBtn.addEventListener('click', function(){
+    try{
+      var f=parseFloat(el('xsTargetF').value); if(!(f>0)) return;
+      var c=ensureCtx(); synthTone(f,'liling','plate',c.currentTime+0.06,0.85);
+    }catch(err){}
+  });
+
+  // 五槌中位数
+  var medIds=['xsM1','xsM2','xsM3','xsM4','xsM5'];
+  function xsMed(){
+    var a=medIds.map(num).filter(function(v){ return isFinite(v); });
+    var o=el('xsMedOut'); if(!o) return;
+    if(a.length<2){ o.innerHTML='至少填 2 个读数。'; return; }
+    var s=a.slice().sort(function(x,y){ return x-y; });
+    var med=(s.length%2)?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;
+    var range=s[s.length-1]-s[0];
+    var cents=s[0]>0?1200*Math.log(s[s.length-1]/s[0])/Math.LN2:NaN;
+    o.innerHTML='中位数 <b>'+med.toFixed(2)+' Hz</b>，极差 <b>'+range.toFixed(2)+' Hz</b>（约 '+fmt(cents,1)+' 音分）<br><span class="hint">'+a.length+' 槌有效读数；先看每一槌里同一谱峰是否都在，再取中位。</span>';
+    return med;
+  }
+  medIds.forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsMed); });
+  xsMed();
+  var simBtn=el('xsSim5');
+  if(simBtn) simBtn.addEventListener('click', function(){
+    for(var i=0;i<5;i++){
+      var v=(820+(Math.random()*2-1)*1.1).toFixed(1);
+      var inp=el(medIds[i]); if(inp) inp.value=v;
+    }
+    xsMed();
+  });
+  var applyMed=el('xsMedApply');
+  if(applyMed) applyMed.addEventListener('click', function(){
+    var m=xsMed(); if(!(m>0)) return;
+    var r=el('xsRefF'); if(r){ r.value=m.toFixed(2); xsTarget(); }
+    if(typeof toast==='function') toast('参照频率已采用五槌中位数 '+m.toFixed(2)+' Hz');
+  });
+
+  // 收缩换算
+  function xsShrink(){
+    var d=num('xsShrinkDry'), f=num('xsShrinkFire'), target=num('xsShrinkTarget');
+    var o=el('xsShrinkOut'); if(!o) return;
+    if(!(d>=0&&d<100&&f>=0&&f<100&&target>0)){ o.innerHTML='请填 0–100 之间的收缩率（百分数）和大于 0 的目标尺寸。'; return; }
+    var k1=(1-d/100), k2=(1-f/100), k=k1*k2;
+    var wet=target/k, total=(1-k)*100;
+    o.innerHTML='保留比例 <b>'+(k1.toFixed(3))+' × '+k2.toFixed(3)+' = '+k.toFixed(4)+'</b>；合计收缩约 <b>'+total.toFixed(2)+'%</b><br>成品 '+target.toFixed(2)+' mm → 湿坯约 <b>'+wet.toFixed(2)+' mm</b><br><span class="hint">以 100 mm 湿坯为例：干燥后 '+ (100*k1).toFixed(1)+' mm，烧后 '+ (100*k).toFixed(1)+' mm；不要把两次收缩率直接相加。</span>';
+  }
+  ['xsShrinkDry','xsShrinkFire','xsShrinkTarget'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsShrink); });
+  xsShrink();
+
+  // 余音：-5 dB → -25 dB
+  function xsT60(){
+    var t5=num('xsT5'), t25=num('xsT25');
+    var o=el('xsT60Out'); if(!o) return;
+    if(!(t5>=0&&t25>t5)){ o.innerHTML='请填两个时刻，并让 −25 dB 时刻大于 −5 dB 时刻。'; return; }
+    o.innerHTML='ΔT = '+t25.toFixed(3)+' − '+t5.toFixed(3)+' = <b>'+(t25-t5).toFixed(3)+' s</b><br><span class="hint">只用中间 −5 → −25 dB 段比较；20 ms 窗、5 ms 步进、连续三窗在线下才记穿线。不能直接当成房间混响时间。</span>';
+  }
+  ['xsT5','xsT25'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsT60); });
+  xsT60();
+
+  // 路线 A：同比全缩
+  function xsRouteA(){
+    var f0=num('xsARef'), H=num('xsAH'), L=num('xsALong'), S=num('xsAShort'), W=num('xsAWall'), K=num('xsAKnob'), semi=num('xsASemi');
+    var o=el('xsAOut'); if(!o) return;
+    if(!(f0>0&&H>0&&L>0&&S>0&&W>0&&K>0) || !isFinite(semi)){ o.innerHTML='请把参照频率、尺寸与半音数都填成正数。'; return; }
+    var ratio=Math.pow(2, semi/12), ft=f0*ratio;
+    var r=1/ratio;
+    o.innerHTML='目标 <b>'+ft.toFixed(2)+' Hz</b>（+'+semi.toFixed(0)+' 半音，缩放比 1/'+ratio.toFixed(4)+' = '+r.toFixed(4)+'）<br>'
+      +'预测尺寸：最大高 <b>'+(H*r).toFixed(2)+'</b> · 口长跨 <b>'+(L*r).toFixed(2)+'</b> · 口短跨 <b>'+(S*r).toFixed(2)+'</b> · 侧壁 <b>'+(W*r).toFixed(2)+'</b> · 钮高 <b>'+(K*r).toFixed(2)+'</b> mm<br>'
+      +'<span class="hint">每 100 mm 缩到约 '+(100*r).toFixed(2)+' mm；宽深、顶部、内腔、钮都要跟着同比缩。若师傅说钮根不能缩或壁厚必须保留，停用这组数字。</span>';
+  }
+  ['xsARef','xsAH','xsALong','xsAShort','xsAWall','xsAKnob','xsASemi'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsRouteA); });
+  xsRouteA();
+
+  // 路线 B：固定壁厚线性插值
+  function xsRouteB(){
+    var h1=num('xsBH1'), f1=num('xsBF1'), h2=num('xsBH2'), f2=num('xsBF2'), ft=num('xsBTarget'), w=num('xsBWall');
+    var o=el('xsBOut'); if(!o) return;
+    if(!(h1>0&&f1>0&&h2>0&&f2>0&&ft>0)){ o.innerHTML='请把两档尺寸、频率与目标都填成正数。'; return; }
+    if(f2<=f1){ o.innerHTML='<b>请把低频大款填左边：</b>小款频率要高于大款，才能按“越高越短”内插。'; return; }
+    if(h2>=h1){ o.innerHTML='<b>请把高款放左边：</b>大款高度应大于小款高度。'; return; }
+    if(ft<f1||ft>f2){ o.innerHTML='目标 '+ft.toFixed(2)+' Hz 不在两档 '+f1.toFixed(2)+'–'+f2.toFixed(2)+' Hz 之间：<b>只允许局部内插，不外推。</b>先补一档实测。'; return; }
+    var h=h1+(ft-f1)/(f2-f1)*(h2-h1);
+    o.innerHTML='固定壁厚约 <b>'+fmt(w,2)+' mm</b> → 预测最大高 ≈ <b>'+h.toFixed(2)+' mm</b><br><span class="hint">宽深随高度保持同一款式；先问厂方每档重复件差多少。若同档忽高忽低、或大小款跟踪的振动不同，先解决测量与工艺问题。</span>';
+  }
+  ['xsBH1','xsBF1','xsBH2','xsBF2','xsBTarget','xsBWall'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsRouteB); });
+  xsRouteB();
+
+  // 路线 C：ln f = b0 + b1 ln h + b2 ln t 最小二乘
+  function parseRows(txt){
+    var rows=[], bad=0;
+    (txt||'').split(/\r?\n/).forEach(function(line){
+      line=line.trim(); if(!line) return;
+      var p=line.split(/[\s,;，；]+/).filter(Boolean).map(Number);
+      if(p.length>=3 && isFinite(p[0]) && isFinite(p[1]) && isFinite(p[2]) && p[0]>0 && p[1]>0 && p[2]>0) rows.push({h:p[0], t:p[1], f:p[2]});
+      else bad++;
+    });
+    return {rows:rows, bad:bad};
+  }
+  function solve3(A,b){
+    var M=A.map(function(r,i){ return r.slice().concat([b[i]]); });
+    for(var c=0;c<3;c++){
+      var piv=c;
+      for(var r=c+1;r<3;r++) if(Math.abs(M[r][c])>Math.abs(M[piv][c])) piv=r;
+      if(Math.abs(M[piv][c])<1e-10) return null;
+      var tmp=M[c]; M[c]=M[piv]; M[piv]=tmp;
+      var d=M[c][c];
+      for(var k=c;k<4;k++) M[c][k]/=d;
+      for(var r2=0;r2<3;r2++){
+        if(r2===c) continue;
+        var fac=M[r2][c];
+        for(var k2=c;k2<4;k2++) M[r2][k2]-=fac*M[c][k2];
+      }
+    }
+    return [M[0][3], M[1][3], M[2][3]];
+  }
+  function xsReg(){
+    var o=el('xsRegOut'); if(!o) return;
+    var ft=num('xsRegTarget'), tw=num('xsRegWall');
+    if(!(ft>0&&tw>0)){ o.innerHTML='目标频率与壁厚请填正数。'; return; }
+    var tr=parseRows(el('xsRegTrain')?el('xsRegTrain').value:'');
+    if(!tr.rows.length){
+      o.innerHTML='当前没有训练样本。<br>手册示例参考：27 口模拟训练数据 + 3 口验证钟，目标 920.42 Hz、壁厚 6 mm → 预测高约 <b>149.57 mm</b>，验证中位绝对误差约 <b>15.5 音分</b>。<br><span class="hint">本页不伪造那 27 行原始数据；把你自己实测的至少 4 口（高 / 平均壁厚 / 频率）粘进训练框，再点计算。</span>';
+      return;
+    }
+    if(tr.rows.length<4){ o.innerHTML='训练样本只有 '+tr.rows.length+' 口，至少需要 4 口（建议覆盖不同高度与壁厚，9 口以上更稳）。'+(tr.bad?' 另有 '+tr.bad+' 行格式未识别。':''); return; }
+    var S=[0,0,0,0,0,0,0,0,0], B=[0,0,0];
+    tr.rows.forEach(function(r){
+      var x1=Math.log(r.h), x2=Math.log(r.t), y=Math.log(r.f);
+      S[0]+=1; S[1]+=x1; S[2]+=x2; S[3]+=x1*x1; S[4]+=x1*x2; S[5]+=x2*x2; S[6]+=x1*y; S[7]+=x2*y; // S[8] unused
+      B[0]+=y; B[1]+=x1*y; B[2]+=x2*y;
+    });
+    var coef=solve3([[S[0],S[1],S[2]],[S[1],S[3],S[4]],[S[2],S[4],S[5]]], B);
+    if(!coef){ o.innerHTML='样本矩阵退化（例如所有高度或壁厚完全相同），无法同时估两个系数；先用路线 A/B，或补不同规格的样本。'; return; }
+    var b0=coef[0], b1=coef[1], b2=coef[2];
+    if(Math.abs(b1)<1e-8){ o.innerHTML='高度系数接近 0，无法由目标频率反解高度；检查训练数据是否覆盖了不同高度。'; return; }
+    var hp=Math.exp((Math.log(ft)-b0-b2*Math.log(tw))/b1);
+    var hs=tr.rows.map(function(r){return r.h;}), ts=tr.rows.map(function(r){return r.t;});
+    var hmin=Math.min.apply(null,hs), hmax=Math.max.apply(null,hs), tmin=Math.min.apply(null,ts), tmax=Math.max.apply(null,ts);
+    var warn='';
+    if(hp<hmin||hp>hmax) warn+='<br><b>高度外推提醒：</b>预测 '+hp.toFixed(2)+' mm 落在训练高度 '+hmin.toFixed(0)+'–'+hmax.toFixed(0)+' mm 之外，别直接开模。';
+    if(tw<tmin||tw>tmax) warn+='<br><b>壁厚外推提醒：</b>采用壁厚 '+tw.toFixed(2)+' mm 落在训练壁厚 '+tmin.toFixed(2)+'–'+tmax.toFixed(2)+' mm 之外。';
+    var html='拟合（'+tr.rows.length+' 口）：ln f = '+b0.toFixed(3)+' + ('+b1.toFixed(3)+')·ln h + ('+b2.toFixed(3)+')·ln t<br>'
+      +'目标 '+ft.toFixed(2)+' Hz、壁厚 '+tw.toFixed(2)+' mm → 预测最大高 ≈ <b>'+hp.toFixed(2)+' mm</b>'+warn;
+    var va=parseRows(el('xsRegVal')?el('xsRegVal').value:'');
+    if(va.rows.length){
+      var errs=va.rows.map(function(r){
+        var fh=Math.exp(b0+b1*Math.log(r.h)+b2*Math.log(r.t));
+        return Math.abs(1200*Math.log(fh/r.f)/Math.LN2);
+      }).sort(function(x,y){return x-y;});
+      var med=errs.length%2?errs[(errs.length-1)/2]:(errs[errs.length/2-1]+errs[errs.length/2])/2;
+      html+='<br>留出验证 '+va.rows.length+' 口：中位绝对误差 ≈ <b>'+med.toFixed(1)+' 音分</b>（最大 '+errs[errs.length-1].toFixed(1)+' 音分）';
+    } else {
+      html+='<br><span class="hint">没有填留出验证样本：只有预测，没有验证。至少留几口未参加拟合的钟，才谈模型误差。</span>';
+    }
+    if(tr.bad||va.bad) html+='<br><span class="hint">有 '+(tr.bad+va.bad)+' 行格式未识别，已跳过。</span>';
+    html+='<br><span class="hint">'+(b1<0?'高度系数为负，符合“越高越低”趋势。':'高度系数不是负值，先检查数据与单位。')+' 模型只在训练覆盖的规格附近可用；新规格离已有样品远时不要外推。</span>';
+    o.innerHTML=html;
+  }
+  var regBtn=el('xsRegRun');
+  if(regBtn) regBtn.addEventListener('click', xsReg);
+  if(el('xsRegOut')) xsReg();
+
+  // 出窑复核
+  function xsCheckOut(){
+    var ft=num('xsCTarget'), fm=num('xsCMeas'), hp=num('xsCPlan'), ha=num('xsCActual');
+    var o=el('xsCOut'); if(!o) return;
+    if(!(ft>0&&fm>0&&hp>0&&ha>0)){ o.innerHTML='请把目标、实测、计划高和实物高都填成正数。'; return; }
+    var cents=1200*Math.log(fm/ft)/Math.LN2;
+    var rec=ft*hp/ha, drop=ft-rec, res=fm-rec, resC=1200*Math.log(fm/rec)/Math.LN2;
+    var nextH=ha*fm/ft;
+    o.innerHTML='实测相对目标 <b>'+(cents>0?'偏高 ':'偏低 ')+Math.abs(cents).toFixed(1)+' 音分</b>（带符号 '+cents.toFixed(1)+'）<br>'
+      +'按实物高度重算：'+ft.toFixed(2)+' × '+hp.toFixed(2)+' / '+ha.toFixed(2)+' ≈ <b>'+rec.toFixed(2)+' Hz</b>；计划与实物差 '+drop.toFixed(2)+' Hz<br>'
+      +'剩余差异：实测 '+fm.toFixed(2)+' − 重算 '+rec.toFixed(2)+' = <b>'+res.toFixed(2)+' Hz</b>（约 '+resC.toFixed(1)+' 音分）<br>'
+      +'下一窑若全尺寸同比缩：约 <b>'+nextH.toFixed(1)+' mm</b> 高<br>'
+      +'<span class="hint">剩余差异 ≠ 全部由尺寸造成；还要查材料、厚度、挂法、选峰和模型误差。若宽深与厚度也同比偏大，重算更接近；否则只是高度近似。</span>';
+  }
+  ['xsCTarget','xsCMeas','xsCPlan','xsCActual'].forEach(function(id){ var e=el(id); if(e) e.addEventListener('input', xsCheckOut); });
+  xsCheckOut();
+
+  // 三口音程试排
+  function xsTri(){
+    var o=el('xsTriOut'); if(!o) return;
+    var txt=el('xsTriF')?el('xsTriF').value:'';
+    var arr=(txt||'').split(/[\s,;，；]+/).filter(Boolean).map(Number).filter(function(v){ return isFinite(v)&&v>0; });
+    if(arr.length<3){ o.innerHTML='至少输入 3 个大于 0 的频率，用空格分开。'; return; }
+    arr.sort(function(a,b){return a-b;});
+    var combos=[];
+    var n=arr.length;
+    if(n>10) arr=arr.slice(0,10);
+    n=arr.length;
+    for(var i=0;i<n;i++) for(var j=i+1;j<n;j++) for(var k=j+1;k<n;k++){
+      var a=arr[i], b=arr[j], c=arr[k];
+      var c1=1200*Math.log(b/a)/Math.LN2, c2=1200*Math.log(c/b)/Math.LN2, c3=1200*Math.log(c/a)/Math.LN2;
+      var dev=Math.max(Math.abs(c1-200), Math.abs(c2-300), Math.abs(c3-500));
+      combos.push({a:a,b:b,c:c,c1:c1,c2:c2,c3:c3,dev:dev});
+    }
+    combos.sort(function(x,y){ return x.dev-y.dev; });
+    var show=combos.slice(0,3).map(function(x,idx){
+      return '<b>'+(idx+1)+'. '+x.a+' / '+x.b+' / '+x.c+' Hz</b>：低→中 '+x.c1.toFixed(1)+' c · 中→高 '+x.c2.toFixed(1)+' c · 低→高 '+x.c3.toFixed(1)+' c；最差偏差 <b>'+x.dev.toFixed(1)+' 音分</b>';
+    }).join('<br>');
+    o.innerHTML=show+'<br><span class="hint">目标：200 / 300 / 500 音分（大二度 / 小三度 / 纯四度）。音程合适以后再听哪一组的音色衔接更自然；试听均为合成音。</span>';
+  }
+  var triF=el('xsTriF');
+  if(triF) triF.addEventListener('input', xsTri);
+  xsTri();
+})();
+
 (function boot(){ wrapTables(); placeTuneStats();
   initMatPicker();
   syncMatUI();
